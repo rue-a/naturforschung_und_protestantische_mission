@@ -1,5 +1,5 @@
 # Parsing Errors
-Generated: **Oct 19, 2026, 11:44**
+Generated: **Nov 04, 2026, 19:44**
 
 ## Personen
 
@@ -857,12 +857,7 @@ viele, alle offen`
 - [ ] Error in **Geburt - Ort**:
   - *Row*: P0180000
   - *Error Message*: **LocationID must start with 'L': Weberhof Orellen (Livland)**
-  - *Causing value*: **`Weberhof Orellen (Livland)`**
-
-- [ ] Error in **Tod - Datum**:
-  - *Row*: P0180000
-  - *Error Message*: **Invalid ISO8601-2_Date format: 1914-12-17 00:00:00**
-  - *Causing value*: **`1914-12-17 00:00:00`**
+  - *Causing value*: **`Weberhof Orellen (Livland) {R0000100}`**
 
 - [ ] Error in **Herrnhuter Lebenslauf**:
   - *Row*: P0180000
@@ -875,16 +870,6 @@ viele, alle offen`
   - *Row*: P0190000
   - *Error Message*: **URL is not valid: nein (2024-10-23)**
   - *Causing value*: **`nein (2024-10-23)`**
-
-- [ ] Error in **Geburt - Ort**:
-  - *Row*: P0190000
-  - *Error Message*: **LocationID must start with 'L': Herrnhut**
-  - *Causing value*: **`Herrnhut`**
-
-- [ ] Error in **Tod - Ort**:
-  - *Row*: P0190000
-  - *Error Message*: **LocationID must start with 'L': Herrnhut**
-  - *Causing value*: **`Herrnhut`**
 
 - [ ] Error in **Herrnhuter Lebenslauf**:
   - *Row*: P0190000
@@ -901,7 +886,7 @@ viele, alle offen`
 - [ ] Error in **Geburt - Ort**:
   - *Row*: P0200000
   - *Error Message*: **LocationID must start with 'L': Herrnhut**
-  - *Causing value*: **`Herrnhut`**
+  - *Causing value*: **`Herrnhut {R0000100}`**
 
 - [ ] Error in **Herrnhuter Lebenslauf**:
   - *Row*: P0200000
@@ -1031,20 +1016,15 @@ Neuwied`**
   - *Error Message*: **URL is not valid: nein (2024-10-26)**
   - *Causing value*: **`nein (2024-10-26)`**
 
-- [ ] Error in **Geburt - Datum**:
-  - *Row*: P0230000
-  - *Error Message*: **Invalid ISO8601-2_Date format: 1764-02-25 (wkd)**
-  - *Causing value*: **`1764-02-25 (wkd)`**
-
 - [ ] Error in **Geburt - Ort**:
   - *Row*: P0230000
   - *Error Message*: **LocationID must start with 'L': Stockholm**
-  - *Causing value*: **`Stockholm`**
+  - *Causing value*: **`Stockholm {R0000100}`**
 
 - [ ] Error in **Tod - Ort**:
   - *Row*: P0230000
   - *Error Message*: **LocationID must start with 'L': Stockholm**
-  - *Causing value*: **`Stockholm`**
+  - *Causing value*: **`Stockholm {R0000100}`**
 
 - [ ] Error in **Herrnhuter Lebenslauf**:
   - *Row*: P0230000
@@ -1228,12 +1208,12 @@ R0013700`
 - [ ] Error in **Geburt - Ort**:
   - *Row*: P0280000
   - *Error Message*: **LocationID must start with 'L': Zeist**
-  - *Causing value*: **`Zeist`**
+  - *Causing value*: **`Zeist {R0000100}`**
 
 - [ ] Error in **Tod - Ort**:
   - *Row*: P0280000
   - *Error Message*: **Invalid format for LocationID: Leipzig**
-  - *Causing value*: **`Leipzig`**
+  - *Causing value*: **`Leipzig {R0000100}`**
 
 - [ ] Error in **Herrnhuter Lebenslauf**:
   - *Row*: P0280000
@@ -1340,12 +1320,7 @@ R0013700`
 - [ ] Error in **Geburt - Ort**:
   - *Row*: P0330000
   - *Error Message*: **LocationID must start with 'L': Gnadenfeld**
-  - *Causing value*: **`Gnadenfeld`**
-
-- [ ] Error in **Tod - Ort**:
-  - *Row*: P0330000
-  - *Error Message*: **LocationID must start with 'L': Herrnhut,**
-  - *Causing value*: **`Herrnhut, `**
+  - *Causing value*: **`Gnadenfeld {R0000100}`**
 
 - [ ] Error in **Herrnhuter Lebenslauf**:
   - *Row*: P0330000
@@ -1428,16 +1403,6 @@ der Oberlausitz`**
   - *Error Message*: **URL is not valid: nein (2024-11-20)**
   - *Causing value*: **`nein (2024-11-20) `**
 
-- [ ] Error in **Geburt - Ort**:
-  - *Row*: P0360000
-  - *Error Message*: **LocationID must start with 'L': Herrnhut**
-  - *Causing value*: **`Herrnhut`**
-
-- [ ] Error in **Tod - Ort**:
-  - *Row*: P0360000
-  - *Error Message*: **LocationID must start with 'L': Herrnhut**
-  - *Causing value*: **`Herrnhut`**
-
 - [ ] Error in **Herrnhuter Lebenslauf**:
   - *Row*: P0360000
   - *Error Message*: **Invalid work id: offen (should be R-ID, or M-ID)**
@@ -1458,12 +1423,7 @@ der Oberlausitz`**
 - [ ] Error in **Geburt - Ort**:
   - *Row*: P0370000
   - *Error Message*: **LocationID must start with 'L': Königsberg**
-  - *Causing value*: **`Königsberg`**
-
-- [ ] Error in **Tod - Ort**:
-  - *Row*: P0370000
-  - *Error Message*: **LocationID must start with 'L': Herrnhut**
-  - *Causing value*: **`Herrnhut`**
+  - *Causing value*: **`Königsberg {R0000100}`**
 
 - [ ] Error in **Wirkungsorte**:
   - *Row*: P0370000
@@ -1661,17 +1621,7 @@ Leh`
 - [ ] Error in **Geburt - Ort**:
   - *Row*: P0410000
   - *Error Message*: **Invalid format for LocationID: Lindheim (Livland)**
-  - *Causing value*: **`Lindheim (Livland)`**
-
-- [ ] Error in **Tod - Datum**:
-  - *Row*: P0410000
-  - *Error Message*: **Invalid ISO8601-2_Date format: 14843??**
-  - *Causing value*: **`14843??`**
-
-- [ ] Error in **Tod - Ort**:
-  - *Row*: P0410000
-  - *Error Message*: **LocationID must start with 'L': Herrnhut**
-  - *Causing value*: **`Herrnhut`**
+  - *Causing value*: **`Lindheim (Livland) {R0000100}`**
 
 - [ ] Error in **Herrnhuter Lebenslauf**:
   - *Row*: P0410000
@@ -1690,11 +1640,6 @@ Gnadenfelder Flora`**
   - *Row*: P0420000
   - *Error Message*: **URL is not valid: nein (2024-11-20)**
   - *Causing value*: **`nein (2024-11-20) `**
-
-- [ ] Error in **Geburt - Ort**:
-  - *Row*: P0420000
-  - *Error Message*: **LocationID must start with 'L': Barby**
-  - *Causing value*: **`Barby`**
 
 - [ ] Error in **Tod - Ort**:
   - *Row*: P0420000
@@ -2809,16 +2754,6 @@ Im Funkenachlass DD |`
   - *Causing value*: **`Kontrolle im Nationalherbarium Belgien als Acession Nr. 100?`**
 
 ### P0800000
-
-- [ ] Error in **Tod - Ort**:
-  - *Row*: P0800000
-  - *Error Message*: **LocationID must start with 'L': Herrnhut**
-  - *Causing value*: **`Herrnhut`**
-
-- [ ] Error in **Herrnhuter Lebenslauf**:
-  - *Row*: P0800000
-  - *Error Message*: **Invalid work id: offen (should be R-ID, or M-ID)**
-  - *Causing value*: **`offen`**
 
 - [ ] Error in **Erwähnungen der Person in Werken ohne botanischen Kontext durch Andere**:
   - *Row*: P0800000
@@ -4576,6 +4511,18 @@ Adolf Bastian {R0008300}`
   - *Error Message*: **Expected 4 parts, got 1: Beschäftigung mit Botanik in Gnadenfeld**
   - *Causing value*: **`Beschäftigung mit Botanik in Gnadenfeld`**
 
+### P1335000
+
+- [ ] Error in **Zugehörigkeit Herrnhuter Brüdergemeine**:
+  - *Row*: P1335000
+  - *Error Message*: **Provided string is not in codelist: nein**
+  - *Causing value*: **`nein`**
+
+- [ ] Error in **Tod - Ort**:
+  - *Row*: P1335000
+  - *Error Message*: **Invalid format for LocationID: L075000**
+  - *Causing value*: **`L075000`**
+
 ### P1340000
 
 - [ ] Error in **Wirkungsorte**:
@@ -4833,11 +4780,6 @@ Matthias Schönhofer: Letters from an American Botanist: The Correspondences of 
 https://www.s2a3.org.za/bio/Biograph_final.php?serial=2398`
 
 ### P1400000
-
-- [ ] Error in **Links - Bionomia**:
-  - *Row*: P1400000
-  - *Error Message*: **URL is not valid: anlegen, wenn wikidata**
-  - *Causing value*: **`anlegen, wenn wikidata`**
 
 - [ ] Error in **Geburt - Ort**:
   - *Row*: P1400000
@@ -5202,6 +5144,11 @@ Sagorski: "Zwei neue Rubusformen (Sonderdruck)", in: Leimbach 12 (1894), Nr. 1 `
   - *Causing value*: **`Hardtke`**
 
 ### P1495000
+
+- [ ] Error in **Links - Wikidata**:
+  - *Row*: P1495000
+  - *Error Message*: **Invalid Wikidata URL: https://nl.wikipedia.org/wiki/Theophilus_Salomo_Schumann (expected a plain 'https://www.wikidata.org/wiki/Q<id>' link with no query string or fragment)**
+  - *Causing value*: **`https://nl.wikipedia.org/wiki/Theophilus_Salomo_Schumann`**
 
 - [ ] Error in **Zugehörigkeit Herrnhuter Brüdergemeine**:
   - *Row*: P1495000
@@ -6715,12 +6662,26 @@ kalmückischen Sprache`**
 
 ## Orte
 
+### L075000
+
+- [ ] Error in **ID**:
+  - *Row*: L075000
+  - *Error Message*: **Invalid format for LocationID: L075000**
+  - *Causing value*: **`L075000`**
+
 ### L1101000
 
 - [ ] Error in **Wikidata**:
   - *Row*: L1101000
   - *Error Message*: **URL is not valid: w.wikidata.org/wiki/Q570684**
   - *Causing value*: **`w.wikidata.org/wiki/Q570684`**
+
+### L2300000
+
+- [ ] Error in **Wikidata**:
+  - *Row*: L2300000
+  - *Error Message*: **Invalid Wikidata URL: https://www.geonames.org/955607/silo.html (expected a plain 'https://www.wikidata.org/wiki/Q<id>' link with no query string or fragment)**
+  - *Causing value*: **`https://www.geonames.org/955607/silo.html`**
 
 ## Sammlungen
 

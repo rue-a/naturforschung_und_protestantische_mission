@@ -2467,7 +2467,7 @@
         {
           "id": "P0950000",
           "label": "Heinrich Kramer",
-          "link": null,
+          "link": "https://www.wikidata.org/wiki/Q141749403",
           "source": {
             "type": "Druck",
             "id": "R0006500",
@@ -3910,7 +3910,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141751092",
         "source": null
       },
       "gnd": {
@@ -5258,18 +5258,37 @@
     "birth": {
       "date": {
         "label": "24. November 1833",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
       "location": null
     },
     "death": {
-      "date": null,
+      "date": {
+        "label": "17. Dezember 1914",
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
+        "notes": null
+      },
       "location": {
         "id": "L1120000",
         "label": "Herrnhut",
         "link": "https://www.wikidata.org/wiki/Q165140",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       }
     },
@@ -5331,7 +5350,26 @@
       "conformsTo": [
         "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
       ],
-      "features": []
+      "features": [
+        {
+          "type": "Feature",
+          "featureType": "death",
+          "time": {
+            "date": "1914-12-17"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              14.741666666,
+              51.016666666
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q165140",
+            "place_name": "Herrnhut"
+          }
+        }
+      ]
     }
   },
   {
@@ -5361,18 +5399,50 @@
     "birth": {
       "date": {
         "label": "8. Dezember 1844",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
-      "location": null
+      "location": {
+        "id": "L1120000",
+        "label": "Herrnhut",
+        "link": "https://www.wikidata.org/wiki/Q165140",
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
+        "notes": null
+      }
     },
     "death": {
       "date": {
         "label": "3. Dezember 1889",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
-      "location": null
+      "location": {
+        "id": "L1120000",
+        "label": "Herrnhut",
+        "link": "https://www.wikidata.org/wiki/Q165140",
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
+        "notes": null
+      }
     },
     "places_of_effect": [],
     "moravian_curriculum_vitae": [],
@@ -5410,7 +5480,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141751113",
         "source": null
       },
       "gnd": {
@@ -5432,7 +5502,44 @@
       "conformsTo": [
         "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
       ],
-      "features": []
+      "features": [
+        {
+          "type": "Feature",
+          "featureType": "birth",
+          "time": {
+            "date": "1844-12-08"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              14.741666666,
+              51.016666666
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q165140",
+            "place_name": "Herrnhut"
+          }
+        },
+        {
+          "type": "Feature",
+          "featureType": "death",
+          "time": {
+            "date": "1889-12-03"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              14.741666666,
+              51.016666666
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q165140",
+            "place_name": "Herrnhut"
+          }
+        }
+      ]
     }
   },
   {
@@ -5462,7 +5569,12 @@
     "birth": {
       "date": {
         "label": "27. September 1802",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
       "location": null
@@ -5470,14 +5582,24 @@
     "death": {
       "date": {
         "label": "15. August 1872",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
       "location": {
         "id": "L0400000",
         "label": "Berthelsdorf",
         "link": "https://www.wikidata.org/wiki/Q502553",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       }
     },
@@ -5526,7 +5648,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141751125",
         "source": null
       },
       "gnd": {
@@ -8253,7 +8375,16 @@
     },
     "member_of_moravians": [],
     "birth": {
-      "date": null,
+      "date": {
+        "label": "25. Februar 1764",
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
+        "notes": null
+      },
       "location": null
     },
     "death": {
@@ -8405,7 +8536,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141751132",
         "source": null
       },
       "gnd": {
@@ -9014,15 +9145,25 @@
     "birth": {
       "date": {
         "label": "15. Mai 1852",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
       "location": null
     },
     "death": {
       "date": {
-        "label": "9398",
-        "source": null,
+        "label": "23. September 1925",
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
       "location": null
@@ -9063,7 +9204,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141751145",
         "source": null
       },
       "gnd": {
@@ -10668,18 +10809,39 @@
     "birth": {
       "date": {
         "label": "22. September 1826",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
       "location": null
     },
     "death": {
       "date": {
-        "label": "4080",
-        "source": null,
+        "label": "3. März 1911",
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
-      "location": null
+      "location": {
+        "id": "L1120000",
+        "label": "Herrnhut",
+        "link": "https://www.wikidata.org/wiki/Q165140",
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
+        "notes": null
+      }
     },
     "places_of_effect": [],
     "moravian_curriculum_vitae": [],
@@ -10722,7 +10884,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141751166",
         "source": null
       },
       "gnd": {
@@ -10744,7 +10906,26 @@
       "conformsTo": [
         "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
       ],
-      "features": []
+      "features": [
+        {
+          "type": "Feature",
+          "featureType": "death",
+          "time": {
+            "date": "1911-03-03"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              14.741666666,
+              51.016666666
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q165140",
+            "place_name": "Herrnhut"
+          }
+        }
+      ]
     }
   },
   {
@@ -11469,18 +11650,50 @@
     "birth": {
       "date": {
         "label": "2. Februar 1789",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
-      "location": null
+      "location": {
+        "id": "L1120000",
+        "label": "Herrnhut",
+        "link": "https://www.wikidata.org/wiki/Q165140",
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
+        "notes": null
+      }
     },
     "death": {
       "date": {
         "label": "9. Februar 1834",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
-      "location": null
+      "location": {
+        "id": "L1120000",
+        "label": "Herrnhut",
+        "link": "https://www.wikidata.org/wiki/Q165140",
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
+        "notes": null
+      }
     },
     "places_of_effect": [],
     "moravian_curriculum_vitae": [],
@@ -11518,7 +11731,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749386",
         "source": null
       },
       "gnd": {
@@ -11540,7 +11753,44 @@
       "conformsTo": [
         "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
       ],
-      "features": []
+      "features": [
+        {
+          "type": "Feature",
+          "featureType": "birth",
+          "time": {
+            "date": "1789-02-02"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              14.741666666,
+              51.016666666
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q165140",
+            "place_name": "Herrnhut"
+          }
+        },
+        {
+          "type": "Feature",
+          "featureType": "death",
+          "time": {
+            "date": "1834-02-09"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              14.741666666,
+              51.016666666
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q165140",
+            "place_name": "Herrnhut"
+          }
+        }
+      ]
     }
   },
   {
@@ -11570,7 +11820,12 @@
     "birth": {
       "date": {
         "label": "15. Juni 1840",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
       "location": null
@@ -11578,10 +11833,26 @@
     "death": {
       "date": {
         "label": "12. Dezember 1931",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
-      "location": null
+      "location": {
+        "id": "L1120000",
+        "label": "Herrnhut",
+        "link": "https://www.wikidata.org/wiki/Q165140",
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
+        "notes": null
+      }
     },
     "places_of_effect": [],
     "moravian_curriculum_vitae": [],
@@ -11619,7 +11890,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q137669042",
         "source": null
       },
       "gnd": {
@@ -11641,7 +11912,26 @@
       "conformsTo": [
         "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
       ],
-      "features": []
+      "features": [
+        {
+          "type": "Feature",
+          "featureType": "death",
+          "time": {
+            "date": "1931-12-12"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              14.741666666,
+              51.016666666
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q165140",
+            "place_name": "Herrnhut"
+          }
+        }
+      ]
     }
   },
   {
@@ -12302,14 +12592,39 @@
     "birth": {
       "date": {
         "label": "1. Dezember 1855",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
       "location": null
     },
     "death": {
-      "date": null,
-      "location": null
+      "date": {
+        "label": "20. August 1940",
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
+        "notes": null
+      },
+      "location": {
+        "id": "L1120000",
+        "label": "Herrnhut",
+        "link": "https://www.wikidata.org/wiki/Q165140",
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
+        "notes": null
+      }
     },
     "places_of_effect": [],
     "moravian_curriculum_vitae": [],
@@ -12347,7 +12662,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749388",
         "source": null
       },
       "gnd": {
@@ -12369,7 +12684,26 @@
       "conformsTo": [
         "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
       ],
-      "features": []
+      "features": [
+        {
+          "type": "Feature",
+          "featureType": "death",
+          "time": {
+            "date": "1940-08-20"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              14.741666666,
+              51.016666666
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q165140",
+            "place_name": "Herrnhut"
+          }
+        }
+      ]
     }
   },
   {
@@ -12399,15 +12733,36 @@
     "birth": {
       "date": {
         "label": "23. August 1773",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
-      "location": null
+      "location": {
+        "id": "L0200000",
+        "label": "Barby",
+        "link": "https://www.wikidata.org/wiki/Q530185",
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
+        "notes": null
+      }
     },
     "death": {
       "date": {
         "label": "10. August 1843",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0000100",
+          "label": "Ludwig Becker: \"Die Pflege der Naturwissenschaften in der Herrnhuter Brüdergemeine\", in: Unitas Fratrum 55/56 (2005), S. 17-51.",
+          "link": null
+        },
         "notes": null
       },
       "location": null
@@ -12470,7 +12825,26 @@
       "conformsTo": [
         "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
       ],
-      "features": []
+      "features": [
+        {
+          "type": "Feature",
+          "featureType": "birth",
+          "time": {
+            "date": "1773-08-23"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              11.8838245,
+              51.9667595
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q530185",
+            "place_name": "Barby"
+          }
+        }
+      ]
     }
   },
   {
@@ -12678,7 +13052,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749390",
         "source": null
       },
       "gnd": {
@@ -12890,7 +13264,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749389",
         "source": null
       },
       "gnd": {
@@ -13327,7 +13701,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749393",
         "source": null
       },
       "gnd": {
@@ -13428,7 +13802,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749392",
         "source": null
       },
       "gnd": {
@@ -13534,7 +13908,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749391",
         "source": null
       },
       "gnd": {
@@ -14125,7 +14499,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749394",
         "source": null
       },
       "gnd": {
@@ -14381,7 +14755,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749396",
         "source": null
       },
       "gnd": {
@@ -14605,7 +14979,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749397",
         "source": null
       },
       "gnd": {
@@ -14706,7 +15080,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749398",
         "source": null
       },
       "gnd": {
@@ -14963,7 +15337,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749395",
         "source": null
       },
       "gnd": {
@@ -15294,7 +15668,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749399",
         "source": null
       },
       "gnd": {
@@ -15364,18 +15738,37 @@
     "member_of_moravians": [],
     "birth": {
       "date": {
-        "label": null,
-        "source": null,
+        "label": "30. Dezember 1813",
+        "source": {
+          "type": "Druck",
+          "id": "R0000500",
+          "label": "Hans-Jürgen Hardtke; Klenke Friedemann; Manfred Ranft (Hg.): Biographien sächsischer Botaniker, in Berichte der Arbeitsgemeinschaft sächsische Botaniker 19 (2004).",
+          "link": null
+        },
         "notes": null
       },
       "location": {
+        "id": "L0951000",
+        "label": "Fulneck",
+        "link": "https://www.wikidata.org/wiki/Q5508369",
+        "source": {
+          "type": "Druck",
+          "id": "R0000500",
+          "label": "Hans-Jürgen Hardtke; Klenke Friedemann; Manfred Ranft (Hg.): Biographien sächsischer Botaniker, in Berichte der Arbeitsgemeinschaft sächsische Botaniker 19 (2004).",
+          "link": null
+        },
         "notes": null
       }
     },
     "death": {
       "date": {
-        "label": null,
-        "source": null,
+        "label": "12. Dezember 1894",
+        "source": {
+          "type": "Druck",
+          "id": "R0000500",
+          "label": "Hans-Jürgen Hardtke; Klenke Friedemann; Manfred Ranft (Hg.): Biographien sächsischer Botaniker, in Berichte der Arbeitsgemeinschaft sächsische Botaniker 19 (2004).",
+          "link": null
+        },
         "notes": null
       },
       "location": {
@@ -15398,7 +15791,24 @@
       "focuses": [],
       "contribution_to_collections": {
         "object_evidence": [],
-        "database_evidence": [],
+        "database_evidence": [
+          {
+            "id": "C-GLM (https://id.senckenberg.de/object/sesam-1493672)",
+            "label": "[fallback value: C-GLM (https://id.senckenberg.de/object/sesam-1493672)]",
+            "link": null,
+            "nybg_herbarium_code": null,
+            "holding_institutions": [],
+            "source": null
+          },
+          {
+            "id": "C-MANCH (https://gbif.org/occurrence/1933009760)",
+            "label": "[fallback value: C-MANCH (https://gbif.org/occurrence/1933009760)]",
+            "link": null,
+            "nybg_herbarium_code": null,
+            "holding_institutions": [],
+            "source": null
+          }
+        ],
         "literature_evidence": [],
         "notes": null
       },
@@ -15450,7 +15860,26 @@
       "conformsTo": [
         "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
       ],
-      "features": []
+      "features": [
+        {
+          "type": "Feature",
+          "featureType": "birth",
+          "time": {
+            "date": "1813-12-30"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -1.6648,
+              53.7837
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q5508369",
+            "place_name": "Fulneck"
+          }
+        }
+      ]
     }
   },
   {
@@ -17686,7 +18115,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749400",
         "source": null
       },
       "gnd": {
@@ -18833,28 +19262,61 @@
     "member_of_moravians": [],
     "birth": {
       "date": {
-        "label": "1762",
-        "source": null,
+        "label": "13. September 1762",
+        "source": {
+          "type": "Druck",
+          "id": "R0015800",
+          "label": "Lebenslauf des verheiratheten Bruders Christian Gottlieb Hüffel",
+          "link": "https://dai.mun.ca/pdfs/nachrichten/NachrichtenausderBruderGemeine1842no05.pdf"
+        },
         "notes": null
       },
       "location": {
         "id": "L1500000",
         "label": "Kleinwelka",
         "link": "https://www.wikidata.org/wiki/Q159916",
-        "source": null,
+        "source": {
+          "type": "Druck",
+          "id": "R0015800",
+          "label": "Lebenslauf des verheiratheten Bruders Christian Gottlieb Hüffel",
+          "link": "https://dai.mun.ca/pdfs/nachrichten/NachrichtenausderBruderGemeine1842no05.pdf"
+        },
         "notes": null
       }
     },
     "death": {
       "date": {
-        "label": "1842",
-        "source": null,
+        "label": "7. Juni 1842",
+        "source": {
+          "type": "Druck",
+          "id": "R0015800",
+          "label": "Lebenslauf des verheiratheten Bruders Christian Gottlieb Hüffel",
+          "link": "https://dai.mun.ca/pdfs/nachrichten/NachrichtenausderBruderGemeine1842no05.pdf"
+        },
         "notes": null
       },
-      "location": null
+      "location": {
+        "id": "L1120000",
+        "label": "Herrnhut",
+        "link": "https://www.wikidata.org/wiki/Q165140",
+        "source": {
+          "type": "Druck",
+          "id": "R0015800",
+          "label": "Lebenslauf des verheiratheten Bruders Christian Gottlieb Hüffel",
+          "link": "https://dai.mun.ca/pdfs/nachrichten/NachrichtenausderBruderGemeine1842no05.pdf"
+        },
+        "notes": null
+      }
     },
     "places_of_effect": [],
-    "moravian_curriculum_vitae": [],
+    "moravian_curriculum_vitae": [
+      {
+        "id": "R0015800",
+        "label": "Lebenslauf des verheiratheten Bruders Christian Gottlieb Hüffel",
+        "link": "https://dai.mun.ca/pdfs/nachrichten/NachrichtenausderBruderGemeine1842no05.pdf",
+        "source": null
+      }
+    ],
     "relatives": {
       "siblings": [],
       "spouses": [],
@@ -18868,7 +19330,21 @@
     "botany": {
       "focuses": [],
       "contribution_to_collections": {
-        "object_evidence": [],
+        "object_evidence": [
+          {
+            "id": "C-PH",
+            "label": "Herbarium PH",
+            "link": "https://ansp.org/research/systematics-evolution/botany/botany-collections/",
+            "nybg_herbarium_code": "PH",
+            "holding_institutions": [
+              "Academy of Natural Sciences of Drexel University"
+            ],
+            "source": {
+              "type": "Web",
+              "label": "https://midatlanticherbaria.org/portal/collections/individual/index.php?occid=21303641"
+            }
+          }
+        ],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": null
@@ -18896,7 +19372,7 @@
     },
     "links": {
       "wikidata": {
-        "label": "https://www.wikidata.org/wiki/Q112117739",
+        "label": "https://www.wikidata.org/wiki/Q19423660",
         "source": null
       },
       "gnd": {
@@ -18926,7 +19402,7 @@
           "type": "Feature",
           "featureType": "birth",
           "time": {
-            "date": "1762"
+            "date": "1762-09-13"
           },
           "geometry": {
             "type": "Point",
@@ -18938,6 +19414,24 @@
           "properties": {
             "location_wikidata": "https://www.wikidata.org/wiki/Q159916",
             "place_name": "Kleinwelka"
+          }
+        },
+        {
+          "type": "Feature",
+          "featureType": "death",
+          "time": {
+            "date": "1842-06-07"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              14.741666666,
+              51.016666666
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q165140",
+            "place_name": "Herrnhut"
           }
         }
       ]
@@ -19023,7 +19517,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749401",
         "source": null
       },
       "gnd": {
@@ -21302,7 +21796,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749402",
         "source": null
       },
       "gnd": {
@@ -21799,7 +22293,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749404",
         "source": null
       },
       "gnd": {
@@ -21908,7 +22402,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749403",
         "source": null
       },
       "gnd": {
@@ -22021,7 +22515,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749405",
         "source": null
       },
       "gnd": {
@@ -22828,7 +23322,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q122706238",
         "source": null
       },
       "gnd": {
@@ -24177,7 +24671,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141994304",
         "source": null
       },
       "gnd": {
@@ -24683,6 +25177,114 @@
       },
       "bionomia": {
         "label": "https://bionomia.net/Q136674237",
+        "source": null
+      },
+      "saebi": {
+        "label": null,
+        "source": null
+      }
+    },
+    "life_trajectory": {
+      "type": "FeatureCollection",
+      "conformsTo": [
+        "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
+      ],
+      "features": []
+    }
+  },
+  {
+    "id": "P1096000",
+    "visible": null,
+    "name": {
+      "preferred": {
+        "label": "Johannes Meissel",
+        "source": null
+      },
+      "surname": {
+        "label": "Meissel",
+        "source": null
+      },
+      "birth_name": {
+        "label": null,
+        "source": null
+      },
+      "given_name": {
+        "label": "Johannes",
+        "source": null
+      },
+      "affixes": null,
+      "notes": null
+    },
+    "member_of_moravians": [],
+    "birth": {
+      "date": {
+        "label": null,
+        "source": null,
+        "notes": null
+      },
+      "location": {
+        "notes": null
+      }
+    },
+    "death": {
+      "date": {
+        "label": null,
+        "source": null,
+        "notes": null
+      },
+      "location": {
+        "notes": null
+      }
+    },
+    "places_of_effect": [],
+    "moravian_curriculum_vitae": [],
+    "relatives": {
+      "siblings": [],
+      "spouses": [],
+      "children": [],
+      "notes": null
+    },
+    "contact": {
+      "with_moravians": [],
+      "with_non_moravians": []
+    },
+    "botany": {
+      "focuses": [],
+      "contribution_to_collections": {
+        "object_evidence": [],
+        "database_evidence": [],
+        "literature_evidence": [],
+        "notes": null
+      },
+      "works": {
+        "manuscripts": [],
+        "printed": []
+      },
+      "citations": {
+        "in_botanical_works_by_others": []
+      }
+    },
+    "works": {
+      "without_botanical_context": []
+    },
+    "citations": {
+      "in_non_botanical_works_by_others": []
+    },
+    "links": {
+      "wikidata": {
+        "label": "https://www.wikidata.org/wiki/Q1698030",
+        "source": null
+      },
+      "gnd": {
+        "label": null,
+        "source": null
+      },
+      "factgrid": {
+        "label": null,
+        "source": null
+      },
+      "bionomia": {
+        "label": null,
         "source": null
       },
       "saebi": {
@@ -25376,7 +25978,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141994192",
         "source": null
       },
       "gnd": {
@@ -26620,7 +27222,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q55125411",
         "source": null
       },
       "gnd": {
@@ -26721,7 +27323,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q60840209",
         "source": null
       },
       "gnd": {
@@ -26823,7 +27425,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749406",
         "source": null
       },
       "gnd": {
@@ -27320,7 +27922,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q94933152",
         "source": null
       },
       "gnd": {
@@ -27827,6 +28429,149 @@
     }
   },
   {
+    "id": "P1335000",
+    "visible": false,
+    "name": {
+      "preferred": {
+        "label": "Heinrich Gottlieb Ludwig Reichenbach",
+        "source": null
+      },
+      "surname": {
+        "label": "Reichenbach",
+        "source": null
+      },
+      "birth_name": {
+        "label": null,
+        "source": null
+      },
+      "given_name": {
+        "label": "Heinrich Gottlieb Ludwig",
+        "source": null
+      },
+      "affixes": null,
+      "notes": null
+    },
+    "member_of_moravians": [],
+    "birth": {
+      "date": {
+        "label": "8. Januar 1793",
+        "source": null,
+        "notes": null
+      },
+      "location": {
+        "id": "L1580000",
+        "label": "Leipzig",
+        "link": "https://www.wikidata.org/wiki/Q2079",
+        "source": null,
+        "notes": null
+      }
+    },
+    "death": {
+      "date": {
+        "label": "17. März 1879",
+        "source": null,
+        "notes": null
+      },
+      "location": null
+    },
+    "places_of_effect": [],
+    "moravian_curriculum_vitae": [],
+    "relatives": {
+      "siblings": [],
+      "spouses": [],
+      "children": [],
+      "notes": null
+    },
+    "contact": {
+      "with_moravians": [
+        {
+          "id": "P0220000",
+          "label": "Johann Christian Breutel",
+          "link": "https://www.wikidata.org/wiki/Q21415674",
+          "source": {
+            "type": "Manuskript",
+            "id": "M0049000",
+            "label": "Brief von Johann Christian Breutel an Ludwig Reichenbach, 24. September 1832",
+            "link": null,
+            "archive": "Naturhistorisches Museum Wien",
+            "archive_abbreviation": "NHM"
+          }
+        }
+      ],
+      "with_non_moravians": []
+    },
+    "botany": {
+      "focuses": [],
+      "contribution_to_collections": {
+        "object_evidence": [],
+        "database_evidence": [],
+        "literature_evidence": [],
+        "notes": null
+      },
+      "works": {
+        "manuscripts": [],
+        "printed": []
+      },
+      "citations": {
+        "in_botanical_works_by_others": []
+      }
+    },
+    "works": {
+      "without_botanical_context": []
+    },
+    "citations": {
+      "in_non_botanical_works_by_others": []
+    },
+    "links": {
+      "wikidata": {
+        "label": "https://www.wikidata.org/wiki/Q58053",
+        "source": null
+      },
+      "gnd": {
+        "label": "https://explore.gnd.network/gnd/115358471?term=Heinrich%20Gottlieb%20Ludwig%20Reichenbach&rows=25&pos=1",
+        "source": null
+      },
+      "factgrid": {
+        "label": null,
+        "source": null
+      },
+      "bionomia": {
+        "label": null,
+        "source": null
+      },
+      "saebi": {
+        "label": null,
+        "source": null
+      }
+    },
+    "life_trajectory": {
+      "type": "FeatureCollection",
+      "conformsTo": [
+        "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
+      ],
+      "features": [
+        {
+          "type": "Feature",
+          "featureType": "birth",
+          "time": {
+            "date": "1793-01-08"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              12.3747329,
+              51.3406321
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q2079",
+            "place_name": "Leipzig"
+          }
+        }
+      ]
+    }
+  },
+  {
     "id": "P1340000",
     "visible": true,
     "name": {
@@ -28315,7 +29060,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q136121466",
         "source": null
       },
       "gnd": {
@@ -28420,7 +29165,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749407",
         "source": null
       },
       "gnd": {
@@ -28626,7 +29371,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749408",
         "source": null
       },
       "gnd": {
@@ -28870,7 +29615,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749409",
         "source": null
       },
       "gnd": {
@@ -28881,7 +29626,10 @@
         "label": null,
         "source": null
       },
-      "bionomia": null,
+      "bionomia": {
+        "label": "https://bionomia.net/Q141749409",
+        "source": null
+      },
       "saebi": {
         "label": null,
         "source": null
@@ -28973,7 +29721,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749411",
         "source": null
       },
       "gnd": {
@@ -29076,7 +29824,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749410",
         "source": null
       },
       "gnd": {
@@ -30334,10 +31082,7 @@
       "in_non_botanical_works_by_others": []
     },
     "links": {
-      "wikidata": {
-        "label": "https://nl.wikipedia.org/wiki/Theophilus_Salomo_Schumann",
-        "source": null
-      },
+      "wikidata": null,
       "gnd": {
         "label": "https://d-nb.info/gnd/138347301",
         "source": null
@@ -32817,7 +33562,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749412",
         "source": null
       },
       "gnd": {
@@ -32918,7 +33663,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749413",
         "source": null
       },
       "gnd": {
@@ -33024,7 +33769,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q141749414",
         "source": null
       },
       "gnd": {
@@ -33124,7 +33869,7 @@
         {
           "id": "P0960000",
           "label": "Herbert Kramer",
-          "link": null,
+          "link": "https://www.wikidata.org/wiki/Q141749405",
           "source": {
             "type": "Druck",
             "id": "R0015500",
@@ -37512,7 +38257,7 @@
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q136635980",
         "source": null
       },
       "gnd": {

@@ -141,7 +141,15 @@
         "description": null,
         "founder": null,
         "events": {
-          "births": [],
+          "births": [
+            {
+              "id": "P0420000",
+              "name": "Jakob Friedrich Fries",
+              "wikidata": "https://www.wikidata.org/wiki/Q77436",
+              "date": "1773-08-23",
+              "date_formatted": "23. August 1773"
+            }
+          ],
           "deaths": [
             {
               "id": "P0170000",
@@ -503,7 +511,7 @@
             {
               "id": "P0200000",
               "name": "Franz Peter Brahts",
-              "wikidata": null,
+              "wikidata": "https://www.wikidata.org/wiki/Q141751125",
               "date": "1872-08-15",
               "date_formatted": "15. August 1872"
             },
@@ -729,6 +737,36 @@
               "date_formatted": "9. August 1873"
             }
           ],
+          "deaths": [],
+          "places_of_effect": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": null,
+      "featureType": "HerrnhutLocation",
+      "time": {
+        "interval": [
+          "1206-01-01",
+          ".."
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.7381437,
+          51.0493286
+        ]
+      },
+      "properties": {
+        "name": "Dresden",
+        "variants": [],
+        "wikidata": "https://www.wikidata.org/wiki/Q1731",
+        "description": "Landeshauptstadt des Freistaates Sachsen, Deutschland",
+        "founder": null,
+        "events": {
+          "births": [],
           "deaths": [],
           "places_of_effect": []
         }
@@ -985,6 +1023,13 @@
               "wikidata": "https://www.wikidata.org/wiki/Q125843987",
               "date": "1797-05-04",
               "date_formatted": "4. Mai 1797"
+            },
+            {
+              "id": "P0615000",
+              "name": "Alexander Cossart Hasse",
+              "wikidata": "https://www.wikidata.org/wiki/Q4719095",
+              "date": "1813-12-30",
+              "date_formatted": "30. Dezember 1813"
             }
           ],
           "deaths": [],
@@ -1634,11 +1679,25 @@
               "date_formatted": "17. April 1867"
             },
             {
+              "id": "P0190000",
+              "name": "Maximilian Bourquin",
+              "wikidata": "https://www.wikidata.org/wiki/Q141751113",
+              "date": "1844-12-08",
+              "date_formatted": "8. Dezember 1844"
+            },
+            {
               "id": "P0260000",
               "name": "Hugo Theodor Christoph",
               "wikidata": "https://www.wikidata.org/wiki/Q3814258",
               "date": "1831-04-16",
               "date_formatted": "16. April 1831"
+            },
+            {
+              "id": "P0360000",
+              "name": "Christian Renatus (jun.) Erxleben",
+              "wikidata": "https://www.wikidata.org/wiki/Q141749386",
+              "date": "1789-02-02",
+              "date_formatted": "2. Februar 1789"
             },
             {
               "id": "P1700000",
@@ -1653,13 +1712,48 @@
               "id": "P0180000",
               "name": "Johann Heinrich Theodor Bourquin",
               "wikidata": "https://www.wikidata.org/wiki/Q141747130",
-              "date": null,
-              "date_formatted": null
+              "date": "1914-12-17",
+              "date_formatted": "17. Dezember 1914"
+            },
+            {
+              "id": "P0190000",
+              "name": "Maximilian Bourquin",
+              "wikidata": "https://www.wikidata.org/wiki/Q141751113",
+              "date": "1889-12-03",
+              "date_formatted": "3. Dezember 1889"
+            },
+            {
+              "id": "P0330000",
+              "name": "Heinrich Alfred Deutschberg",
+              "wikidata": "https://www.wikidata.org/wiki/Q141751166",
+              "date": "1911-03-03",
+              "date_formatted": "3. März 1911"
+            },
+            {
+              "id": "P0360000",
+              "name": "Christian Renatus (jun.) Erxleben",
+              "wikidata": "https://www.wikidata.org/wiki/Q141749386",
+              "date": "1834-02-09",
+              "date_formatted": "9. Februar 1834"
+            },
+            {
+              "id": "P0370000",
+              "name": "Theodor Erxleben",
+              "wikidata": "https://www.wikidata.org/wiki/Q137669042",
+              "date": "1931-12-12",
+              "date_formatted": "12. Dezember 1931"
+            },
+            {
+              "id": "P0410000",
+              "name": "Gottfried August Freytag",
+              "wikidata": "https://www.wikidata.org/wiki/Q141749388",
+              "date": "1940-08-20",
+              "date_formatted": "20. August 1940"
             },
             {
               "id": "P0610000",
               "name": "Eugenius Hartwig",
-              "wikidata": null,
+              "wikidata": "https://www.wikidata.org/wiki/Q141749399",
               "date": "1879-12-28",
               "date_formatted": "28. Dezember 1879"
             },
@@ -1683,6 +1777,13 @@
               "wikidata": "https://www.wikidata.org/wiki/Q130358368",
               "date": "1878-05-16",
               "date_formatted": "16. Mai 1878"
+            },
+            {
+              "id": "P0800000",
+              "name": "Christian Gottlieb Hüffel",
+              "wikidata": "https://www.wikidata.org/wiki/Q19423660",
+              "date": "1842-06-07",
+              "date_formatted": "7. Juni 1842"
             },
             {
               "id": "P0820000",
@@ -2006,9 +2107,9 @@
             {
               "id": "P0800000",
               "name": "Christian Gottlieb Hüffel",
-              "wikidata": "https://www.wikidata.org/wiki/Q112117739",
-              "date": "1762",
-              "date_formatted": "1762"
+              "wikidata": "https://www.wikidata.org/wiki/Q19423660",
+              "date": "1762-09-13",
+              "date_formatted": "13. September 1762"
             }
           ],
           "deaths": [
@@ -2158,6 +2259,39 @@
         "founder": null,
         "events": {
           "births": [],
+          "deaths": [],
+          "places_of_effect": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L1580000",
+      "featureType": "HerrnhutLocation",
+      "time": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.3747329,
+          51.3406321
+        ]
+      },
+      "properties": {
+        "name": "Leipzig",
+        "variants": [],
+        "wikidata": "https://www.wikidata.org/wiki/Q2079",
+        "description": "Großstadt in Sachsen, Deutschland",
+        "founder": null,
+        "events": {
+          "births": [
+            {
+              "id": "P1335000",
+              "name": "Heinrich Gottlieb Ludwig Reichenbach",
+              "wikidata": "https://www.wikidata.org/wiki/Q58053",
+              "date": "1793-01-08",
+              "date_formatted": "8. Januar 1793"
+            }
+          ],
           "deaths": [],
           "places_of_effect": []
         }
@@ -3513,7 +3647,7 @@
             "lang": ""
           }
         ],
-        "wikidata": "https://www.geonames.org/955607/silo.html",
+        "wikidata": null,
         "description": null,
         "founder": null,
         "events": {

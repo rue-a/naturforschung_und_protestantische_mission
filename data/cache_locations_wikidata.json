@@ -625,5 +625,23 @@
     "start": "0953-01-01T00:00:00Z",
     "end": null,
     "founder": null
+  },
+  "Q1731": {
+    "coordinates": {
+      "lat": 51.0493286,
+      "lon": 13.7381437
+    },
+    "start": "1206-01-01T00:00:00Z",
+    "end": null,
+    "founder": null
+  },
+  "Q2079": {
+    "coordinates": {
+      "lat": 51.3406321,
+      "lon": 12.3747329
+    },
+    "start": null,
+    "end": null,
+    "founder": null
   }
 }

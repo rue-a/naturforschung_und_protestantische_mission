@@ -211,6 +211,28 @@ class URL(AttestableDatatype):
         }
 
 
+class WikidataQidURL(URL):
+    """A Wikidata entity URL, e.g. 'https://www.wikidata.org/wiki/Q2079'.
+
+    Rejects URLs carrying extra query strings or fragments (e.g. the
+    '?wprov=srpw1_0' tracking parameter Wikidata adds to shared links), since
+    those break downstream QID extraction for SPARQL queries.
+    """
+
+    PATTERN = r"^https?://(www\.)?wikidata\.org/(wiki|entity)/(Q\d+)$"
+
+    def _parse_value(self, url_string):
+        super()._parse_value(url_string)
+        match = re.fullmatch(self.PATTERN, url_string)
+        if not match:
+            raise ValueError(
+                f"Invalid Wikidata URL: {url_string} (expected a plain "
+                "'https://www.wikidata.org/wiki/Q<id>' link with no query "
+                "string or fragment)"
+            )
+        self.qid = match.group(3)
+
+
 class ID(AttestableDatatype, ABC):
     PREFIX: str = None
     PATTERN: str = None

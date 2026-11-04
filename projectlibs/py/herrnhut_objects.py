@@ -9,6 +9,7 @@ from projectlibs.py.field_datatypes import (
     String,
     EncodedString,
     URL,
+    WikidataQidURL,
     ISO8601_2_Date,
     PlaceOfEffect,
     Variant,
@@ -112,7 +113,7 @@ class HerrnhutPerson(HerrnhutObject):
 
         self.links = SimpleNamespace()
         self.links.wikidata = self._parse_field(
-            "Links - Wikidata", input_data["Links - Wikidata"], URL
+            "Links - Wikidata", input_data["Links - Wikidata"], WikidataQidURL
         )
         self.links.gnd = self._parse_field(
             "Links - GND", input_data["Links - GND"], URL
@@ -336,7 +337,9 @@ class HerrnhutPerson(HerrnhutObject):
                 "given_name": self.name.given_name.to_dict(r)
                 if self.name.given_name
                 else None,
-                "affixes": [affix.to_dict(r) for affix in self.name.affixes] if self.name.affixes else None,
+                "affixes": [affix.to_dict(r) for affix in self.name.affixes]
+                if self.name.affixes
+                else None,
                 "notes": getattr(self.name.notes, "value", None),
             },
             "member_of_moravians": [
@@ -594,7 +597,9 @@ class HerrnhutLocation(HerrnhutObject):
         self.variants = self._parse_list_field(
             "Varianten", input_data["Varianten"], Variant
         )
-        self.wikidata = self._parse_field("Wikidata", input_data["Wikidata"], URL)
+        self.wikidata = self._parse_field(
+            "Wikidata", input_data["Wikidata"], WikidataQidURL
+        )
         self.description = self._parse_field(
             "Beschreibung", input_data["Beschreibung"], String
         )
@@ -728,9 +733,7 @@ class HerrnhutLocation(HerrnhutObject):
                     else None
                 )
                 temporal_label = (
-                    poe.temporal.formatted()
-                    if getattr(poe, "temporal", None)
-                    else None
+                    poe.temporal.formatted() if getattr(poe, "temporal", None) else None
                 )
                 institution = (getattr(poe, "institution", "") or "").strip() or None
                 occupation = (getattr(poe, "occupation", "") or "").strip() or None
