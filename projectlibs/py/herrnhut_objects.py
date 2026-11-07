@@ -9,7 +9,6 @@ from projectlibs.py.field_datatypes import (
     String,
     EncodedString,
     URL,
-    WikidataQidURL,
     ISO8601_2_Date,
     PlaceOfEffect,
     Variant,
@@ -27,6 +26,12 @@ from projectlibs.py.helpers.wikidata_utils import (
 )
 from projectlibs.py.helpers.life_trajectory import LifeTrajectory
 from projectlibs.py.helpers.registry import Registry
+
+# Wikidata entity URLs, e.g. 'https://www.wikidata.org/wiki/Q2079'. Excludes
+# extra query strings or fragments (e.g. the '?wprov=srpw1_0' tracking
+# parameter Wikidata adds to shared links), since those break downstream QID
+# extraction for SPARQL queries.
+WIKIDATA_URL_PATTERN = r"https?://(www\.)?wikidata\.org/(wiki|entity)/Q\d+"
 
 
 class HerrnhutObject(ABC):
@@ -113,7 +118,9 @@ class HerrnhutPerson(HerrnhutObject):
 
         self.links = SimpleNamespace()
         self.links.wikidata = self._parse_field(
-            "Links - Wikidata", input_data["Links - Wikidata"], WikidataQidURL
+            "Links - Wikidata",
+            input_data["Links - Wikidata"],
+            partial(URL, pattern=WIKIDATA_URL_PATTERN),
         )
         self.links.gnd = self._parse_field(
             "Links - GND", input_data["Links - GND"], URL
@@ -598,7 +605,9 @@ class HerrnhutLocation(HerrnhutObject):
             "Varianten", input_data["Varianten"], Variant
         )
         self.wikidata = self._parse_field(
-            "Wikidata", input_data["Wikidata"], WikidataQidURL
+            "Wikidata",
+            input_data["Wikidata"],
+            partial(URL, pattern=WIKIDATA_URL_PATTERN),
         )
         self.description = self._parse_field(
             "Beschreibung", input_data["Beschreibung"], String

@@ -80,7 +80,7 @@ def load_objects(sheet_name: str, constructor, all_errors: dict, test_ids=None) 
             continue
         if test_ids and row["ID"] not in test_ids:
             continue
-        print(f"{sheet_name}: {row['ID']}")
+        # print(f"{sheet_name}: {row['ID']}")
         obj = constructor(row.to_dict())
         if obj._errors:
             errors[row["ID"]] = obj._errors
@@ -106,16 +106,16 @@ print(f"Parsing errors written to {ERRORS_FILE}")
 
 print("--- Enriching ---")
 for obj_id, location in locations.items():
-    print(f"Enriching location {obj_id}")
+    # print(f"Enriching location {obj_id}")
     location.enrich(LOCATIONS_CACHE, rewrite_cache=REWRITE_CACHE)
 
 for obj_id, person in persons.items():
-    print(f"Enriching person {obj_id}")
+    # print(f"Enriching person {obj_id}")
     person.enrich(PERSONS_CACHE, rewrite_cache=REWRITE_CACHE)
 
 print("--- Building life trajectories ---")
 for obj_id, person in persons.items():
-    print(f"Building life trajectory for {obj_id}")
+    # print(f"Building life trajectory for {obj_id}")
     person._create_life_trajectory(locations)
 
 print("Done.")

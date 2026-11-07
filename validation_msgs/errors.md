@@ -1,5 +1,5 @@
 # Parsing Errors
-Generated: **Nov 04, 2026, 19:44**
+Generated: **Nov 07, 2026, 09:20**
 
 ## Personen
 
@@ -5147,7 +5147,7 @@ Sagorski: "Zwei neue Rubusformen (Sonderdruck)", in: Leimbach 12 (1894), Nr. 1 `
 
 - [ ] Error in **Links - Wikidata**:
   - *Row*: P1495000
-  - *Error Message*: **Invalid Wikidata URL: https://nl.wikipedia.org/wiki/Theophilus_Salomo_Schumann (expected a plain 'https://www.wikidata.org/wiki/Q<id>' link with no query string or fragment)**
+  - *Error Message*: **URL does not match expected pattern (https?://(www\.)?wikidata\.org/(wiki|entity)/Q\d+): https://nl.wikipedia.org/wiki/Theophilus_Salomo_Schumann**
   - *Causing value*: **`https://nl.wikipedia.org/wiki/Theophilus_Salomo_Schumann`**
 
 - [ ] Error in **Zugehörigkeit Herrnhuter Brüdergemeine**:
@@ -6680,7 +6680,7 @@ kalmückischen Sprache`**
 
 - [ ] Error in **Wikidata**:
   - *Row*: L2300000
-  - *Error Message*: **Invalid Wikidata URL: https://www.geonames.org/955607/silo.html (expected a plain 'https://www.wikidata.org/wiki/Q<id>' link with no query string or fragment)**
+  - *Error Message*: **URL does not match expected pattern (https?://(www\.)?wikidata\.org/(wiki|entity)/Q\d+): https://www.geonames.org/955607/silo.html**
   - *Causing value*: **`https://www.geonames.org/955607/silo.html`**
 
 ## Sammlungen

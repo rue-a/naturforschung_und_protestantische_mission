@@ -195,13 +195,27 @@ class WorkID(AttestableDatatype):
 
 
 class URL(AttestableDatatype):
+    """A validated URL.
+
+    Pass `pattern` to additionally constrain the URL to a regex (matched
+    against the full raw string via `re.fullmatch`), e.g. to pin down an
+    expected host/path scheme and reject stray query strings or fragments.
+    """
+
+    def __init__(
+        self, raw: str, pattern: str = None, require_source=False, mandatory=False
+    ):
+        self._pattern = pattern
+        super().__init__(raw, require_source=require_source, mandatory=mandatory)
+        del self._pattern
+
     def _parse_value(self, url_string):
-        # if not re.match(r"^https?://", url_string):
-        #     raise ValueError(
-        #         f"URL must start with 'http://' or 'https://': {url_string}"
-        #     )
         if not url(url_string):
             raise ValueError(f"URL is not valid: {url_string}")
+        if self._pattern and not re.fullmatch(self._pattern, url_string):
+            raise ValueError(
+                f"URL does not match expected pattern ({self._pattern}): {url_string}"
+            )
         self.url = url_string
 
     def to_dict(self, registry=None) -> dict:
@@ -209,28 +223,6 @@ class URL(AttestableDatatype):
             "label": getattr(self, "url", None),
             "source": self.source_dict(registry),
         }
-
-
-class WikidataQidURL(URL):
-    """A Wikidata entity URL, e.g. 'https://www.wikidata.org/wiki/Q2079'.
-
-    Rejects URLs carrying extra query strings or fragments (e.g. the
-    '?wprov=srpw1_0' tracking parameter Wikidata adds to shared links), since
-    those break downstream QID extraction for SPARQL queries.
-    """
-
-    PATTERN = r"^https?://(www\.)?wikidata\.org/(wiki|entity)/(Q\d+)$"
-
-    def _parse_value(self, url_string):
-        super()._parse_value(url_string)
-        match = re.fullmatch(self.PATTERN, url_string)
-        if not match:
-            raise ValueError(
-                f"Invalid Wikidata URL: {url_string} (expected a plain "
-                "'https://www.wikidata.org/wiki/Q<id>' link with no query "
-                "string or fragment)"
-            )
-        self.qid = match.group(3)
 
 
 class ID(AttestableDatatype, ABC):

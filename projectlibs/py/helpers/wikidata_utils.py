@@ -89,7 +89,7 @@ def fetch_person_data_from_wikipedia(
 
     cache = _load_cache(cache_path)
     if qid in cache and not rewrite_cache:
-        print("using cached data for enrichment")
+        # print("using cached data for enrichment")
         return cache[qid]
 
     query = PERSON_SPARQL_QUERY.format(qid=qid)
@@ -155,7 +155,7 @@ def fetch_location_data_from_wikidata(
 
     cache = _load_cache(cache_path)
     if qid in cache and not rewrite_cache:
-        print("using cached data for enrichment")
+        # print("using cached data for enrichment")
         return cache[qid]
 
     query = LOCATION_SPARQL_QUERY.format(qid=qid)
