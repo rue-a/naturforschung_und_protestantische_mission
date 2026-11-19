@@ -50,7 +50,7 @@ oder bei Briefen:
 `Brief(e): <Absender:innen (Vornamen Nachnamen), Kommagetrennt> an <Adressat:innen (Vornamen Nachnamen), Kommagetrennt> (<Datum>)`
 - `Brief: Johann Jakob Bossart an Philip Christian Gottlieb Reuter (1767-04-01)`
 
-Datumsangaben bestenfalls gemäß [ISO 8601-2](https://github.com/rue-a/naturforschung_und_protestantische_mission/blob/main/datenschemata/datentypen.md#iso8601-2_date).
+Datumsangaben bestenfalls gemäß [ISO 8601-2](./datentypen.md#iso8601-2_date).
 
 
 ### Permalink

@@ -185,7 +185,7 @@ Todesort der Person mit Quellenangabe (_Reference_) in geschweiften Klammern. Or
 ### Wirkungsorte
 *List of Structured Strings: \<ISO8601_2_Temporal\>; \<L-ID\>; \<String (Einrichtung)\>; \<String (Funktion)\> {\<Reference\>}*
 
-Liste mit Wirkungsorten der Person. Ein Wirkungsort besteht aus: Datum/Zeitraum am Ort ([ISO8601-2 Temporal](https://github.com/rue-a/naturforschung_und_protestantische_mission/blob/main/datenschemata/datentypen.md#iso8601-2_temporal)), dem Ort selbst (L-ID), der Einrichtung an der die Person wirkte, ihrer Funktion, und der Quelle aus der diese Informationen stammen. Die Werte Zeitangabe, Ort, Einrichtung und Funktion werden mit Semikolons getrennt, die Quelle folgt in geschweiften Klammern. **Sollte eine der Teilinformationen nicht vorhanden sein, muss dennnoch ein Semikolon gesetzt werden!**
+Liste mit Wirkungsorten der Person. Ein Wirkungsort besteht aus: Datum/Zeitraum am Ort ([ISO8601-2 Temporal](./datentypen.md#iso8601-2_temporal)), dem Ort selbst (L-ID), der Einrichtung an der die Person wirkte, ihrer Funktion, und der Quelle aus der diese Informationen stammen. Die Werte Zeitangabe, Ort, Einrichtung und Funktion werden mit Semikolons getrennt, die Quelle folgt in geschweiften Klammern. **Sollte eine der Teilinformationen nicht vorhanden sein, muss dennnoch ein Semikolon gesetzt werden!**
 
 
 **Einzelbesipiele:**

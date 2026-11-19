@@ -4,10 +4,10 @@
 
 ## Datenmodell
 
-_[Datentypen](datenschemata/datentypen.md)_
-- [Personen](datenschemata/datenmodell_personen.md)
-- [Literatur](datenschemata/datenmodell_literatur.md)
-- [Manuskripte](datenschemata/datenmodell_manuskripte.md)
-- [Archive](datenschemata/datenmodell_archive.md)
-- [Sammlungen](datenschemata/datenmodell_sammlungen.md)
-- [Orte](datenschemata/datenmodell_orte.md)
+_[Datentypen](specifications/datentypen.md)_
+- [Personen](specifications/datenmodell_personen.md)
+- [Literatur](specifications/datenmodell_literatur.md)
+- [Manuskripte](specifications/datenmodell_manuskripte.md)
+- [Archive](specifications/datenmodell_archive.md)
+- [Sammlungen](specifications/datenmodell_sammlungen.md)
+- [Orte](specifications/datenmodell_orte.md)
