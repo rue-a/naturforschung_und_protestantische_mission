@@ -1,0 +1,31 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix res: <https://github.com/rue-a/naturforschung_und_protestantische_mission/resource/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+res:P3_has_note_about_persons_botanical_interest a owl:DatatypeProperty ;
+    rdfs:label "has note about person's botanical interest"@en ;
+    rdfs:comment "A free-text note describing a person's botanical interests."@en ;
+    rdfs:subPropertyOf crm:P3_has_note ;
+    rdfs:domain crm:E21_Person ;
+    rdfs:range rdfs:Literal .
+
+res:P3_has_note_about_institution_associated_with_presence a owl:DatatypeProperty ;
+    rdfs:label "has note about institution associated with presence"@en ;
+    rdfs:comment "A free-text note describing an institution associated with a particular presence."@en ;
+    rdfs:subPropertyOf crm:P3_has_note ;
+    rdfs:domain crm:E93_Presence ;
+    rdfs:range rdfs:Literal .
+
+res:P3_has_note_about_occupation_associated_with_presence a owl:DatatypeProperty ;
+    rdfs:label "has note about occupation associated with presence"@en ;
+    rdfs:comment "A free-text note describing a person's occupation associated with a particular presence."@en ;
+    rdfs:subPropertyOf crm:P3_has_note ;
+    rdfs:domain crm:E93_Presence ;
+    rdfs:range rdfs:Literal .
+
+res:type_work_of_botanical_relevance a crm:E55_Type ;
+    rdfs:label "Work of botanical relevance"@en .
+
+res:type_work_without_botanical_relevance a crm:E55_Type ;
+    rdfs:label "Work without botanical relevance"@en .

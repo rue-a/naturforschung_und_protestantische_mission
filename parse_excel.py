@@ -4,6 +4,7 @@ import json
 
 import pandas as pd
 
+from projectlibs.py.helpers.rdf_serializer import serialize_rdf
 from projectlibs.py.helpers.registry import Registry
 from projectlibs.py.herrnhut_objects import (
     HerrnhutArchive,
@@ -27,6 +28,7 @@ REWRITE_CACHE = False
 
 PERSONS_OUTPUT = "data/persons.json"
 LOCATIONS_OUTPUT = "data/locations.json"
+RDF_OUTPUT = "data/graph.ttl"
 
 
 def load_excel_sheet(file_name, sheet_name):
@@ -141,6 +143,9 @@ print(f"Written {PERSONS_OUTPUT}")
 with open(LOCATIONS_OUTPUT, "w", encoding="utf-8") as f:
     json.dump(locations_out, f, ensure_ascii=False, indent=2)
 print(f"Written {LOCATIONS_OUTPUT}")
+
+serialize_rdf(RDF_OUTPUT, persons, locations, literature, manuscripts)
+print(f"Written {RDF_OUTPUT}")
 
 # %%
 # print(list(persons.values())[0].life_trajectory.to_dict())
