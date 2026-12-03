@@ -7,6 +7,18 @@
 	<title>Herrnhuter Naturforschende</title>
 	<link rel="stylesheet" href="css/base.css" />
 	<style>
+		body {
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.landing {
+			flex: 1;
+			width: 100%;
+			box-sizing: border-box;
+		}
+
 		.landing {
 			max-width: 62rem;
 			margin: 0 auto;
@@ -83,44 +95,36 @@
 				Sie macht sichtbar, welche Menschen beteiligt waren, wo sie wirkten und welche Beziehungen zwischen
 				Orten, Texten und Sammlungen bestehen.
 			</p>
+
+			<h2>Personenregister</h2>
 			<p>
-
-				Viele Angaben sind mit Quellen versehen und führen bei Bedarf zu weiteren Referenzen.
+				Im Personenregister finden Sie einzelne Lebensläufe, Beziehungen, Wirkungsorte, botanische Arbeiten
+				und Quellenhinweise.
 			</p>
-		</section>
 
-		<section class="landing-grid" aria-label="So funktioniert die Website">
-			<article class="landing-card">
-				<h2>Personenregister</h2>
-				<p>
-					Im Personenregister finden Sie einzelne Lebensläufe, Beziehungen, Wirkungsorte, botanische Arbeiten
-					und Quellenhinweise.
-				</p>
-			</article>
+			<h2>Orte</h2>
+			<p>
+				Die Ortsansicht zeigt Orte mit zugeordneten Personen und Ereignissen. So lässt sich nachvollziehen,
+				wo Geburt, Tod oder Tätigkeit einer Person verortet sind.
+			</p>
 
-			<article class="landing-card">
-				<h2>Orte</h2>
-				<p>
-					Die Ortsansicht zeigt Orte mit zugeordneten Personen und Ereignissen. So lässt sich nachvollziehen,
-					wo Geburt, Tod oder Tätigkeit einer Person verortet sind.
-				</p>
-			</article>
+			<h2>Quellen und interne Verknüpfungen</h2>
+			<p>
+				<span class="inline-source-red">Rot</span> dargestellte Informationen sind durch eine
+				Quelle belegt, welche sich per
+				Klick anzeigen lässt. Das kleine
+				<img class="inline-herrnhut-icon" src="assets/herrnhut_logo256x256.png" alt="Herrnhut-Symbol" />-Symbol
+				markiert interne Webeiten-Links.
+			</p>
 
-			<article class="landing-card">
-				<h2>Quellen und interne Verknüpfungen</h2>
-				<p>
-					<span class="inline-source-red">Rot</span> dargestellte Informationen sind durch eine
-					Quelle belegt, welche sich per
-					Klick anzeigen lässt. Das kleine
-					<img class="inline-herrnhut-icon" src="assets/herrnhut_logo256x256.png"
-						alt="Herrnhut-Symbol" />-Symbol
-					markiert interne Webeiten-Links.
-				</p>
-			</article>
+			<p style="margin-top: 5rem; text-align: right"><img src="assets/bmftr.jpeg" alt="Gefördert vom BMFTR"
+					style="max-width: 24rem; height: auto" /></p>
 		</section>
 	</main>
 
-	<footer class="site-footer"></footer>
+	<footer class="site-footer">
+		<a href="html/imprint.html">Impressum</a>
+	</footer>
 
 </body>
 

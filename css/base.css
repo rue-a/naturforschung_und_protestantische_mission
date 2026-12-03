@@ -166,4 +166,13 @@ li {
 .site-footer {
 	height: var(--footer-height);
 	background: var(--color-text);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-lg);
+}
+
+.site-footer a {
+	color: var(--color-dim);
+	font-size: var(--font-size-sm);
 }
