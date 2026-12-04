@@ -1,3 +1,4 @@
+import calendar
 import re
 from abc import ABC, abstractmethod
 
@@ -328,6 +329,13 @@ class ISO8601_2_Date(ISO8601_2_Temporal):
         pattern = r"^(\d{4})(-\d{2})?(-\d{2})?([~%?])?$"
         if not re.fullmatch(pattern, value):
             raise ValueError(f"Invalid ISO8601-2_Date format: {value}")
+        parts = [int(p) for p in re.findall(r"\d+", value)]
+        if len(parts) >= 2 and not 1 <= parts[1] <= 12:
+            raise ValueError(f"Invalid month in ISO8601-2_Date: {value}")
+        if len(parts) == 3 and not (
+            1 <= parts[2] <= calendar.monthrange(parts[0], parts[1])[1]
+        ):
+            raise ValueError(f"Invalid day in ISO8601-2_Date: {value}")
         self.date = value
 
     def formatted(self) -> str | None:

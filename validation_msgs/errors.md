@@ -1,5 +1,5 @@
 # Parsing Errors
-Generated: **Dec 04, 2026, 13:18**
+Generated: **Dec 04, 2026, 15:00**
 
 ## Personen
 
@@ -3155,6 +3155,11 @@ R0006000`
   - *Error Message*: **Expected 4 parts, got 1: Gnadenfeld**
   - *Causing value*: **`Gnadenfeld {R0009800}`**
 
+- [ ] Error in **Kontakt - Mit Herrnhutern**:
+  - *Row*: P0890000
+  - *Error Message*: **A person cannot be related to themselves.**
+  - *Causing value*: **`P0890000 {R0009800}`**
+
 - [ ] Error in **Botanik - Manuskripte der Person**:
   - *Row*: P0890000
   - *Error Message*: **ManuscriptID must start with 'M': 1824: Flora der Gegend von Gnadenfeld (Manuskript), später mit Nachträgen von Ernst Reichel und Rudolf Kölbing versehen**
@@ -3228,6 +3233,13 @@ R0009800`**
   - *Error Message*: **Expected 4 parts, got 1: Gndenfeld {R0009800}Gnadenthal (Südafrika)**
   - *Causing value*: **`Gndenfeld {R0009800}
 Gnadenthal (Südafrika)`**
+
+- [ ] Error in **Kontakt - Mit Herrnhutern**:
+  - *Row*: P0910000
+  - *Error Message*: **A person cannot be related to themselves.**
+  - *Causing value*: **`P0910000 {R0009800}`**
+  - Full field: `P1390000 |
+P0910000 {R0009800}`
 
 - [ ] Error in **Botanik - Druckwerke der Person**:
   - *Row*: P0910000
@@ -4833,6 +4845,11 @@ Matthias Schönhofer: Letters from an American Botanist: The Correspondences of 
   - *Row*: P1370000
   - *Error Message*: **URL is not valid: nein (2024-12-12)**
   - *Causing value*: **`nein (2024-12-12)`**
+
+- [ ] Error in **Tod - Datum**:
+  - *Row*: P1370000
+  - *Error Message*: **Invalid month in ISO8601-2_Date: 1878-00-00**
+  - *Causing value*: **`1878-00-00`**
 
 - [ ] Error in **Wirkungsorte**:
   - *Row*: P1370000

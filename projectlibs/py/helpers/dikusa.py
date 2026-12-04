@@ -1,6 +1,6 @@
 """Helpers for serializing Herrnhut objects to RDF with the DIKUSA core ontology.
 
-All Herrnhut*.serialize_dikusa(g) methods write into one shared rdfcore Graph.
+All Herrnhut*.serialize_dikusa(g) methods write into one shared purrdf Graph.
 Source attestations ("{source}" in the Excel fields) are expressed as RDF 1.2
 triple terms: the statement itself is asserted, and a reifier node points at it
 via rdf:reifies and carries the provenance (see add_statement).
@@ -10,7 +10,8 @@ import calendar
 import re
 from urllib.parse import quote
 
-from rdfcore import Graph, Literal, Namespace, RDF, RDFS, TripleTerm, URIRef, XSD
+import purrdf
+from purrdf.compat.rdflib import Graph, Literal, Namespace, RDF, RDFS, URIRef, XSD
 
 from projectlibs.py.field_datatypes import (
     AttestableDatatype,
@@ -140,6 +141,38 @@ def _provenance_pairs(
     return [(CORE.has_provenance_resource, node_iri(document))]
 
 
+def _to_native(term):
+    """Converts a compat (rdflib-style) term to the native purrdf term."""
+    if isinstance(term, URIRef):
+        return purrdf.NamedNode(str(term))
+    if isinstance(term, Literal):
+        if term.language:
+            return purrdf.Literal(str(term), language=term.language)
+        if term.datatype:
+            return purrdf.Literal(
+                str(term), datatype=purrdf.NamedNode(str(term.datatype))
+            )
+        return purrdf.Literal(str(term))
+    raise TypeError(f"Unsupported term in triple term: {term!r}")
+
+
+def _add_reifies(g: Graph, reifier, subject, predicate, obj) -> None:
+    """Adds `reifier rdf:reifies <<( subject predicate obj )>>`.
+
+    The rdflib compat layer has no triple term, so the quad is added to its
+    underlying native store.
+    """
+    triple = purrdf.Triple(_to_native(subject), _to_native(predicate), _to_native(obj))
+    g._store.add(
+        purrdf.Quad(
+            _to_native(reifier),
+            purrdf.NamedNode(str(RDF) + "reifies"),
+            triple,
+            None,
+        )
+    )
+
+
 def add_statement(
     g: Graph,
     subject: URIRef,
@@ -164,7 +197,7 @@ def add_statement(
     if key not in reified:
         reified[key] = ATTESTATION[str(next_index(g, "reifier"))]
     reifier = reified[key]
-    g.add((reifier, RDF.reifies, TripleTerm(subject, predicate, obj)))
+    _add_reifies(g, reifier, subject, predicate, obj)
     g.add((reifier, RDF.type, NFPM.attestation))
     for pair_predicate, pair_object in pairs:
         g.add((reifier, pair_predicate, pair_object))
@@ -313,8 +346,8 @@ def add_existence_change(
     change = sub_node(node, f"{kind}_of_existence")
     g.add((node, CORE[f"has_{kind}_of_existence"], change))
     g.add((change, RDF.type, CORE[f"{kind}_of_existence"]))
-    g.add((change, CORE.has_date_earliest, _xsd_date(match.group(1))))
-    g.add((change, CORE.has_date_latest, _xsd_date(match.group(1))))
+    g.add((change, CORE.has_begin_earliest, _xsd_date(match.group(1))))
+    g.add((change, CORE.has_end_latest, _xsd_date(match.group(1))))
 
 
 # ----------------------------------------------------------------------

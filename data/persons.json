@@ -21440,19 +21440,7 @@
       "notes": null
     },
     "contact": {
-      "with_moravians": [
-        {
-          "id": "P0890000",
-          "label": "Friedrich Wilhelm Kölbing",
-          "link": "http://www.wikidata.org/entity/Q21517694",
-          "source": {
-            "type": "Druck",
-            "id": "R0009800",
-            "label": "Carl Schubert: \"Die Flora von Gnadenfeld\", in: Der Oberschlesier 14 (1932), Nr. 6, S. 353-356.",
-            "link": "https://sbc.org.pl/de/dlibra/publication/15703"
-          }
-        }
-      ],
+      "with_moravians": [],
       "with_non_moravians": []
     },
     "botany": {
@@ -21739,17 +21727,6 @@
           "label": "Rudolph Ferdinand Roser",
           "link": "https://www.wikidata.org/wiki/Q123150910",
           "source": null
-        },
-        {
-          "id": "P0910000",
-          "label": "Carl Rudolph Kölbing",
-          "link": "https://www.wikidata.org/wiki/Q55853813",
-          "source": {
-            "type": "Druck",
-            "id": "R0009800",
-            "label": "Carl Schubert: \"Die Flora von Gnadenfeld\", in: Der Oberschlesier 14 (1932), Nr. 6, S. 353-356.",
-            "link": "https://sbc.org.pl/de/dlibra/publication/15703"
-          }
         }
       ],
       "with_non_moravians": []
@@ -29015,11 +28992,7 @@
       }
     },
     "death": {
-      "date": {
-        "label": "1878-00-00",
-        "source": null,
-        "notes": null
-      },
+      "date": null,
       "location": {
         "notes": null
       }

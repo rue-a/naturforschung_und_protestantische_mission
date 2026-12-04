@@ -6,7 +6,7 @@ from collections import defaultdict
 from functools import partial
 from types import SimpleNamespace
 
-from rdfcore import Graph, Literal, RDF, URIRef, XSD
+from purrdf.compat.rdflib import Graph, Literal, RDF, URIRef, XSD
 
 from projectlibs.py.helpers import dikusa
 from projectlibs.py.field_datatypes import (
@@ -81,6 +81,14 @@ class HerrnhutObject(ABC):
 
 
 class HerrnhutPerson(HerrnhutObject):
+    def _other_person_id(self, raw: str, **kwargs) -> PersonID:
+        """Parses a PersonID that must refer to a person other than this one."""
+        person_id = PersonID(raw, **kwargs)
+        own_id = getattr(self.id, "id", None)
+        if own_id and person_id.id == own_id:
+            raise ValueError("A person cannot be related to themselves.")
+        return person_id
+
     def _parse_input(self, input_data: dict):
         self.id = self._parse_field("ID", input_data["ID"], PersonID)
 
@@ -112,13 +120,19 @@ class HerrnhutPerson(HerrnhutObject):
 
         self.relatives = SimpleNamespace()
         self.relatives.siblings = self._parse_list_field(
-            "Angehörige - Geschwister", input_data["Angehörige - Geschwister"], PersonID
+            "Angehörige - Geschwister",
+            input_data["Angehörige - Geschwister"],
+            self._other_person_id,
         )
         self.relatives.spouses = self._parse_list_field(
-            "Angehörige - Ehepartner", input_data["Angehörige - Ehepartner"], PersonID
+            "Angehörige - Ehepartner",
+            input_data["Angehörige - Ehepartner"],
+            self._other_person_id,
         )
         self.relatives.children = self._parse_list_field(
-            "Angehörige - Kinder", input_data["Angehörige - Kinder"], PersonID
+            "Angehörige - Kinder",
+            input_data["Angehörige - Kinder"],
+            self._other_person_id,
         )
         self.relatives.notes = self._parse_field(
             "Angehörige - Anmerkungen", input_data["Angehörige - Anmerkungen"], String
@@ -213,12 +227,12 @@ class HerrnhutPerson(HerrnhutObject):
         self.contact.with_moravians = self._parse_list_field(
             "Kontakt - Mit Herrnhutern",
             input_data["Kontakt - Mit Herrnhutern"],
-            lambda v: PersonID(v, require_source=True),
+            lambda v: self._other_person_id(v, require_source=True),
         )
         self.contact.with_non_moravians = self._parse_list_field(
             "Kontakt - Mit Nicht-Herrnhutern",
             input_data["Kontakt - Mit Nicht-Herrnhutern"],
-            lambda v: PersonID(v, require_source=True),
+            lambda v: self._other_person_id(v, require_source=True),
         )
 
         self.botany = SimpleNamespace()

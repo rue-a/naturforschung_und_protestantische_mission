@@ -151,7 +151,7 @@ for objects in (persons, locations, archives, manuscripts, literature, collectio
         if getattr(obj.id, "id", None):  # skip rows whose ID failed to parse
             obj.serialize_dikusa(dikusa_graph)
 
-dikusa_graph.serialize(destination=DIKUSA_OUTPUT, format="turtle12", rdf_version="1.2")
+dikusa_graph.serialize(destination=DIKUSA_OUTPUT, format="turtle")
 print(f"Written {DIKUSA_OUTPUT} ({len(dikusa_graph)} triples)")
 
 # %%
