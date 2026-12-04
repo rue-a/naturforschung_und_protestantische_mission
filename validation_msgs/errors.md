@@ -1,5 +1,5 @@
 # Parsing Errors
-Generated: **Dec 04, 2026, 11:34**
+Generated: **Dec 04, 2026, 13:18**
 
 ## Personen
 
@@ -308,6 +308,11 @@ UA NB.VI. 63,nr.2, S. 93`**
   - *Error Message*: **Invalid work id: UA, Dienerblätter A-Bl, S. 234 (should be R-ID, or M-ID)**
   - *Causing value*: **`UA, Dienerblätter A-Bl, S. 234`**
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0060000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (0115838)**
+  - *Causing value*: **`C-GLM (0115838)`**
+
 ### P0070000
 
 - [ ] Error in **Wirkungsorte**:
@@ -447,10 +452,40 @@ Gösen, South Africa {UA, Dienerblätter A-Bl, S. 335}`**
   - *Error Message*: **Invalid work id: UA, Dienerblätter A-Bl, S. 335 (should be R-ID, or M-ID)**
   - *Causing value*: **`UA, Dienerblätter A-Bl, S. 335`**
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0090000
+  - *Error Message*: **Invalid format for CollectionID: C-P (http://coldb.mnhn.fr/catalognumber/mnhn/p/p00754368**
+  - *Causing value*: **` C-P (http://coldb.mnhn.fr/catalognumber/mnhn/p/p00754368`**
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0090000
+  - *Error Message*: **Invalid format for CollectionID: C-MEL (2449822A)**
+  - *Causing value*: **` C-MEL (2449822A)`**
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0090000
+  - *Error Message*: **Invalid format for CollectionID: C-BM (BM000786774)**
+  - *Causing value*: **` C-BM (BM000786774)`**
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0090000
+  - *Error Message*: **Invalid format for CollectionID: C-WRSL (WRSL-F 016937)**
+  - *Causing value*: **` C-WRSL (WRSL-F 016937)`**
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0090000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (111093)**
+  - *Causing value*: **` C-GLM (111093)`**
+
 - [ ] Error in **Botanik - Beitrag zu Sammlungen (Datenbanknachweis)**:
   - *Row*: P0090000
   - *Error Message*: **CollectionID must start with 'C': https://plants.jstor.org/stable/10.5555/al.ap.person.bm000031005**
   - *Causing value*: **`https://plants.jstor.org/stable/10.5555/al.ap.person.bm000031005`**
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Literaturnachweis)**:
+  - *Row*: P0090000
+  - *Error Message*: **Invalid format for CollectionID: C-B (Leopold Richard Baur: Austro-Africanae. Flora Transkeiana et Ciskeiana 500 Nr.)**
+  - *Causing value*: **`C-B (Leopold Richard Baur: Austro-Africanae. Flora Transkeiana et Ciskeiana 500 Nr.) {R0008800}`**
 
 - [ ] Error in **Botanik - Erwähnungen der Person in Werken mit botanischen Kontext durch Andere**:
   - *Row*: P0090000
@@ -1277,6 +1312,12 @@ R0013700`
   - *Error Message*: **PersonID must start with 'P': Schweinitz**
   - *Causing value*: **`Schweinitz`**
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0310000
+  - *Error Message*: **Invalid format for CollectionID: C-PH (https://bryophyteportal.org/portal/collections/individual/index.php?occid=2790038; https://bryophyteportal.org/portal/collections/individual/index.php?occid=5996061)**
+  - *Causing value*: **`C-PH (https://bryophyteportal.org/portal/collections/individual/index.php?occid=2790038; https://bryophyteportal.org/portal/collections/individual/index.php?occid=5996061) `**
+  - Full field: `C-PH (https://bryophyteportal.org/portal/collections/individual/index.php?occid=2790038; https://bryophyteportal.org/portal/collections/individual/index.php?occid=5996061) | C-UPS {https://databas.evolutionsmuseet.uu.se/botanik/browserecord.php?-action=browse&-recid=417829} | C-S {https://www.gbif.org/occurrence/2618387777}`
+
 - [ ] Error in **Erwähnungen der Person in Werken ohne botanischen Kontext durch Andere**:
   - *Row*: P0310000
   - *Error Message*: **Invalid work id: Matthias Schönhofer: Letters from an American Botanist: The Correspondences of Gotthilf Heinrich Ernst Mühlenberg (1753–1815), Stuttgart: Frank Steiner 2014 (should be R-ID, or M-ID)**
@@ -1378,6 +1419,12 @@ der Oberlausitz`**
   - *Row*: P0355000
   - *Error Message*: **Invalid work id: offen (should be R-ID, or M-ID)**
   - *Causing value*: **`offen`**
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0355000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (115869)**
+  - *Causing value*: **`C-GLM (115869) `**
+  - Full field: `C-GLM (115869) | C-K {http://specimens.kew.org/Herbarium/K006251535}`
 
 ### P0355500
 
@@ -2014,6 +2061,12 @@ Naturgeschichte der Saigaantilope`**
   - *Causing value*: **`GLM (111346?) `**
   - Full field: `GLM (111346?) | C-DR {https://dr.jacq.org/DR085524}?`
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0545000
+  - *Error Message*: **Invalid format for CollectionID: C-DR {https://dr.jacq.org/DR085524}?**
+  - *Causing value*: **` C-DR {https://dr.jacq.org/DR085524}?`**
+  - Full field: `GLM (111346?) | C-DR {https://dr.jacq.org/DR085524}?`
+
 ### P0550000
 
 - [ ] Error in **Geburt - Ort**:
@@ -2047,6 +2100,11 @@ Naturgeschichte der Saigaantilope`**
   - *Row*: P0555000
   - *Error Message*: **PersonID must start with 'P': Breutel**
   - *Causing value*: **`Breutel`**
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0555000
+  - *Error Message*: **Invalid format for CollectionID: C-BM (von Breutel)**
+  - *Causing value*: **`C-BM (von Breutel) {https://www.gbif.org/occurrence/1055934145}`**
 
 ### P0560000
 
@@ -2217,6 +2275,18 @@ Barber: Flora der Oberlausitz (1898) `**
   - *Error Message*: **Invalid work id: offen (should be R-ID, or M-ID)**
   - *Causing value*: **`offen`**
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Datenbanknachweis)**:
+  - *Row*: P0615000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (https://id.senckenberg.de/object/sesam-1493672)**
+  - *Causing value*: **`C-GLM (https://id.senckenberg.de/object/sesam-1493672) `**
+  - Full field: `C-GLM (https://id.senckenberg.de/object/sesam-1493672) | C-MANCH (https://gbif.org/occurrence/1933009760)`
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Datenbanknachweis)**:
+  - *Row*: P0615000
+  - *Error Message*: **Invalid format for CollectionID: C-MANCH (https://gbif.org/occurrence/1933009760)**
+  - *Causing value*: **` C-MANCH (https://gbif.org/occurrence/1933009760)`**
+  - Full field: `C-GLM (https://id.senckenberg.de/object/sesam-1493672) | C-MANCH (https://gbif.org/occurrence/1933009760)`
+
 ### P0630000
 
 - [ ] Error in **Herrnhuter Lebenslauf**:
@@ -2335,12 +2405,30 @@ James S. Pringle: "Contributions by Moravian missionaries to the knowledge of th
   - *Error Message*: **Invalid work id: offen (should be R-ID, or M-ID)**
   - *Causing value*: **`offen`**
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0655000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (115918)**
+  - *Causing value*: **`C-GLM (115918)`**
+  - Full field: `C-GLM (115918)| C-F (https://www.gbif.org/occurrence/3046094959)`
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0655000
+  - *Error Message*: **Invalid format for CollectionID: C-F (https://www.gbif.org/occurrence/3046094959)**
+  - *Causing value*: **` C-F (https://www.gbif.org/occurrence/3046094959)`**
+  - Full field: `C-GLM (115918)| C-F (https://www.gbif.org/occurrence/3046094959)`
+
 ### P0660000
 
 - [ ] Error in **Wirkungsorte**:
   - *Row*: P0660000
   - *Error Message*: **Expected 4 parts, got 1: Labrador -- Missionar**
   - *Causing value*: **`Labrador -- Missionar`**
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0660000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (116968)**
+  - *Causing value*: **`C-GLM (116968) `**
+  - Full field: `C-GLM (116968) | C-PRC {https://prc.jacq.org/PRC403550}`
 
 - [ ] Error in **Botanik - Druckwerke der Person**:
   - *Row*: P0660000
@@ -2487,6 +2575,11 @@ ab Ende 1865 in New Orleans`**
   - *Error Message*: **PersonID must start with 'P': Mettetal, Gustav Wetschky und Max Wetschky in Gnadenfeld**
   - *Causing value*: **`Mettetal, Gustav Wetschky und Max Wetschky in Gnadenfeld {R0009800} `**
   - Full field: `Mettetal, Gustav Wetschky und Max Wetschky in Gnadenfeld {R0009800} | P1690000 {R0010300}`
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0690000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (0116057)**
+  - *Causing value*: **`C-GLM (0116057)`**
 
 - [ ] Error in **Botanik - Manuskripte der Person**:
   - *Row*: P0690000
@@ -2680,6 +2773,11 @@ Im Funkenachlass DD |`
   - *Error Message*: **PersonID must start with 'P': {R0004100}**
   - *Causing value*: **`{R0004100}`**
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P075500
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (0115533)**
+  - *Causing value*: **`C-GLM (0115533)`**
+
 ### P0760000
 
 - [ ] Error in **Herrnhuter Lebenslauf**:
@@ -2788,6 +2886,11 @@ Im Funkenachlass DD |`
   - *Row*: P0820000
   - *Error Message*: **Expected 4 parts, got 1: Himalaya --**
   - *Causing value*: **`Himalaya -- {R0003600}`**
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0820000
+  - *Error Message*: **Invalid format for CollectionID: C-Z (Z-000259146)**
+  - *Causing value*: **`C-Z (Z-000259146)`**
 
 - [ ] Error in **Erwähnungen der Person in Werken ohne botanischen Kontext durch Andere**:
   - *Row*: P0820000
@@ -2969,6 +3072,15 @@ Unterricht heraus`**
   - *Row*: P0865000
   - *Error Message*: **Provided string is not in codelist: ja**
   - *Causing value*: **`ja`**
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P0865000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (114544)**
+  - *Causing value*: **`C-GLM (114544) `**
+  - Full field: `C-GLM (114544) | 
+C-K {http://specimens.kew.org/Herbarium/K003352873} | 
+C-L {https://data.biodiversitydata.nl/naturalis/specimen/L.1262763} | 
+C-B {https://herbarium.bgbm.org/object/B100278605?}`
 
 ### P0875000
 
@@ -3445,6 +3557,12 @@ Powell (1988)`
   - *Causing value*: **` 1843-1846; L0950000, L1600000; ; Missionar {R0007700} `**
   - Full field: `1826; L1100000; ; {R0007700} | 1830-1840; L1110000 [Hebron]; ; Missionar {R0000600} | 1843-1846; L0950000, L1600000; ; Missionar {R0007700} | 1847; L1200000; ; Missionar {R0007700}`
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1000000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM{}**
+  - *Causing value*: **` C-GLM{}`**
+  - Full field: `C-MEL {https://www.gbif.org/occurrence/2436933019} | C-GLM{}`
+
 ### P1010000
 
 - [ ] Error in **Links - Bionomia**:
@@ -3733,6 +3851,12 @@ Thomas, Danish West Indies (now U .S. Virgin Islands).`**
   - *Error Message*: **Invalid work id: offen (should be R-ID, or M-ID)**
   - *Causing value*: **`offen`**
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1050000
+  - *Error Message*: **Invalid format for CollectionID: C-F (https://www.gbif.org/occurrence/3046091675)**
+  - *Causing value*: **`C-F (https://www.gbif.org/occurrence/3046091675) `**
+  - Full field: `C-F (https://www.gbif.org/occurrence/3046091675) | C-BM {https://data.nhm.ac.uk/object/c3834867-9678-4066-923d-74f63f400780/1780304495491} | C-GLM {https://id.senckenberg.de/object/sesam-1461706}`
+
 - [ ] Error in **Erwähnungen der Person in Werken ohne botanischen Kontext durch Andere**:
   - *Row*: P1050000
   - *Error Message*: **Invalid work id: Jacques Cayouette; Stephen J. Darbyshire: "Taxa Described by Steudel from the Labrador Plants Collected by the Moravian Missionary Albrecht and Distributed by Hohenacker", in: Taxon 43 (1994), Nr. 2, S. 169-180 (should be R-ID, or M-ID)**
@@ -3840,6 +3964,11 @@ ab 1889 Superintendet der LAbrador-Mission`**
   - *Error Message*: **Expected 4 parts, got 1: Suriname**
   - *Causing value*: **`Suriname`**
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1100000
+  - *Error Message*: **Invalid format for CollectionID: C-BR (http://www.botanicalcollections.be/specimen/BR0000005843688)**
+  - *Causing value*: **`C-BR (http://www.botanicalcollections.be/specimen/BR0000005843688)`**
+
 - [ ] Error in **Botanik - Druckwerke der Person**:
   - *Row*: P1100000
   - *Error Message*: **LiteratureID must start with 'R': Be r i c h t des Bruders Menze von seinen Besuchenauf den Plantagen an der Suriname im Jahr 1856 https://collections.mun.ca/digital/collection/nachrichten/id/69517/rec/2**
@@ -3857,6 +3986,11 @@ auf den Plantagen an der Suriname im Jahr 1856 https://collections.mun.ca/digita
   - *Row*: P1110000
   - *Error Message*: **Invalid work id: offen (should be R-ID, or M-ID)**
   - *Causing value*: **`offen`**
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1110000
+  - *Error Message*: **Invalid format for CollectionID: C-DR (https://dr.jacq.org/DR055236)**
+  - *Causing value*: **`C-DR (https://dr.jacq.org/DR055236)`**
 
 ### P1120000
 
@@ -4772,6 +4906,11 @@ Matthias Schönhofer: Letters from an American Botanist: The Correspondences of 
   - *Causing value*: **` P0090000 ("In 1855, having decided to become a missionary, he [Leopold Richard Baur] gave up collecting and entrusted his specimens to Rudolph Roser, who eventually took them to Germany.") {https://plants.jstor.org/stable/10.5555/al.ap.person.bm000031005}`**
   - Full field: `P0910000 | P0090000 ("In 1855, having decided to become a missionary, he [Leopold Richard Baur] gave up collecting and entrusted his specimens to Rudolph Roser, who eventually took them to Germany.") {https://plants.jstor.org/stable/10.5555/al.ap.person.bm000031005}`
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1390000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (142166)**
+  - *Causing value*: **`C-GLM (142166)`**
+
 - [ ] Error in **Botanik - Druckwerke der Person**:
   - *Row*: P1390000
   - *Error Message*: **LiteratureID must start with 'R': https://www.s2a3.org.za/bio/Biograph_final.php?serial=2398**
@@ -5433,6 +5572,11 @@ Prof. Hermann Bumeister im Halle, Schwiegersohn und wichtigster entomologischer 
   - Full field: `P0650000 (Belege in C-HAL) |
 Prof. Hermann Bumeister im Halle, Schwiegersohn und wichtigster entomologischer Partner {https://www.wikidata.org/wiki/Q28731149}`
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1505000
+  - *Error Message*: **Invalid format for CollectionID: C-HAL (Belegnummer offen)**
+  - *Causing value*: **`C-HAL (Belegnummer offen)`**
+
 ### P1505500
 
 - [ ] Error in **Angehörige - Geschwister**:
@@ -5631,6 +5775,12 @@ Hugh S. Torrens: "The Moravian minister Rev. Henry Steinhauer (1782-1818); his w
   - *Error Message*: **PersonID must start with 'P': Fürst Stolberg-Wernigerode**
   - *Causing value*: **`Fürst Stolberg-Wernigerode`**
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1589000
+  - *Error Message*: **Invalid format for CollectionID: C-HAL (noch nicht erfasst)**
+  - *Causing value*: **` C-HAL (noch nicht erfasst) `**
+  - Full field: `C-nhmd {https://www.gbif.org/occurrence/3760460790} | C-GLM {https://id.senckenberg.de/object/sesam-1454141}| C-HAL (noch nicht erfasst) | C-CAS {https://www.cch2.org/portal/taxa/index.php?tid=31836}`
+
 - [ ] Error in **Botanik - Erwähnungen der Person in Werken mit botanischen Kontext durch Andere**:
   - *Row*: P1589000
   - *Error Message*: **Invalid work id: MS in Sammlung Fürst Stolberg, Hirzenhain: Grönländische Pflanzen, gesammelt von dem Mefrionas Tietzen zu Lichtenfels in Grönland, Sporleder, Friedrich Wilhelm *1787-1875* - (should be R-ID, or M-ID)**
@@ -5730,6 +5880,11 @@ Hugh S. Torrens: "The Moravian minister Rev. Henry Steinhauer (1782-1818); his w
   - *Row*: P1595000
   - *Error Message*: **PersonID must start with 'P': Hans, W.**
   - *Causing value*: **`Hans, W.`**
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1595000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (0110828)**
+  - *Causing value*: **`C-GLM (0110828)`**
 
 ### P1595500
 
@@ -6051,6 +6206,24 @@ Labrador 1869 (laut Herbarbeleg DR087272); Matthäus Warmow war allerdings Missi
   - Full field: `nach Lebenslauf auflisten |
 Labrador 1869 (laut Herbarbeleg DR087272); Matthäus Warmow war allerdings Missionar in Grönland laut den Verzeichnissen in NadB; in R0009200 Bericht Reise Cumberland Inlet`
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1680000
+  - *Error Message*: **Invalid format for CollectionID: C-K (http://specimens.kew.org/Herbarium/K004351165)**
+  - *Causing value*: **`C-K (http://specimens.kew.org/Herbarium/K004351165) `**
+  - Full field: `C-K (http://specimens.kew.org/Herbarium/K004351165) | C-DR (https://dr.jacq.org/DR087272) | C-NY (https://www.gbif.org/occurrence/1928923405)`
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1680000
+  - *Error Message*: **Invalid format for CollectionID: C-DR (https://dr.jacq.org/DR087272)**
+  - *Causing value*: **` C-DR (https://dr.jacq.org/DR087272) `**
+  - Full field: `C-K (http://specimens.kew.org/Herbarium/K004351165) | C-DR (https://dr.jacq.org/DR087272) | C-NY (https://www.gbif.org/occurrence/1928923405)`
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1680000
+  - *Error Message*: **Invalid format for CollectionID: C-NY (https://www.gbif.org/occurrence/1928923405)**
+  - *Causing value*: **` C-NY (https://www.gbif.org/occurrence/1928923405)`**
+  - Full field: `C-K (http://specimens.kew.org/Herbarium/K004351165) | C-DR (https://dr.jacq.org/DR087272) | C-NY (https://www.gbif.org/occurrence/1928923405)`
+
 ### P1683000
 
 - [ ] Error in **Wirkungsorte**:
@@ -6058,6 +6231,12 @@ Labrador 1869 (laut Herbarbeleg DR087272); Matthäus Warmow war allerdings Missi
   - *Error Message*: **Expected 4 parts, got 1: Hopedale, Nain, Zoar,**
   - *Causing value*: **`Hopedale, Nain, Zoar, `**
   - Full field: `Hopedale, Nain, Zoar, | 1878/1886; L2260000;; {R0010200}`
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1683000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (0166974)**
+  - *Causing value*: **`C-GLM (0166974) `**
+  - Full field: `C-GLM (0166974) | C-UPS {https://databas.evolutionsmuseet.uu.se/botanik/browserecord.php?-action=browse&-recid=279327}`
 
 ### P1690000
 
@@ -6086,6 +6265,20 @@ Labrador 1869 (laut Herbarbeleg DR087272); Matthäus Warmow war allerdings Missi
   - *Row*: P1690000
   - *Error Message*: **Invalid work id: offen (should be R-ID, or M-ID)**
   - *Causing value*: **`offen`**
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1690000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (117327)**
+  - *Causing value*: **`C-GLM (117327)`**
+  - Full field: `C-GLM (117327)|
+C-A (https://kiki.huh.harvard.edu/databases/specimen_search.php?barcode=00000978)`
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1690000
+  - *Error Message*: **Invalid format for CollectionID: C-A (https://kiki.huh.harvard.edu/databases/specimen_search.php?barcode=00000978)**
+  - *Causing value*: **`C-A (https://kiki.huh.harvard.edu/databases/specimen_search.php?barcode=00000978)`**
+  - Full field: `C-GLM (117327)|
+C-A (https://kiki.huh.harvard.edu/databases/specimen_search.php?barcode=00000978)`
 
 ### P1700000
 
@@ -6565,6 +6758,12 @@ per plate." Troyer 2009,4`**
   - *Error Message*: **Invalid Reference Document value: Xenia orchidacea : Beiträge zur Kenntniss der Orchideen (should be URL, R-ID, or M-ID)**
   - *Causing value*: **`Reichenbach, Heinrich Gustav {Xenia orchidacea : Beiträge zur Kenntniss der Orchideen}`**
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1750000
+  - *Error Message*: **Invalid format for CollectionID: C-GLM (0110686)**
+  - *Causing value*: **` C-GLM (0110686) `**
+  - Full field: `C-J {https://je.jacq.org/JE00040658} | C-GLM (0110686) |C-HAL {https://hal.jacq.org/HAL0103715} | C-DR {https://dr.jacq.org/DR053177}`
+
 ### P1760000
 
 - [ ] Error in **Geburt - Ort**:
@@ -6684,6 +6883,13 @@ kalmückischen Sprache`**
   - *Causing value*: **`https://www.geonames.org/955607/silo.html`**
 
 ## Sammlungen
+
+### C-passauGefäß
+
+- [ ] Error in **ID**:
+  - *Row*: C-passauGefäß
+  - *Error Message*: **Invalid format for CollectionID: C-passauGefäß**
+  - *Causing value*: **`C-passauGefäß`**
 
 ### C-leiner
 

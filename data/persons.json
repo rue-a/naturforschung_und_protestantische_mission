@@ -2657,16 +2657,7 @@
         }
       ],
       "contribution_to_collections": {
-        "object_evidence": [
-          {
-            "id": "C-GLM (0115838)",
-            "label": "[fallback value: C-GLM (0115838)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          }
-        ],
+        "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": "viele in Görlitz, alles aus Herbarium Wenck in Görlitz um 1850-1860; erfasst während der Masterarbeit zu Wenck; Belege sind digitalisiert und müssen noch in die Senckenberg Datenbank integriert werden. 11 Belege liegen digitalisiert vor"
@@ -3103,30 +3094,6 @@
             }
           },
           {
-            "id": "C-P (http://coldb.mnhn.fr/catalognumber/mnhn/p/p00754368",
-            "label": "[fallback value: C-P (http://coldb.mnhn.fr/catalognumber/mnhn/p/p00754368]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
-          {
-            "id": "C-MEL (2449822A)",
-            "label": "[fallback value: C-MEL (2449822A)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
-          {
-            "id": "C-BM (BM000786774)",
-            "label": "[fallback value: C-BM (BM000786774)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
-          {
             "id": "C-MO",
             "label": "Missouri Botanical Garden Herbarium",
             "link": "https://www.missouribotanicalgarden.org/plant-science/plant-science/about-science-conservation/departments-centers-of-excellence/herbarium",
@@ -3188,14 +3155,6 @@
             }
           },
           {
-            "id": "C-WRSL (WRSL-F 016937)",
-            "label": "[fallback value: C-WRSL (WRSL-F 016937)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
-          {
             "id": "C-H",
             "label": "Herbarium of the Finnish Museum of Natural History",
             "link": null,
@@ -3220,32 +3179,10 @@
               "type": "Web",
               "label": "https://kiki.huh.harvard.edu/databases/specimen_search.php?barcode=02116028"
             }
-          },
-          {
-            "id": "C-GLM (111093)",
-            "label": "[fallback value: C-GLM (111093)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
           }
         ],
         "database_evidence": [],
-        "literature_evidence": [
-          {
-            "id": "C-B (Leopold Richard Baur: Austro-Africanae. Flora Transkeiana et Ciskeiana 500 Nr.)",
-            "label": "[fallback value: C-B (Leopold Richard Baur: Austro-Africanae. Flora Transkeiana et Ciskeiana 500 Nr.)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": {
-              "type": "Druck",
-              "id": "R0008800",
-              "label": "Ignatz Urban: Geschichte des Königlichen Botanischen Museums zu Berlin-Dahlem (1815 - 1913) nebst Aufzählung seiner Sammlungen, Dresden: Heinrich 1916.",
-              "link": null
-            }
-          }
-        ],
+        "literature_evidence": [],
         "notes": null
       },
       "works": {
@@ -10309,14 +10246,6 @@
       "contribution_to_collections": {
         "object_evidence": [
           {
-            "id": "C-PH (https://bryophyteportal.org/portal/collections/individual/index.php?occid=2790038; https://bryophyteportal.org/portal/collections/individual/index.php?occid=5996061)",
-            "label": "[fallback value: C-PH (https://bryophyteportal.org/portal/collections/individual/index.php?occid=2790038; https://bryophyteportal.org/portal/collections/individual/index.php?occid=5996061)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
-          {
             "id": "C-UPS",
             "label": "Herbarium des Museum of Evolution Uppsala",
             "link": "https://databas.evolutionsmuseet.uu.se/botanik/findrecords.php",
@@ -11305,14 +11234,6 @@
       "focuses": [],
       "contribution_to_collections": {
         "object_evidence": [
-          {
-            "id": "C-GLM (115869)",
-            "label": "[fallback value: C-GLM (115869)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
           {
             "id": "C-K",
             "label": "Herbarium Royal Botanic Gardens Kew, London",
@@ -14602,16 +14523,7 @@
     "botany": {
       "focuses": [],
       "contribution_to_collections": {
-        "object_evidence": [
-          {
-            "id": "C-DR {https://dr.jacq.org/DR085524}?",
-            "label": "[fallback value: C-DR {https://dr.jacq.org/DR085524}?]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          }
-        ],
+        "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": "2 Objekte in GLM"
@@ -14842,19 +14754,7 @@
     "botany": {
       "focuses": [],
       "contribution_to_collections": {
-        "object_evidence": [
-          {
-            "id": "C-BM (von Breutel)",
-            "label": "[fallback value: C-BM (von Breutel)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": {
-              "type": "Web",
-              "label": "https://www.gbif.org/occurrence/1055934145"
-            }
-          }
-        ],
+        "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": null
@@ -15791,24 +15691,7 @@
       "focuses": [],
       "contribution_to_collections": {
         "object_evidence": [],
-        "database_evidence": [
-          {
-            "id": "C-GLM (https://id.senckenberg.de/object/sesam-1493672)",
-            "label": "[fallback value: C-GLM (https://id.senckenberg.de/object/sesam-1493672)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
-          {
-            "id": "C-MANCH (https://gbif.org/occurrence/1933009760)",
-            "label": "[fallback value: C-MANCH (https://gbif.org/occurrence/1933009760)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          }
-        ],
+        "database_evidence": [],
         "literature_evidence": [],
         "notes": null
       },
@@ -16870,24 +16753,7 @@
     "botany": {
       "focuses": [],
       "contribution_to_collections": {
-        "object_evidence": [
-          {
-            "id": "C-GLM (115918)",
-            "label": "[fallback value: C-GLM (115918)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
-          {
-            "id": "C-F (https://www.gbif.org/occurrence/3046094959)",
-            "label": "[fallback value: C-F (https://www.gbif.org/occurrence/3046094959)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          }
-        ],
+        "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": null
@@ -17050,14 +16916,6 @@
       "focuses": [],
       "contribution_to_collections": {
         "object_evidence": [
-          {
-            "id": "C-GLM (116968)",
-            "label": "[fallback value: C-GLM (116968)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
           {
             "id": "C-PRC",
             "label": "Herbarium PRC",
@@ -17710,16 +17568,7 @@
     "botany": {
       "focuses": [],
       "contribution_to_collections": {
-        "object_evidence": [
-          {
-            "id": "C-GLM (0116057)",
-            "label": "[fallback value: C-GLM (0116057)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          }
-        ],
+        "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": null
@@ -18721,16 +18570,7 @@
     "botany": {
       "focuses": [],
       "contribution_to_collections": {
-        "object_evidence": [
-          {
-            "id": "C-GLM (0115533)",
-            "label": "[fallback value: C-GLM (0115533)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          }
-        ],
+        "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": "einige Belege in GLM"
@@ -19667,14 +19507,6 @@
               "type": "Web",
               "label": "https://herbarium.bgbm.org/object/B100278151"
             }
-          },
-          {
-            "id": "C-Z (Z-000259146)",
-            "label": "[fallback value: C-Z (Z-000259146)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
           },
           null
         ],
@@ -20933,14 +20765,6 @@
       "focuses": [],
       "contribution_to_collections": {
         "object_evidence": [
-          {
-            "id": "C-GLM (114544)",
-            "label": "[fallback value: C-GLM (114544)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
           {
             "id": "C-K",
             "label": "Herbarium Royal Botanic Gardens Kew, London",
@@ -23087,14 +22911,6 @@
               "type": "Web",
               "label": "https://www.gbif.org/occurrence/2436933019"
             }
-          },
-          {
-            "id": "C-GLM{}",
-            "label": "[fallback value: C-GLM{}]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
           }
         ],
         "database_evidence": [],
@@ -24502,14 +24318,6 @@
       "contribution_to_collections": {
         "object_evidence": [
           {
-            "id": "C-F (https://www.gbif.org/occurrence/3046091675)",
-            "label": "[fallback value: C-F (https://www.gbif.org/occurrence/3046091675)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
-          {
             "id": "C-BM",
             "label": "Herbarium NHM London",
             "link": null,
@@ -25383,16 +25191,7 @@
     "botany": {
       "focuses": [],
       "contribution_to_collections": {
-        "object_evidence": [
-          {
-            "id": "C-BR (http://www.botanicalcollections.be/specimen/BR0000005843688)",
-            "label": "[fallback value: C-BR (http://www.botanicalcollections.be/specimen/BR0000005843688)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          }
-        ],
+        "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": null
@@ -25519,16 +25318,7 @@
     "botany": {
       "focuses": [],
       "contribution_to_collections": {
-        "object_evidence": [
-          {
-            "id": "C-DR (https://dr.jacq.org/DR055236)",
-            "label": "[fallback value: C-DR (https://dr.jacq.org/DR055236)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          }
-        ],
+        "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": null
@@ -29459,16 +29249,7 @@
         }
       ],
       "contribution_to_collections": {
-        "object_evidence": [
-          {
-            "id": "C-GLM (142166)",
-            "label": "[fallback value: C-GLM (142166)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          }
-        ],
+        "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": null
@@ -31299,16 +31080,7 @@
         }
       ],
       "contribution_to_collections": {
-        "object_evidence": [
-          {
-            "id": "C-HAL (Belegnummer offen)",
-            "label": "[fallback value: C-HAL (Belegnummer offen)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          }
-        ],
+        "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": null
@@ -32710,14 +32482,6 @@
             }
           },
           {
-            "id": "C-HAL (noch nicht erfasst)",
-            "label": "[fallback value: C-HAL (noch nicht erfasst)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
-          {
             "id": "C-CAS",
             "label": "Herbarium of the the California Academy of Sciences",
             "link": "https://www.calacademy.org/scientists/botany-collections",
@@ -33033,16 +32797,7 @@
     "botany": {
       "focuses": [],
       "contribution_to_collections": {
-        "object_evidence": [
-          {
-            "id": "C-GLM (0110828)",
-            "label": "[fallback value: C-GLM (0110828)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          }
-        ],
+        "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": "4 Belege in GLM"
@@ -35014,32 +34769,7 @@
     "botany": {
       "focuses": [],
       "contribution_to_collections": {
-        "object_evidence": [
-          {
-            "id": "C-K (http://specimens.kew.org/Herbarium/K004351165)",
-            "label": "[fallback value: C-K (http://specimens.kew.org/Herbarium/K004351165)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
-          {
-            "id": "C-DR (https://dr.jacq.org/DR087272)",
-            "label": "[fallback value: C-DR (https://dr.jacq.org/DR087272)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
-          {
-            "id": "C-NY (https://www.gbif.org/occurrence/1928923405)",
-            "label": "[fallback value: C-NY (https://www.gbif.org/occurrence/1928923405)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          }
-        ],
+        "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": null
@@ -35256,14 +34986,6 @@
       "focuses": [],
       "contribution_to_collections": {
         "object_evidence": [
-          {
-            "id": "C-GLM (0166974)",
-            "label": "[fallback value: C-GLM (0166974)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
           {
             "id": "C-UPS",
             "label": "Herbarium des Museum of Evolution Uppsala",
@@ -35721,24 +35443,7 @@
     "botany": {
       "focuses": [],
       "contribution_to_collections": {
-        "object_evidence": [
-          {
-            "id": "C-GLM (117327)",
-            "label": "[fallback value: C-GLM (117327)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          },
-          {
-            "id": "C-A (https://kiki.huh.harvard.edu/databases/specimen_search.php?barcode=00000978)",
-            "label": "[fallback value: C-A (https://kiki.huh.harvard.edu/databases/specimen_search.php?barcode=00000978)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
-          }
-        ],
+        "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": null
@@ -37624,14 +37329,6 @@
               "type": "Web",
               "label": "https://je.jacq.org/JE00040658"
             }
-          },
-          {
-            "id": "C-GLM (0110686)",
-            "label": "[fallback value: C-GLM (0110686)]",
-            "link": null,
-            "nybg_herbarium_code": null,
-            "holding_institutions": [],
-            "source": null
           },
           {
             "id": "C-HAL",

@@ -271,7 +271,7 @@ class ArchiveID(ID):
 
 class CollectionID(ID):
     PREFIX = "C"
-    PATTERN = r"^C-.+$"
+    PATTERN = r"^C-[A-Za-z0-9]+$"
 
 
 class String(AttestableDatatype):
