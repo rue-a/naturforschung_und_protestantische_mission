@@ -1,0 +1,25 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix cc:    <http://creativecommons.org/ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://purl.archive.org/kompetenzwerkd/vocabs/dikusa_participant_roles/en> rdf:type skos:ConceptScheme ;
+    skos:defaultLanguage "en";
+    cc:licence <http://creativecommons.org/licenses/by-sa/3.0/> ;
+    dcterms:licence <http://creativecommons.org/licenses/by-sa/3.0/> ;
+    skos:definition "Rollen von an Ereignissen beteiligten Personen, die im DIKUSA-Projekt verwendet werden"@de ;
+    skos:definition "Roles of participants of events, as used in the DIKUSA-project"@en ;
+    skos:prefLabel "DIKUSA participant roles"@en ;
+    skos:prefLabel "DIKUSA Teilnehmenden Rollen"@de .
+
+<https://purl.archive.org/kompetenzwerkd/vocabs/dikusa_participant_roles/en/page/1> rdf:type skos:Concept ;
+    skos:inScheme <https://purl.archive.org/kompetenzwerkd/vocabs/dikusa_participant_roles/en> ;
+    skos:topConceptOf <https://purl.archive.org/kompetenzwerkd/vocabs/dikusa_participant_roles/en> ;
+    skos:prefLabel "interviewte Person"@de ;
+    skos:prefLabel "interviewee"@en .
+
+<https://purl.archive.org/kompetenzwerkd/vocabs/dikusa_participant_roles/en/page/2> rdf:type skos:Concept ;
+    skos:inScheme <https://purl.archive.org/kompetenzwerkd/vocabs/dikusa_participant_roles/en> ;
+    skos:topConceptOf <https://purl.archive.org/kompetenzwerkd/vocabs/dikusa_participant_roles/en> ;
+    skos:prefLabel "Interviewer:in"@de ;
+    skos:prefLabel "interviewer"@en .

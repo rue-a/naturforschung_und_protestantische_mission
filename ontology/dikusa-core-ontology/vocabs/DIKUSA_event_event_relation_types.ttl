@@ -1,0 +1,19 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix cc:    <http://creativecommons.org/ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://purl.archive.org/kompetenzwerkd/vocabs/dikusa_event_event_relation_types/en> rdf:type skos:ConceptScheme ;
+    skos:defaultLanguage "en";
+    cc:licence <http://creativecommons.org/licenses/by-sa/3.0/> ;
+    dcterms:licence <http://creativecommons.org/licenses/by-sa/3.0/> ;
+    skos:definition "Relationenstypen zwischen Ereignissen, die im DIKUSA-Projekt verwendet werden"@de ;
+    skos:definition "Relation types between events, used in the HAIT project of DIKUSA"@en ;
+    skos:prefLabel "DIKUSA event event relationtypes"@en ;
+    skos:prefLabel "DIKUSA Ereignis Ereignis Relationstypen"@de .
+
+<https://purl.archive.org/kompetenzwerkd/vocabs/dikusa_event_event_relation_types/en/page/1> rdf:type skos:Concept ;
+    skos:inScheme <https://purl.archive.org/kompetenzwerkd/vocabs/dikusa_event_event_relation_types/en> ;
+    skos:topConceptOf <https://purl.archive.org/kompetenzwerkd/vocabs/dikusa_event_event_relation_types/en> ;
+    skos:prefLabel "zusammenhängende Ereignisse"@de ;
+    skos:prefLabel "related event"@en .

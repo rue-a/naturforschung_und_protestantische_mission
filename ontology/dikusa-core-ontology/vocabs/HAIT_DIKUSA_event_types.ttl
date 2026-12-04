@@ -1,0 +1,43 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix cc:    <http://creativecommons.org/ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en> rdf:type skos:ConceptScheme ;
+    skos:defaultLanguage "en";
+    cc:licence <http://creativecommons.org/licenses/by-sa/3.0/> ;
+    dcterms:licence <http://creativecommons.org/licenses/by-sa/3.0/> ;
+    skos:definition "Ereignistypen, die im HAIT-Teilprojekt von DIKUSA verwendet werden"@de ;
+    skos:definition "Event type used in the HAIT project of DIKUSA"@en ;
+    skos:prefLabel "DIKUSA HAIT eventtypes"@en ;
+    skos:prefLabel "DIKUSA HAIT Ereignistypen"@de .
+
+<https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en/page/1> rdf:type skos:Concept ;
+    skos:inScheme <https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en> ;
+    skos:topConceptOf <https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en> ;
+    skos:prefLabel "Migrationsaufenthalt"@de ;
+    skos:prefLabel "migration stay"@en .
+
+<https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en/page/2> rdf:type skos:Concept ;
+    skos:inScheme <https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en> ;
+    skos:topConceptOf <https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en> ;
+    skos:prefLabel "Migrationsphase"@de ;
+    skos:prefLabel "migration phase"@en .
+
+<https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en/page/3> rdf:type skos:Concept ;
+    skos:inScheme <https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en> ;
+    skos:topConceptOf <https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en> ;
+    skos:prefLabel "Lebensereignis"@de ;
+    skos:prefLabel "life event"@en .
+
+<https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en/page/4> rdf:type skos:Concept ;
+    skos:inScheme <https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en> ;
+    skos:topConceptOf <https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en> ;
+    skos:prefLabel "Geopolitisches Ereignis"@de ;
+    skos:prefLabel "geopolitical event"@en .
+
+<https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en/page/5> rdf:type skos:Concept ;
+    skos:inScheme <https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en> ;
+    skos:topConceptOf <https://purl.archive.org/kompetenzwerkd/vocabs/hait_dikusa_event_types/en> ;
+    skos:prefLabel "Interview"@de ;
+    skos:prefLabel "interview"@en .

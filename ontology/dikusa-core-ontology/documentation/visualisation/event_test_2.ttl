@@ -1,0 +1,22 @@
+prefix : <http://www.werkd.saw-leipzig.de/IRI/dikusa-core/>
+prefix werkd: <http://www.werkd.saw-leipzig.de/IRI/dikusa-core/>
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+
+:event
+    :has_resource_relation :event_resource_relation .
+
+:resource
+    :has_event_relation :event_resource_relation .
+
+:work  rdfs:subClassOf :resource .
+
+:object  rdfs:subClassOf :resource .
+
+:event_resource_relation 
+    :has_event_resource_relation_type :event_resource_relation_type ;
+    :has_begin_earliest "begin_earliest" ;
+    :has_begin_latest "begin_latest" ;
+    :has_end_earliest "end_earliest" ;
+    :has_end_latest "end_latest" .
