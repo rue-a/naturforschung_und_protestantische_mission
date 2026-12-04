@@ -1,0 +1,50 @@
+@prefix : <https://purl.archive.org/kompetenzwerkd/core_ontology/> .
+@prefix werkd: <https://purl.archive.org/kompetenzwerkd/core_ontology/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf-star:  <http://www.w3.org/ns/rdf-star#> .
+@prefix owl:	<http://www.w3.org/2002/07/owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix nfpm: <https://tu-dresden.de/mn/biologie/botanik/forschung/herrnhut#> .
+
+nfpm:archive a rdfs:Class ;
+    rdfs:subClassOf :group ;
+    rdfs:label "Archive"@en ;
+    rdfs:comment "An archive holding manuscripts or other documents."@en .
+
+nfpm:collection a rdfs:Class ;
+    rdfs:subClassOf :group ;
+    rdfs:label "Collection"@en ;
+    rdfs:comment "A (botanical) collection, e.g. a herbarium, held by one or more institutions."@en .
+
+nfpm:has_abbreviation a rdf:Property, owl:DatatypeProperty ;
+    rdfs:domain nfpm:archive ;
+    rdfs:range xsd:string ;
+    rdfs:label "has abbreviation"@en ;
+    rdfs:comment "Abbreviation of an archive's name."@en .
+
+nfpm:has_website a rdf:Property, owl:DatatypeProperty ;
+    rdfs:domain :group ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "has website"@en ;
+    rdfs:comment "Website or permalink of an archive or collection."@en .
+
+nfpm:has_herbarium_code a rdf:Property, owl:DatatypeProperty ;
+    rdfs:domain nfpm:collection ;
+    rdfs:range xsd:string ;
+    rdfs:label "has herbarium code"@en ;
+    rdfs:comment "Herbarium code of the collection (Index Herbariorum / NYBG)."@en .
+
+nfpm:is_part_of_collection a rdf:Property, owl:ObjectProperty ;
+    rdfs:domain nfpm:collection ;
+    rdfs:range nfpm:collection ;
+    rdfs:label "is part of collection"@en ;
+    rdfs:comment "The collection this collection is a part of."@en .
+
+nfpm:is_held_by a rdf:Property, owl:ObjectProperty ;
+    rdfs:domain nfpm:collection ;
+    rdfs:range :group ;
+    rdfs:label "is held by"@en ;
+    rdfs:comment "Institution (e.g. an archive) holding the collection."@en .
