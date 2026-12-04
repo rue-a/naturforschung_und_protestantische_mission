@@ -5,6 +5,7 @@ import json
 import pandas as pd
 
 from projectlibs.py.helpers.registry import Registry
+from projectlibs.py.helpers.dikusa import new_dikusa_graph
 from projectlibs.py.herrnhut_objects import (
     HerrnhutArchive,
     HerrnhutCollection,
@@ -27,6 +28,7 @@ REWRITE_CACHE = False
 
 PERSONS_OUTPUT = "data/persons.json"
 LOCATIONS_OUTPUT = "data/locations.json"
+DIKUSA_OUTPUT = "data/dikusa.ttl"
 
 
 def load_excel_sheet(file_name, sheet_name):
@@ -141,6 +143,16 @@ print(f"Written {PERSONS_OUTPUT}")
 with open(LOCATIONS_OUTPUT, "w", encoding="utf-8") as f:
     json.dump(locations_out, f, ensure_ascii=False, indent=2)
 print(f"Written {LOCATIONS_OUTPUT}")
+
+print("--- Serializing DIKUSA ---")
+dikusa_graph = new_dikusa_graph()
+for objects in (persons, locations, archives, manuscripts, literature, collections):
+    for obj in objects.values():
+        if getattr(obj.id, "id", None):  # skip rows whose ID failed to parse
+            obj.serialize_dikusa(dikusa_graph)
+
+dikusa_graph.serialize(destination=DIKUSA_OUTPUT, format="turtle12", rdf_version="1.2")
+print(f"Written {DIKUSA_OUTPUT} ({len(dikusa_graph)} triples)")
 
 # %%
 # print(list(persons.values())[0].life_trajectory.to_dict())

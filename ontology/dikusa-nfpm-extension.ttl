@@ -19,32 +19,121 @@ nfpm:collection a rdfs:Class ;
     rdfs:label "Collection"@en ;
     rdfs:comment "A (botanical) collection, e.g. a herbarium, held by one or more institutions."@en .
 
-nfpm:has_abbreviation a rdf:Property, owl:DatatypeProperty ;
+nfpm:has_abbreviation a rdf:Property ;
     rdfs:domain nfpm:archive ;
     rdfs:range xsd:string ;
     rdfs:label "has abbreviation"@en ;
     rdfs:comment "Abbreviation of an archive's name."@en .
 
-nfpm:has_website a rdf:Property, owl:DatatypeProperty ;
+nfpm:has_website a rdf:Property ;
     rdfs:domain :group ;
     rdfs:range xsd:anyURI ;
     rdfs:label "has website"@en ;
     rdfs:comment "Website or permalink of an archive or collection."@en .
 
-nfpm:has_herbarium_code a rdf:Property, owl:DatatypeProperty ;
+nfpm:has_herbarium_code a rdf:Property ;
     rdfs:domain nfpm:collection ;
     rdfs:range xsd:string ;
     rdfs:label "has herbarium code"@en ;
     rdfs:comment "Herbarium code of the collection (Index Herbariorum / NYBG)."@en .
 
-nfpm:is_part_of_collection a rdf:Property, owl:ObjectProperty ;
+nfpm:is_part_of_collection a rdf:Property ;
     rdfs:domain nfpm:collection ;
     rdfs:range nfpm:collection ;
     rdfs:label "is part of collection"@en ;
     rdfs:comment "The collection this collection is a part of."@en .
 
-nfpm:is_held_by a rdf:Property, owl:ObjectProperty ;
-    rdfs:domain nfpm:collection ;
+nfpm:is_held_by a rdf:Property ;
     rdfs:range :group ;
     rdfs:label "is held by"@en ;
-    rdfs:comment "Institution (e.g. an archive) holding the collection."@en .
+    rdfs:comment "Institution (e.g. an archive) holding a collection or a manuscript."@en .
+
+nfpm:has_signature a rdf:Property ;
+    rdfs:domain :physical_work ;
+    rdfs:range xsd:string ;
+    rdfs:label "has signature"@en ;
+    rdfs:comment "Archival signature of a manuscript."@en .
+
+# --- attestations (reifiers of annotated statements) ---
+
+nfpm:attestation a rdfs:Class ;
+    rdfs:label "Attestation"@en ;
+    rdfs:comment "Reifier of a statement (via rdf:reifies), carrying its source (has_provenance_*)."@en .
+
+# --- person relation types and roles ---
+
+nfpm:sibling a :person_person_relation_type ; rdfs:label "sibling"@en .
+nfpm:spouse a :person_person_relation_type ; rdfs:label "spouse"@en .
+nfpm:parent_child a :person_person_relation_type ; rdfs:label "parent-child"@en .
+nfpm:contact a :person_person_relation_type ; rdfs:label "contact"@en .
+nfpm:parent a :person_person_relation_role ; rdfs:label "parent"@en .
+nfpm:child a :person_person_relation_role ; rdfs:label "child"@en .
+
+# --- person place / group relation types ---
+
+nfpm:place_of_effect a :person_place_relation_type ; rdfs:label "place of effect"@en .
+nfpm:moravian_membership a :person_group_relation_type ;
+    rdfs:label "membership in the Moravian Church"@en ;
+    rdfs:comment "The kind of membership is given as comment (code: description)."@en .
+
+nfpm:has_institution a rdf:Property ;
+    rdfs:domain :person_place_relation ;
+    rdfs:range :group ;
+    rdfs:label "has institution"@en ;
+    rdfs:comment "Institution at which a person was active at a place of effect."@en .
+
+nfpm:has_occupation_label a rdf:Property ;
+    rdfs:domain :person_place_relation ;
+    rdfs:range xsd:string ;
+    rdfs:label "has occupation label"@en ;
+    rdfs:comment "Occupation of a person at a place of effect, as free text."@en .
+
+# --- external identifier types ---
+
+nfpm:factgrid a :id_type ; rdfs:label "FactGrid"@en .
+nfpm:bionomia a :id_type ; rdfs:label "Bionomia"@en .
+nfpm:saebi a :id_type ; rdfs:label "Sächsische Biografie"@en .
+
+# --- botany and works ---
+
+nfpm:has_botanical_focus a rdf:Property ;
+    rdfs:domain :person ;
+    rdfs:range xsd:string ;
+    rdfs:label "has botanical focus"@en .
+
+nfpm:contributed_to_collection a rdf:Property ;
+    rdfs:domain :person ;
+    rdfs:range nfpm:collection ;
+    rdfs:label "contributed to collection"@en ;
+    rdfs:comment "The kind of evidence is given on the attestation via has_contribution_evidence_type."@en .
+
+nfpm:contribution_evidence_type a rdfs:Class ;
+    rdfs:label "Contribution evidence type"@en .
+
+nfpm:object_evidence a nfpm:contribution_evidence_type ;
+    rdfs:label "object evidence"@en ;
+    rdfs:comment "The collection holds an object with a digital identifier naming the person as collector."@en .
+
+nfpm:database_evidence a nfpm:contribution_evidence_type ;
+    rdfs:label "database evidence"@en ;
+    rdfs:comment "The person is listed as contributor in the collection database."@en .
+
+nfpm:literature_evidence a nfpm:contribution_evidence_type ;
+    rdfs:label "literature evidence"@en ;
+    rdfs:comment "The contribution is stated in a literary work."@en .
+
+nfpm:has_contribution_evidence_type a rdf:Property ;
+    rdfs:domain nfpm:attestation ;
+    rdfs:range nfpm:contribution_evidence_type ;
+    rdfs:label "has contribution evidence type"@en .
+
+nfpm:has_moravian_curriculum_vitae a rdf:Property ;
+    rdfs:domain :person ;
+    rdfs:range :work ;
+    rdfs:label "has Moravian curriculum vitae"@en .
+
+nfpm:has_botanical_context a rdf:Property ;
+    rdfs:domain :work ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "has botanical context"@en ;
+    rdfs:comment "True if the work has a botanical context, false if it explicitly has none."@en .

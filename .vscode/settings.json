@@ -5,6 +5,7 @@
 			"approve": true,
 			"matchCommandLine": true
 		},
-		"/home/rue/.uv-python/.venv/bin/python3": true
+		"/home/rue/.uv-python/.venv/bin/python3": true,
+		"uv": true
 	}
 }

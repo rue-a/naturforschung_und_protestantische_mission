@@ -1,10 +1,14 @@
 from abc import ABC, abstractmethod
+import json
 import re
 import warnings
 from collections import defaultdict
 from functools import partial
 from types import SimpleNamespace
 
+from rdfcore import Graph, Literal, RDF, URIRef, XSD
+
+from projectlibs.py.helpers import dikusa
 from projectlibs.py.field_datatypes import (
     String,
     EncodedString,
@@ -46,6 +50,10 @@ class HerrnhutObject(ABC):
     @abstractmethod
     def to_dict(self, registry=None):
         pass
+
+    @abstractmethod
+    def serialize_dikusa(self, g: Graph) -> URIRef:
+        """Adds this object to graph g as DIKUSA core ontology triples and returns its IRI."""
 
     def __init__(self, raw_input: dict):
         self._errors: list[
@@ -316,6 +324,213 @@ class HerrnhutPerson(HerrnhutObject):
     def _create_life_trajectory(self, locations: dict):
         self.life_trajectory = LifeTrajectory(self, locations)
 
+    def serialize_dikusa(self, g: Graph) -> URIRef:
+        """Adds this person and everything attached to it to graph g.
+
+        Births, deaths, places of effect, relatives, contacts and Moravian
+        memberships become helper nodes of the core ontology; botanical
+        relations use the nfpm extension. Cross-references to other entities
+        are plain IRIs; those entities are written by their own serialize_dikusa.
+
+        Args:
+            g: Graph to add the triples to.
+
+        Returns:
+            The IRI of the person node.
+        """
+        node = dikusa.node_iri(self.id)
+        g.add((node, RDF.type, dikusa.CORE.person))
+
+        # names (surname, given name and affixes have no counterpart in the core ontology)
+        preferred = getattr(self.name.preferred, "value", None)
+        if preferred:
+            dikusa.add_name(g, node, preferred, True, attested=self.name.preferred)
+        birth_name = getattr(self.name.birth_name, "value", None)
+        if birth_name:
+            dikusa.add_name(g, node, birth_name, False, attested=self.name.birth_name)
+        dikusa.add_comment(g, node, getattr(self.name.notes, "value", None))
+
+        # external identifiers
+        for field, id_type in [
+            ("wikidata", dikusa.CORE.wikidata),
+            ("gnd", dikusa.CORE.gnd),
+            ("factgrid", dikusa.NFPM.factgrid),
+            ("bionomia", dikusa.NFPM.bionomia),
+            ("saebi", dikusa.NFPM.saebi),
+        ]:
+            dikusa.add_identifier(
+                g, node, id_type, getattr(getattr(self.links, field), "url", None)
+            )
+
+        self._add_life_state_change(g, node, dikusa.CORE.has_birth, "birth", self.birth)
+        self._add_life_state_change(g, node, dikusa.CORE.has_death, "death", self.death)
+
+        for i, poe in enumerate(self.places_of_effect, start=1):
+            if not getattr(getattr(poe, "place", None), "id", None):
+                continue
+            relation = dikusa.sub_node(node, f"place_of_effect_{i}")
+            g.add((relation, RDF.type, dikusa.CORE.person_place_relation))
+            g.add((node, dikusa.CORE.has_place_relation, relation))
+            g.add(
+                (dikusa.node_iri(poe.place), dikusa.CORE.has_person_relation, relation)
+            )
+            dikusa.add_statement(
+                g,
+                relation,
+                dikusa.CORE.has_person_place_relation_type,
+                dikusa.NFPM.place_of_effect,
+                attested=poe,
+            )
+            dikusa.add_timeframe(g, relation, poe.temporal)
+            if poe.institution.strip():
+                group = dikusa.add_group_node(g, poe.institution)
+                g.add((relation, dikusa.NFPM.has_institution, group))
+            if poe.occupation.strip():
+                g.add(
+                    (
+                        relation,
+                        dikusa.NFPM.has_occupation_label,
+                        dikusa.lit(poe.occupation, None),
+                    )
+                )
+
+        for i, membership in enumerate(self.member_of_moravians, start=1):
+            relation = dikusa.sub_node(node, f"moravian_membership_{i}")
+            g.add((dikusa.MORAVIAN_CHURCH, RDF.type, dikusa.CORE.group))
+            dikusa.add_name(g, dikusa.MORAVIAN_CHURCH, "Herrnhuter Brüdergemeine", True)
+            g.add((relation, RDF.type, dikusa.CORE.person_group_relation))
+            g.add((node, dikusa.CORE.has_group_relation, relation))
+            g.add((dikusa.MORAVIAN_CHURCH, dikusa.CORE.has_person_relation, relation))
+            dikusa.add_statement(
+                g,
+                relation,
+                dikusa.CORE.has_person_group_relation_type,
+                dikusa.NFPM.moravian_membership,
+                attested=membership,
+            )
+            dikusa.add_comment(
+                g, relation, f"{membership.encoded_value}: {membership.decoded_value}"
+            )
+
+        # relatives and contacts: (person IDs, relation type, role of this person, role of the other)
+        for others, relation_type, own_role, other_role in [
+            (self.relatives.siblings, dikusa.NFPM.sibling, None, None),
+            (self.relatives.spouses, dikusa.NFPM.spouse, None, None),
+            (
+                self.relatives.children,
+                dikusa.NFPM.parent_child,
+                dikusa.NFPM.parent,
+                dikusa.NFPM.child,
+            ),
+            (self.contact.with_moravians, dikusa.NFPM.contact, None, None),
+            (self.contact.with_non_moravians, dikusa.NFPM.contact, None, None),
+        ]:
+            for other in dikusa.with_id(others):
+                dikusa.add_person_relation(
+                    g,
+                    relation_type,
+                    node,
+                    dikusa.node_iri(other),
+                    own_role,
+                    other_role,
+                    other,
+                )
+        dikusa.add_comment(g, node, getattr(self.relatives.notes, "value", None))
+
+        # botany
+        for focus in self.botany.focuses:
+            g.add(
+                (node, dikusa.NFPM.has_botanical_focus, dikusa.lit(focus.value, None))
+            )
+        contributions = self.botany.contribution_to_collections
+        for collections, evidence_type in [
+            (contributions.object_evidence, dikusa.NFPM.object_evidence),
+            (contributions.database_evidence, dikusa.NFPM.database_evidence),
+            (contributions.literature_evidence, dikusa.NFPM.literature_evidence),
+        ]:
+            for collection in dikusa.with_id(collections):
+                dikusa.add_statement(
+                    g,
+                    node,
+                    dikusa.NFPM.contributed_to_collection,
+                    dikusa.node_iri(collection),
+                    attested=collection,
+                    annotations=[
+                        (dikusa.NFPM.has_contribution_evidence_type, evidence_type)
+                    ],
+                )
+        dikusa.add_comment(g, node, getattr(contributions.notes, "value", None))
+
+        # works written by the person: the work points to its author
+        for works, botanical in [
+            ([*self.botany.works.manuscripts, *self.botany.works.printed], True),
+            (self.works.without_botanical_context, False),
+        ]:
+            for work in dikusa.with_id(works):
+                work_node = dikusa.node_iri(getattr(work, "document", work))
+                author = dikusa.numbered_node(g, work_node, "author")
+                g.add((work_node, dikusa.CORE.has_author, author))
+                g.add((author, RDF.type, dikusa.CORE.author))
+                dikusa.add_statement(
+                    g, author, dikusa.CORE.has_author_value, node, attested=work
+                )
+                g.add(
+                    (work_node, dikusa.NFPM.has_botanical_context, Literal(botanical))
+                )
+
+        for work in dikusa.with_id(self.moravian_curriculum_vitae):
+            dikusa.add_statement(
+                g,
+                node,
+                dikusa.NFPM.has_moravian_curriculum_vitae,
+                dikusa.node_iri(work.document),
+                attested=work,
+            )
+
+        # mentions of the person in works by others
+        for works, botanical in [
+            (self.botany.citations.in_botanical_works_by_others, True),
+            (self.citations.in_non_botanical_works_by_others, False),
+        ]:
+            for work in dikusa.with_id(works):
+                work_node = dikusa.node_iri(work.document)
+                citation = dikusa.numbered_node(g, node, "citation")
+                g.add((citation, RDF.type, dikusa.CORE.citation))
+                g.add((citation, dikusa.CORE.has_citation_resource, work_node))
+                g.add(
+                    (work_node, dikusa.NFPM.has_botanical_context, Literal(botanical))
+                )
+                dikusa.add_statement(
+                    g, node, dikusa.CORE.has_citation, citation, attested=work
+                )
+
+        return node
+
+    @staticmethod
+    def _add_life_state_change(
+        g: Graph, person: URIRef, predicate: URIRef, kind: str, state: SimpleNamespace
+    ) -> None:
+        """Adds a birth or death node with place, date and notes, if the person has any of them."""
+        date = getattr(state.date, "date", None)
+        place = getattr(state.location, "id", None)
+        if not (date or place):
+            return
+        change = dikusa.sub_node(person, kind)
+        g.add((person, predicate, change))
+        g.add((change, RDF.type, dikusa.CORE.life_state_change))
+        if place:
+            dikusa.add_statement(
+                g,
+                change,
+                dikusa.CORE.has_place,
+                dikusa.node_iri(state.location),
+                attested=state.location,
+            )
+        if date:
+            dikusa.add_timepoint(g, change, state.date)
+        dikusa.add_comment(g, change, getattr(state.date_notes, "value", None))
+        dikusa.add_comment(g, change, getattr(state.location_notes, "value", None))
+
     def to_dict(self, registry=None):
         r = registry
         person_id = getattr(self.id, "id", None)
@@ -536,6 +751,17 @@ class HerrnhutArchive(HerrnhutObject):
     def enrich(self, cache_path: str, rewrite_cache: bool = False):
         raise NotImplementedError
 
+    def serialize_dikusa(self, g: Graph) -> URIRef:
+        node = dikusa.node_iri(self.id)
+        g.add((node, RDF.type, dikusa.NFPM.archive))
+        dikusa.add_name(g, node, getattr(self.name, "value", ""), True)
+        for abbreviation in self.abbreviations:
+            g.add((node, dikusa.NFPM.has_abbreviation, Literal(abbreviation.value)))
+        url = getattr(self.link, "url", None)
+        if url:
+            g.add((node, dikusa.NFPM.has_website, Literal(url, datatype=XSD.anyURI)))
+        return node
+
     def to_dict(self, registry=None):
         return {
             "id": getattr(self.id, "id", None),
@@ -562,6 +788,39 @@ class HerrnhutManuscript(HerrnhutObject):
     def enrich(self, cache_path: str, rewrite_cache: bool = False):
         raise NotImplementedError
 
+    def serialize_dikusa(self, g: Graph) -> URIRef:
+        node = dikusa.node_iri(self.id)
+        g.add((node, RDF.type, dikusa.CORE.physical_work))
+        title = getattr(self.title, "value", None)
+        if title:
+            dikusa.add_title(g, node, title)
+        description = getattr(self.description, "value", None)
+        if description:
+            dikusa.add_description(g, node, description)
+        signature = getattr(self.signature, "value", None)
+        if signature:
+            g.add((node, dikusa.NFPM.has_signature, Literal(signature)))
+        if getattr(self.archive, "id", None):
+            g.add((node, dikusa.NFPM.is_held_by, dikusa.node_iri(self.archive)))
+        url = getattr(self.permalink, "url", None)
+        if url:
+            g.add(
+                (
+                    node,
+                    dikusa.CORE.is_same_as_external_reference,
+                    Literal(url, datatype=XSD.anyURI),
+                )
+            )
+        wikidata_id = getattr(self.wikidata_id, "value", None)
+        if wikidata_id:
+            dikusa.add_identifier(
+                g,
+                node,
+                dikusa.CORE.wikidata,
+                f"https://www.wikidata.org/wiki/{wikidata_id}",
+            )
+        return node
+
     def to_dict(self, registry=None):
         return {
             "id": getattr(self.id, "id", None),
@@ -587,6 +846,26 @@ class HerrnhutLiterature(HerrnhutObject):
 
     def enrich(self, cache_path: str, rewrite_cache: bool = False):
         raise NotImplementedError
+
+    def serialize_dikusa(self, g: Graph) -> URIRef:
+        node = dikusa.node_iri(self.id)
+        g.add((node, RDF.type, dikusa.CORE.published_work))
+        title = getattr(self.title, "value", None)
+        if title:
+            dikusa.add_title(g, node, title)
+        description = getattr(self.description, "value", None)
+        if description:
+            dikusa.add_description(g, node, description)
+        url = getattr(self.permalink, "url", None)
+        if url:
+            g.add(
+                (
+                    node,
+                    dikusa.CORE.is_same_as_external_reference,
+                    Literal(url, datatype=XSD.anyURI),
+                )
+            )
+        return node
 
     def to_dict(self, registry=None):
         return {
@@ -633,6 +912,50 @@ class HerrnhutLocation(HerrnhutObject):
         self.start = data["start"]  # ISO datetime string or None
         self.end = data["end"]  # ISO datetime string or None
         self.founder = data["founder"]  # label string or None
+
+    def serialize_dikusa(self, g: Graph) -> URIRef:
+        """Adds this location as a :place with names, identifiers, coordinates and existence dates.
+
+        Wikidata-enriched attributes (coordinates, start, end, founder) are only
+        written if enrich() found them. The founder has no relation in the
+        ontology yet and is kept as a comment.
+        """
+        node = dikusa.node_iri(self.id)
+        g.add((node, RDF.type, dikusa.CORE.place))
+
+        name = getattr(self.name, "value", None)
+        if name:
+            dikusa.add_name(g, node, name, True, attested=self.name)
+        for variant in self.variants:
+            dikusa.add_name(
+                g, node, variant.variant, False, lang=variant.lang_tag or None
+            )
+        description = getattr(self.description, "value", None)
+        if description:
+            dikusa.add_description(g, node, description, attested=self.description)
+        dikusa.add_identifier(
+            g, node, dikusa.CORE.wikidata, getattr(self.wikidata, "url", None)
+        )
+
+        coordinates = getattr(self, "coordinates", None)
+        if coordinates:
+            point = dikusa.sub_node(node, "coordinates")
+            g.add((node, dikusa.CORE.has_coordinates, point))
+            g.add((point, RDF.type, dikusa.CORE.coordinates))
+            geojson = json.dumps(
+                {
+                    "type": "Point",
+                    "coordinates": [coordinates["lon"], coordinates["lat"]],
+                }
+            )
+            g.add((point, dikusa.CORE.has_coordinates_value, Literal(geojson)))
+
+        dikusa.add_existence_change(g, node, True, getattr(self, "start", None))
+        dikusa.add_existence_change(g, node, False, getattr(self, "end", None))
+        founder = getattr(self, "founder", None)
+        if founder:
+            dikusa.add_comment(g, node, f"Gründer: {founder}")
+        return node
 
     def to_dict(self, registry=None):
         coords = getattr(self, "coordinates", None)
@@ -800,6 +1123,32 @@ class HerrnhutCollection(HerrnhutObject):
 
     def enrich(self, cache_path: str, rewrite_cache: bool = False):
         raise NotImplementedError
+
+    def serialize_dikusa(self, g: Graph) -> URIRef:
+        node = dikusa.node_iri(self.id)
+        g.add((node, RDF.type, dikusa.NFPM.collection))
+        name = getattr(self.name, "value", None)
+        if name:
+            dikusa.add_name(g, node, name, True)
+        code = getattr(self.nybg_herbarium_code, "value", None)
+        if code:
+            g.add((node, dikusa.NFPM.has_herbarium_code, Literal(code)))
+        if getattr(self.part_of_collection, "id", None):
+            g.add(
+                (
+                    node,
+                    dikusa.NFPM.is_part_of_collection,
+                    dikusa.node_iri(self.part_of_collection),
+                )
+            )
+        for institution in self.holding_institutions:
+            holder = dikusa.add_group_node(g, institution.value)
+            g.add((node, dikusa.NFPM.is_held_by, holder))
+        url = getattr(self.website, "url", None)
+        if url:
+            g.add((node, dikusa.NFPM.has_website, Literal(url, datatype=XSD.anyURI)))
+        dikusa.add_comment(g, node, getattr(self.notes, "value", None))
+        return node
 
     def to_dict(self, registry=None):
         return {
