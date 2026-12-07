@@ -2,7 +2,7 @@
    controller.js  —  wire model and view for the locations page
    ===================================================== */
 
-// Path relative to html/locations.html
+// Path relative to website/html/locations.html
 const LOCATIONS_DATA_URL = "../data/locations.json";
 
 const SELECTED_STYLE = { color: "hsl(338, 100%, 68%)", weight: 4, fillOpacity: 1 };

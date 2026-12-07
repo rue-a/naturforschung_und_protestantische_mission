@@ -2,7 +2,7 @@
    map.js  —  pure view helpers for the Leaflet locations map
    ===================================================== */
 
-// Asset base path, relative to html/locations.html
+// Asset base path, relative to website/html/locations.html
 const LOC_ASSETS = "../assets";
 
 /** Minimum zoom level at which placename labels are shown. */

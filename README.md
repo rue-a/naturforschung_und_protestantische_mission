@@ -4,13 +4,13 @@
 
 ## Datenmodell
 
-_[Datentypen](specifications/datentypen.md)_
-- [Personen](specifications/datenmodell_personen.md)
-- [Literatur](specifications/datenmodell_literatur.md)
-- [Manuskripte](specifications/datenmodell_manuskripte.md)
-- [Archive](specifications/datenmodell_archive.md)
-- [Sammlungen](specifications/datenmodell_sammlungen.md)
-- [Orte](specifications/datenmodell_orte.md)
+_[Datentypen](data-schemata/specifications/datentypen.md)_
+- [Personen](data-schemata/specifications/datenmodell_personen.md)
+- [Literatur](data-schemata/specifications/datenmodell_literatur.md)
+- [Manuskripte](data-schemata/specifications/datenmodell_manuskripte.md)
+- [Archive](data-schemata/specifications/datenmodell_archive.md)
+- [Sammlungen](data-schemata/specifications/datenmodell_sammlungen.md)
+- [Orte](data-schemata/specifications/datenmodell_orte.md)
 
 ```mermaid
 ---
@@ -20,7 +20,7 @@ config:
 flowchart TD
     subgraph INPUTS [" "]
         direction LR
-        SPEC[/"Specifications<br/>(Markdown)"/]
+        SPEC[/"data-schemata/specifications<br/>(Markdown)"/]
         XLSX("<b>Data Collection<br/>(XLSX)</b>")
         CACHE("(Cached)<br/>Wikidata")
         ONT("DIKUSA Core Ontology<br/>and Extension")

@@ -120,7 +120,7 @@ def fetch_person_data_from_wikipedia(
 
 # fetch_person_data_from_wikipedia(
 #     "https://www.wikidata.org/wiki/Q62241",
-#     "../../../data/cache_persons_wikidata.json",
+#     "../../../data/cache/cache_persons_wikidata.json",
 # )
 
 
@@ -192,7 +192,7 @@ def fetch_location_data_from_wikidata(
 
 # fetch_location_data_from_wikidata(
 #     "https://www.wikidata.org/wiki/Q423740",
-#     "../../../data/cache_locations_wikidata.json",
+#     "../../../data/cache/cache_locations_wikidata.json",
 # )
 
 # %%

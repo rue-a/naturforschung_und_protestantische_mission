@@ -2,7 +2,7 @@
    view.js  —  render person list, metadata panel, content area
    ===================================================== */
 
-// Asset base path, relative to html/persons.html
+// Asset base path, relative to website/html/persons.html
 const ASSETS = "../assets";
 
 // External link logos: key matches persons.json links object

@@ -15,20 +15,20 @@ from projectlibs.py.herrnhut_objects import (
     HerrnhutPerson,
 )
 
-EXCEL_FILE = "data/Herrnhuter NaturkundlerInnen.xlsx"
+EXCEL_FILE = "data/input/Herrnhuter NaturkundlerInnen.xlsx"
 
 # PERSONS_TEST_IDS = ["P0010000", "P0170000", "P0220000"]
 PERSONS_TEST_IDS = None
 
-ERRORS_FILE = "validation_msgs/errors.md"
+ERRORS_FILE = "logs/python_parser_validation_messages.md"
 
-PERSONS_CACHE = "data/cache_persons_wikidata.json"
-LOCATIONS_CACHE = "data/cache_locations_wikidata.json"
+PERSONS_CACHE = "data/cache/cache_persons_wikidata.json"
+LOCATIONS_CACHE = "data/cache/cache_locations_wikidata.json"
 REWRITE_CACHE = False
 
-PERSONS_OUTPUT = "data/persons.json"
-LOCATIONS_OUTPUT = "data/locations.json"
-DIKUSA_OUTPUT = "data/dikusa.ttl"
+PERSONS_OUTPUT = "website/data/persons.json"
+LOCATIONS_OUTPUT = "website/data/locations.json"
+DIKUSA_OUTPUT = "data/output/nfpm.ttl"
 
 
 def load_excel_sheet(file_name, sheet_name):
