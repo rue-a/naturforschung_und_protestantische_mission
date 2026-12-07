@@ -20,16 +20,16 @@ config:
 flowchart TD
     subgraph INPUTS [" "]
         direction LR
-        SPEC[/"data-schemata/specifications<br/>(Markdown)"/]
+        SPEC[/"Specifications<br/>(Markdown)"/]
         XLSX("<b>Data Collection<br/>(XLSX)</b>")
         CACHE("(Cached)<br/>Wikidata")
-        ONT("DIKUSA Core Ontology<br/>and Extension")
+        ONT("DIKUSA Core Ontology<br/>and Extension (RDF 1.2)")
     end
 
     P["Validation &amp; Transformation<br/>(Python)"]
 
-    CACHE <-->|"enriches / updates"| P
-    XLSX ==>|"reads"| P
+    CACHE -->|"is queried by /<br>is updated by"| P
+    XLSX ==>|"is ingested by"| P
     SPEC -. "informs" .-> P
     ONT -. "informs" .-> P
 
@@ -47,8 +47,8 @@ flowchart TD
     ONT -. "validates" .-> TTL
 
     SITE(["<b>Static Website</b>"])
-    WEB ==>|"renders"| SITE
-    ERR -. "fix cells,<br/>rerun" .-> XLSX
+    WEB ==>|"is queried by"| SITE
+    ERR -. "informs" .-> XLSX
 
     linkStyle default stroke:#424242,fill:none
 
