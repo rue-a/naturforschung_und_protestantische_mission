@@ -5,7 +5,8 @@ import json
 import pandas as pd
 
 from projectlibs.py.registry import Registry
-from projectlibs.py.helpers.dikusa import new_dikusa_graph
+from projectlibs.py.helpers import website_export
+from projectlibs.py.helpers.dikusa_export import new_dikusa_graph
 from projectlibs.py.herrnhut_objects import (
     HerrnhutArchive,
     HerrnhutCollection,
@@ -134,7 +135,7 @@ registry = Registry(
 
 persons_out = [p.to_dict(registry) for p in persons.values()]
 
-locations_out = HerrnhutLocation.to_feature_collection(locations, registry, persons)
+locations_out = website_export.create_feature_collection(locations, registry, persons)
 
 with open(PERSONS_OUTPUT, "w", encoding="utf-8") as f:
     json.dump(persons_out, f, ensure_ascii=False, indent=2)

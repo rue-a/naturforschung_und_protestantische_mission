@@ -123,21 +123,6 @@ class AttestableDatatype(ABC):
             self.source = None
         self._parse_value(value)
 
-    def source_dict(self, registry) -> dict | None:
-        """Serialize .source → {type, ...} dict or None. Registry is duck-typed."""
-        if not hasattr(self, "source") or self.source is None:
-            return None
-        doc = getattr(self.source, "document", None)
-        if doc is None:
-            return None
-        if hasattr(doc, "url"):
-            return {"type": "Web", "label": doc.url}
-        if isinstance(doc, LiteratureID):
-            ref = registry.resolve_literature(doc)
-            return {"type": "Druck", **{k: v for k, v in ref.items() if k != "source"}}
-        ref = registry.resolve_manuscript(doc)
-        return {"type": "Manuskript", **{k: v for k, v in ref.items() if k != "source"}}
-
     # -------------------------
     # PRINT SERIALIZATION
     # -------------------------
@@ -219,12 +204,6 @@ class URL(AttestableDatatype):
             )
         self.url = url_string
 
-    def to_dict(self, registry=None) -> dict:
-        return {
-            "label": getattr(self, "url", None),
-            "source": self.source_dict(registry),
-        }
-
 
 class ID(AttestableDatatype, ABC):
     PREFIX: str = None
@@ -281,12 +260,6 @@ class String(AttestableDatatype):
     def _parse_value(self, value: str):
         # For a generic string, we accept anything
         self.value = value
-
-    def to_dict(self, registry=None) -> dict:
-        return {
-            "label": getattr(self, "value", None),
-            "source": self.source_dict(registry),
-        }
 
 
 class EncodedString(AttestableDatatype):
@@ -351,9 +324,6 @@ class ISO8601_2_Date(ISO8601_2_Temporal):
 
     def iso8601_2_string(self) -> str | None:
         return getattr(self, "date", None)
-
-    def to_dict(self, registry=None) -> dict:
-        return {"label": self.formatted(), "source": self.source_dict(registry)}
 
 
 class ISO8601_2_Period(ISO8601_2_Temporal):

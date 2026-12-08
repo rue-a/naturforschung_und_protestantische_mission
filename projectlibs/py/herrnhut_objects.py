@@ -2,13 +2,12 @@ from abc import ABC, abstractmethod
 import json
 import re
 import warnings
-from collections import defaultdict
 from functools import partial
 from types import SimpleNamespace
 
 from purrdf.compat.rdflib import Graph, Literal, RDF, URIRef, XSD
 
-from projectlibs.py.helpers import dikusa
+from projectlibs.py.helpers import dikusa_export, website_export
 from projectlibs.py.field_datatypes import (
     String,
     EncodedString,
@@ -344,7 +343,7 @@ class HerrnhutPerson(HerrnhutObject):
         Births, deaths, places of effect, relatives, contacts and Moravian
         memberships become helper nodes of the core ontology; botanical
         relations use the nfpm extension. Cross-references to other entities
-        are plain IRIs; those entities are written by their own serialize_dikusa.
+        are plain IRIs; those entities are written by their own export_dikusa.
 
         Args:
             g: Graph to add the triples to.
@@ -352,152 +351,183 @@ class HerrnhutPerson(HerrnhutObject):
         Returns:
             The IRI of the person node.
         """
-        node = dikusa.node_iri(self.id)
-        g.add((node, RDF.type, dikusa.CORE.person))
+        node = dikusa_export.node_iri(self.id)
+        g.add((node, RDF.type, dikusa_export.CORE.person))
 
         # names (surname, given name and affixes have no counterpart in the core ontology)
         preferred = getattr(self.name.preferred, "value", None)
         if preferred:
-            dikusa.add_name(g, node, preferred, True, attested=self.name.preferred)
+            dikusa_export.add_name(
+                g, node, preferred, True, attested=self.name.preferred
+            )
         birth_name = getattr(self.name.birth_name, "value", None)
         if birth_name:
-            dikusa.add_name(g, node, birth_name, False, attested=self.name.birth_name)
-        dikusa.add_comment(g, node, getattr(self.name.notes, "value", None))
+            dikusa_export.add_name(
+                g, node, birth_name, False, attested=self.name.birth_name
+            )
+        dikusa_export.add_comment(g, node, getattr(self.name.notes, "value", None))
 
         # external identifiers
         for field, id_type in [
-            ("wikidata", dikusa.CORE.wikidata),
-            ("gnd", dikusa.CORE.gnd),
-            ("factgrid", dikusa.NFPM.factgrid),
-            ("bionomia", dikusa.NFPM.bionomia),
-            ("saebi", dikusa.NFPM.saebi),
+            ("wikidata", dikusa_export.CORE.wikidata),
+            ("gnd", dikusa_export.CORE.gnd),
+            ("factgrid", dikusa_export.NFPM.factgrid),
+            ("bionomia", dikusa_export.NFPM.bionomia),
+            ("saebi", dikusa_export.NFPM.saebi),
         ]:
-            dikusa.add_identifier(
+            dikusa_export.add_identifier(
                 g, node, id_type, getattr(getattr(self.links, field), "url", None)
             )
 
-        self._add_life_state_change(g, node, dikusa.CORE.has_birth, "birth", self.birth)
-        self._add_life_state_change(g, node, dikusa.CORE.has_death, "death", self.death)
+        self._add_life_state_change(
+            g, node, dikusa_export.CORE.has_birth, "birth", self.birth
+        )
+        self._add_life_state_change(
+            g, node, dikusa_export.CORE.has_death, "death", self.death
+        )
 
         for i, poe in enumerate(self.places_of_effect, start=1):
             if not getattr(getattr(poe, "place", None), "id", None):
                 continue
-            relation = dikusa.sub_node(node, f"place_of_effect_{i}")
-            g.add((relation, RDF.type, dikusa.CORE.person_place_relation))
-            g.add((node, dikusa.CORE.has_place_relation, relation))
+            relation = dikusa_export.sub_node(node, f"place_of_effect_{i}")
+            g.add((relation, RDF.type, dikusa_export.CORE.person_place_relation))
+            g.add((node, dikusa_export.CORE.has_place_relation, relation))
             g.add(
-                (dikusa.node_iri(poe.place), dikusa.CORE.has_person_relation, relation)
+                (
+                    dikusa_export.node_iri(poe.place),
+                    dikusa_export.CORE.has_person_relation,
+                    relation,
+                )
             )
-            dikusa.add_statement(
+            dikusa_export.add_statement(
                 g,
                 relation,
-                dikusa.CORE.has_person_place_relation_type,
-                dikusa.NFPM.place_of_effect,
+                dikusa_export.CORE.has_person_place_relation_type,
+                dikusa_export.NFPM.place_of_effect,
                 attested=poe,
             )
-            dikusa.add_timeframe(g, relation, poe.temporal)
+            dikusa_export.add_timeframe(g, relation, poe.temporal)
             if poe.institution.strip():
-                group = dikusa.add_group_node(g, poe.institution)
-                g.add((relation, dikusa.NFPM.has_institution, group))
+                group = dikusa_export.add_group_node(g, poe.institution)
+                g.add((relation, dikusa_export.NFPM.has_institution, group))
             if poe.occupation.strip():
                 g.add(
                     (
                         relation,
-                        dikusa.NFPM.has_occupation_label,
-                        dikusa.lit(poe.occupation, None),
+                        dikusa_export.NFPM.has_occupation_label,
+                        dikusa_export.lit(poe.occupation, None),
                     )
                 )
 
         for i, membership in enumerate(self.member_of_moravians, start=1):
-            relation = dikusa.sub_node(node, f"moravian_membership_{i}")
-            g.add((dikusa.MORAVIAN_CHURCH, RDF.type, dikusa.CORE.group))
-            dikusa.add_name(g, dikusa.MORAVIAN_CHURCH, "Herrnhuter Brüdergemeine", True)
-            g.add((relation, RDF.type, dikusa.CORE.person_group_relation))
-            g.add((node, dikusa.CORE.has_group_relation, relation))
-            g.add((dikusa.MORAVIAN_CHURCH, dikusa.CORE.has_person_relation, relation))
-            dikusa.add_statement(
+            relation = dikusa_export.sub_node(node, f"moravian_membership_{i}")
+            g.add((dikusa_export.MORAVIAN_CHURCH, RDF.type, dikusa_export.CORE.group))
+            dikusa_export.add_name(
+                g, dikusa_export.MORAVIAN_CHURCH, "Herrnhuter Brüdergemeine", True
+            )
+            g.add((relation, RDF.type, dikusa_export.CORE.person_group_relation))
+            g.add((node, dikusa_export.CORE.has_group_relation, relation))
+            g.add(
+                (
+                    dikusa_export.MORAVIAN_CHURCH,
+                    dikusa_export.CORE.has_person_relation,
+                    relation,
+                )
+            )
+            dikusa_export.add_statement(
                 g,
                 relation,
-                dikusa.CORE.has_person_group_relation_type,
-                dikusa.NFPM.moravian_membership,
+                dikusa_export.CORE.has_person_group_relation_type,
+                dikusa_export.NFPM.moravian_membership,
                 attested=membership,
             )
-            dikusa.add_comment(
+            dikusa_export.add_comment(
                 g, relation, f"{membership.encoded_value}: {membership.decoded_value}"
             )
 
         # relatives and contacts: (person IDs, relation type, role of this person, role of the other)
         for others, relation_type, own_role, other_role in [
-            (self.relatives.siblings, dikusa.NFPM.sibling, None, None),
-            (self.relatives.spouses, dikusa.NFPM.spouse, None, None),
+            (self.relatives.siblings, dikusa_export.NFPM.sibling, None, None),
+            (self.relatives.spouses, dikusa_export.NFPM.spouse, None, None),
             (
                 self.relatives.children,
-                dikusa.NFPM.parent_child,
-                dikusa.NFPM.parent,
-                dikusa.NFPM.child,
+                dikusa_export.NFPM.parent_child,
+                dikusa_export.NFPM.parent,
+                dikusa_export.NFPM.child,
             ),
-            (self.contact.with_moravians, dikusa.NFPM.contact, None, None),
-            (self.contact.with_non_moravians, dikusa.NFPM.contact, None, None),
+            (self.contact.with_moravians, dikusa_export.NFPM.contact, None, None),
+            (self.contact.with_non_moravians, dikusa_export.NFPM.contact, None, None),
         ]:
-            for other in dikusa.with_id(others):
-                dikusa.add_person_relation(
+            for other in dikusa_export.with_id(others):
+                dikusa_export.add_person_relation(
                     g,
                     relation_type,
                     node,
-                    dikusa.node_iri(other),
+                    dikusa_export.node_iri(other),
                     own_role,
                     other_role,
                     other,
                 )
-        dikusa.add_comment(g, node, getattr(self.relatives.notes, "value", None))
+        dikusa_export.add_comment(g, node, getattr(self.relatives.notes, "value", None))
 
         # botany
         for focus in self.botany.focuses:
             g.add(
-                (node, dikusa.NFPM.has_botanical_focus, dikusa.lit(focus.value, None))
+                (
+                    node,
+                    dikusa_export.NFPM.has_botanical_focus,
+                    dikusa_export.lit(focus.value, None),
+                )
             )
         contributions = self.botany.contribution_to_collections
         for collections, evidence_type in [
-            (contributions.object_evidence, dikusa.NFPM.object_evidence),
-            (contributions.database_evidence, dikusa.NFPM.database_evidence),
-            (contributions.literature_evidence, dikusa.NFPM.literature_evidence),
+            (contributions.object_evidence, dikusa_export.NFPM.object_evidence),
+            (contributions.database_evidence, dikusa_export.NFPM.database_evidence),
+            (contributions.literature_evidence, dikusa_export.NFPM.literature_evidence),
         ]:
-            for collection in dikusa.with_id(collections):
-                dikusa.add_statement(
+            for collection in dikusa_export.with_id(collections):
+                dikusa_export.add_statement(
                     g,
                     node,
-                    dikusa.NFPM.contributed_to_collection,
-                    dikusa.node_iri(collection),
+                    dikusa_export.NFPM.contributed_to_collection,
+                    dikusa_export.node_iri(collection),
                     attested=collection,
                     annotations=[
-                        (dikusa.NFPM.has_contribution_evidence_type, evidence_type)
+                        (
+                            dikusa_export.NFPM.has_contribution_evidence_type,
+                            evidence_type,
+                        )
                     ],
                 )
-        dikusa.add_comment(g, node, getattr(contributions.notes, "value", None))
+        dikusa_export.add_comment(g, node, getattr(contributions.notes, "value", None))
 
         # works written by the person: the work points to its author
         for works, botanical in [
             ([*self.botany.works.manuscripts, *self.botany.works.printed], True),
             (self.works.without_botanical_context, False),
         ]:
-            for work in dikusa.with_id(works):
-                work_node = dikusa.node_iri(getattr(work, "document", work))
-                author = dikusa.numbered_node(g, work_node, "author")
-                g.add((work_node, dikusa.CORE.has_author, author))
-                g.add((author, RDF.type, dikusa.CORE.author))
-                dikusa.add_statement(
-                    g, author, dikusa.CORE.has_author_value, node, attested=work
+            for work in dikusa_export.with_id(works):
+                work_node = dikusa_export.node_iri(getattr(work, "document", work))
+                author = dikusa_export.numbered_node(g, work_node, "author")
+                g.add((work_node, dikusa_export.CORE.has_author, author))
+                g.add((author, RDF.type, dikusa_export.CORE.author))
+                dikusa_export.add_statement(
+                    g, author, dikusa_export.CORE.has_author_value, node, attested=work
                 )
                 g.add(
-                    (work_node, dikusa.NFPM.has_botanical_context, Literal(botanical))
+                    (
+                        work_node,
+                        dikusa_export.NFPM.has_botanical_context,
+                        Literal(botanical),
+                    )
                 )
 
-        for work in dikusa.with_id(self.moravian_curriculum_vitae):
-            dikusa.add_statement(
+        for work in dikusa_export.with_id(self.moravian_curriculum_vitae):
+            dikusa_export.add_statement(
                 g,
                 node,
-                dikusa.NFPM.has_moravian_curriculum_vitae,
-                dikusa.node_iri(work.document),
+                dikusa_export.NFPM.has_moravian_curriculum_vitae,
+                dikusa_export.node_iri(work.document),
                 attested=work,
             )
 
@@ -506,16 +536,20 @@ class HerrnhutPerson(HerrnhutObject):
             (self.botany.citations.in_botanical_works_by_others, True),
             (self.citations.in_non_botanical_works_by_others, False),
         ]:
-            for work in dikusa.with_id(works):
-                work_node = dikusa.node_iri(work.document)
-                citation = dikusa.numbered_node(g, node, "citation")
-                g.add((citation, RDF.type, dikusa.CORE.citation))
-                g.add((citation, dikusa.CORE.has_citation_resource, work_node))
+            for work in dikusa_export.with_id(works):
+                work_node = dikusa_export.node_iri(work.document)
+                citation = dikusa_export.numbered_node(g, node, "citation")
+                g.add((citation, RDF.type, dikusa_export.CORE.citation))
+                g.add((citation, dikusa_export.CORE.has_citation_resource, work_node))
                 g.add(
-                    (work_node, dikusa.NFPM.has_botanical_context, Literal(botanical))
+                    (
+                        work_node,
+                        dikusa_export.NFPM.has_botanical_context,
+                        Literal(botanical),
+                    )
                 )
-                dikusa.add_statement(
-                    g, node, dikusa.CORE.has_citation, citation, attested=work
+                dikusa_export.add_statement(
+                    g, node, dikusa_export.CORE.has_citation, citation, attested=work
                 )
 
         return node
@@ -529,28 +563,30 @@ class HerrnhutPerson(HerrnhutObject):
         place = getattr(state.location, "id", None)
         if not (date or place):
             return
-        change = dikusa.sub_node(person, kind)
+        change = dikusa_export.sub_node(person, kind)
         g.add((person, predicate, change))
-        g.add((change, RDF.type, dikusa.CORE.life_state_change))
+        g.add((change, RDF.type, dikusa_export.CORE.life_state_change))
         if place:
-            dikusa.add_statement(
+            dikusa_export.add_statement(
                 g,
                 change,
-                dikusa.CORE.has_place,
-                dikusa.node_iri(state.location),
+                dikusa_export.CORE.has_place,
+                dikusa_export.node_iri(state.location),
                 attested=state.location,
             )
         if date:
-            dikusa.add_timepoint(g, change, state.date)
-        dikusa.add_comment(g, change, getattr(state.date_notes, "value", None))
-        dikusa.add_comment(g, change, getattr(state.location_notes, "value", None))
+            dikusa_export.add_timepoint(g, change, state.date)
+        dikusa_export.add_comment(g, change, getattr(state.date_notes, "value", None))
+        dikusa_export.add_comment(
+            g, change, getattr(state.location_notes, "value", None)
+        )
 
     def to_dict(self, registry=None):
         r = registry
         person_id = getattr(self.id, "id", None)
 
         def _preferred_name():
-            d = self.name.preferred.to_dict(r) if self.name.preferred else None
+            d = website_export.labelled(self.name.preferred, r)
             if d and d.get("label"):
                 return d
             label = f"[fallback value: {person_id}]"
@@ -566,29 +602,22 @@ class HerrnhutPerson(HerrnhutObject):
             "visible": getattr(self.visible, "decoded_value", None),
             "name": {
                 "preferred": _preferred_name(),
-                "surname": self.name.surname.to_dict(r) if self.name.surname else None,
-                "birth_name": self.name.birth_name.to_dict(r)
-                if self.name.birth_name
-                else None,
-                "given_name": self.name.given_name.to_dict(r)
-                if self.name.given_name
-                else None,
-                "affixes": [affix.to_dict(r) for affix in self.name.affixes]
+                "surname": website_export.labelled(self.name.surname, r),
+                "birth_name": website_export.labelled(self.name.birth_name, r),
+                "given_name": website_export.labelled(self.name.given_name, r),
+                "affixes": [
+                    website_export.labelled(affix, r) for affix in self.name.affixes
+                ]
                 if self.name.affixes
                 else None,
                 "notes": getattr(self.name.notes, "value", None),
             },
             "member_of_moravians": [
-                {
-                    "code": m.encoded_value,
-                    "label": m.decoded_value,
-                    "source": m.source_dict(r),
-                }
-                for m in self.member_of_moravians
+                website_export.encoded(m, r) for m in self.member_of_moravians
             ],
             "birth": {
                 "date": {
-                    **self.birth.date.to_dict(r),
+                    **website_export.date(self.birth.date, r),
                     "notes": getattr(self.birth.date_notes, "value", None),
                 }
                 if self.birth.date
@@ -602,7 +631,7 @@ class HerrnhutPerson(HerrnhutObject):
             },
             "death": {
                 "date": {
-                    **self.death.date.to_dict(r),
+                    **website_export.date(self.death.date, r),
                     "notes": getattr(self.death.date_notes, "value", None),
                 }
                 if self.death.date
@@ -630,7 +659,7 @@ class HerrnhutPerson(HerrnhutObject):
                     "occupation": {
                         "label": (getattr(poe, "occupation", "") or "").strip() or None
                     },
-                    "source": poe.source_dict(r),
+                    "source": website_export.source_dict(poe, r),
                 }
                 for poe in self.places_of_effect
             ],
@@ -671,7 +700,7 @@ class HerrnhutPerson(HerrnhutObject):
                 else [],
             },
             "botany": {
-                "focuses": [f.to_dict(r) for f in self.botany.focuses],
+                "focuses": [website_export.labelled(f, r) for f in self.botany.focuses],
                 "contribution_to_collections": {
                     "object_evidence": [
                         r.resolve_collection_attested(c)
@@ -735,17 +764,11 @@ class HerrnhutPerson(HerrnhutObject):
                 else [],
             },
             "links": {
-                "wikidata": self.links.wikidata.to_dict(r)
-                if self.links.wikidata
-                else None,
-                "gnd": self.links.gnd.to_dict(r) if self.links.gnd else None,
-                "factgrid": self.links.factgrid.to_dict(r)
-                if self.links.factgrid
-                else None,
-                "bionomia": self.links.bionomia.to_dict(r)
-                if self.links.bionomia
-                else None,
-                "saebi": self.links.saebi.to_dict(r) if self.links.saebi else None,
+                "wikidata": website_export.labelled(self.links.wikidata, r),
+                "gnd": website_export.labelled(self.links.gnd, r),
+                "factgrid": website_export.labelled(self.links.factgrid, r),
+                "bionomia": website_export.labelled(self.links.bionomia, r),
+                "saebi": website_export.labelled(self.links.saebi, r),
             },
             "life_trajectory": self.life_trajectory.to_dict()
             if getattr(self, "life_trajectory", None)
@@ -766,14 +789,22 @@ class HerrnhutArchive(HerrnhutObject):
         raise NotImplementedError
 
     def serialize_dikusa(self, g: Graph) -> URIRef:
-        node = dikusa.node_iri(self.id)
-        g.add((node, RDF.type, dikusa.NFPM.archive))
-        dikusa.add_name(g, node, getattr(self.name, "value", ""), True)
+        node = dikusa_export.node_iri(self.id)
+        g.add((node, RDF.type, dikusa_export.NFPM.archive))
+        dikusa_export.add_name(g, node, getattr(self.name, "value", ""), True)
         for abbreviation in self.abbreviations:
-            g.add((node, dikusa.NFPM.has_abbreviation, Literal(abbreviation.value)))
+            g.add(
+                (node, dikusa_export.NFPM.has_abbreviation, Literal(abbreviation.value))
+            )
         url = getattr(self.link, "url", None)
         if url:
-            g.add((node, dikusa.NFPM.has_website, Literal(url, datatype=XSD.anyURI)))
+            g.add(
+                (
+                    node,
+                    dikusa_export.NFPM.has_website,
+                    Literal(url, datatype=XSD.anyURI),
+                )
+            )
         return node
 
     def to_dict(self, registry=None):
@@ -803,34 +834,40 @@ class HerrnhutManuscript(HerrnhutObject):
         raise NotImplementedError
 
     def serialize_dikusa(self, g: Graph) -> URIRef:
-        node = dikusa.node_iri(self.id)
-        g.add((node, RDF.type, dikusa.CORE.physical_work))
+        node = dikusa_export.node_iri(self.id)
+        g.add((node, RDF.type, dikusa_export.CORE.physical_work))
         title = getattr(self.title, "value", None)
         if title:
-            dikusa.add_title(g, node, title)
+            dikusa_export.add_title(g, node, title)
         description = getattr(self.description, "value", None)
         if description:
-            dikusa.add_description(g, node, description)
+            dikusa_export.add_description(g, node, description)
         signature = getattr(self.signature, "value", None)
         if signature:
-            g.add((node, dikusa.NFPM.has_signature, Literal(signature)))
+            g.add((node, dikusa_export.NFPM.has_signature, Literal(signature)))
         if getattr(self.archive, "id", None):
-            g.add((node, dikusa.NFPM.is_held_by, dikusa.node_iri(self.archive)))
+            g.add(
+                (
+                    node,
+                    dikusa_export.NFPM.is_held_by,
+                    dikusa_export.node_iri(self.archive),
+                )
+            )
         url = getattr(self.permalink, "url", None)
         if url:
             g.add(
                 (
                     node,
-                    dikusa.CORE.is_same_as_external_reference,
+                    dikusa_export.CORE.is_same_as_external_reference,
                     Literal(url, datatype=XSD.anyURI),
                 )
             )
         wikidata_id = getattr(self.wikidata_id, "value", None)
         if wikidata_id:
-            dikusa.add_identifier(
+            dikusa_export.add_identifier(
                 g,
                 node,
-                dikusa.CORE.wikidata,
+                dikusa_export.CORE.wikidata,
                 f"https://www.wikidata.org/wiki/{wikidata_id}",
             )
         return node
@@ -862,20 +899,20 @@ class HerrnhutLiterature(HerrnhutObject):
         raise NotImplementedError
 
     def serialize_dikusa(self, g: Graph) -> URIRef:
-        node = dikusa.node_iri(self.id)
-        g.add((node, RDF.type, dikusa.CORE.published_work))
+        node = dikusa_export.node_iri(self.id)
+        g.add((node, RDF.type, dikusa_export.CORE.published_work))
         title = getattr(self.title, "value", None)
         if title:
-            dikusa.add_title(g, node, title)
+            dikusa_export.add_title(g, node, title)
         description = getattr(self.description, "value", None)
         if description:
-            dikusa.add_description(g, node, description)
+            dikusa_export.add_description(g, node, description)
         url = getattr(self.permalink, "url", None)
         if url:
             g.add(
                 (
                     node,
-                    dikusa.CORE.is_same_as_external_reference,
+                    dikusa_export.CORE.is_same_as_external_reference,
                     Literal(url, datatype=XSD.anyURI),
                 )
             )
@@ -934,41 +971,43 @@ class HerrnhutLocation(HerrnhutObject):
         written if enrich() found them. The founder has no relation in the
         ontology yet and is kept as a comment.
         """
-        node = dikusa.node_iri(self.id)
-        g.add((node, RDF.type, dikusa.CORE.place))
+        node = dikusa_export.node_iri(self.id)
+        g.add((node, RDF.type, dikusa_export.CORE.place))
 
         name = getattr(self.name, "value", None)
         if name:
-            dikusa.add_name(g, node, name, True, attested=self.name)
+            dikusa_export.add_name(g, node, name, True, attested=self.name)
         for variant in self.variants:
-            dikusa.add_name(
+            dikusa_export.add_name(
                 g, node, variant.variant, False, lang=variant.lang_tag or None
             )
         description = getattr(self.description, "value", None)
         if description:
-            dikusa.add_description(g, node, description, attested=self.description)
-        dikusa.add_identifier(
-            g, node, dikusa.CORE.wikidata, getattr(self.wikidata, "url", None)
+            dikusa_export.add_description(
+                g, node, description, attested=self.description
+            )
+        dikusa_export.add_identifier(
+            g, node, dikusa_export.CORE.wikidata, getattr(self.wikidata, "url", None)
         )
 
         coordinates = getattr(self, "coordinates", None)
         if coordinates:
-            point = dikusa.sub_node(node, "coordinates")
-            g.add((node, dikusa.CORE.has_coordinates, point))
-            g.add((point, RDF.type, dikusa.CORE.coordinates))
+            point = dikusa_export.sub_node(node, "coordinates")
+            g.add((node, dikusa_export.CORE.has_coordinates, point))
+            g.add((point, RDF.type, dikusa_export.CORE.coordinates))
             geojson = json.dumps(
                 {
                     "type": "Point",
                     "coordinates": [coordinates["lon"], coordinates["lat"]],
                 }
             )
-            g.add((point, dikusa.CORE.has_coordinates_value, Literal(geojson)))
+            g.add((point, dikusa_export.CORE.has_coordinates_value, Literal(geojson)))
 
-        dikusa.add_existence_change(g, node, True, getattr(self, "start", None))
-        dikusa.add_existence_change(g, node, False, getattr(self, "end", None))
+        dikusa_export.add_existence_change(g, node, True, getattr(self, "start", None))
+        dikusa_export.add_existence_change(g, node, False, getattr(self, "end", None))
         founder = getattr(self, "founder", None)
         if founder:
-            dikusa.add_comment(g, node, f"Gründer: {founder}")
+            dikusa_export.add_comment(g, node, f"Gründer: {founder}")
         return node
 
     def to_dict(self, registry=None):
@@ -1007,113 +1046,6 @@ class HerrnhutLocation(HerrnhutObject):
             },
         }
 
-    @staticmethod
-    def _person_ref(person) -> dict:
-        wikidata_obj = getattr(getattr(person, "links", None), "wikidata", None)
-        wikidata_url = getattr(wikidata_obj, "url", None)
-        return {
-            "id": getattr(getattr(person, "id", None), "id", None),
-            "name": getattr(getattr(person.name, "preferred", None), "value", None),
-            "wikidata": wikidata_url,
-        }
-
-    @classmethod
-    def compute_events(cls, persons: dict) -> dict[str, dict]:
-        """Return per-location person lists derived from all persons.
-
-        For every HerrnhutPerson, three event types are tracked per location:
-          - births:           person was born there  → {id, name, date}
-          - deaths:           person died there      → {id, name, date}
-          - places_of_effect: person had a POE there → {id, name, temporal, institution, occupation}
-
-        Each person appears at most once per birth/death category. POE entries
-        are per role, but exact duplicates (same person + temporal + institution
-        + occupation) are suppressed.
-        """
-        result: dict[str, dict] = defaultdict(
-            lambda: {"births": [], "deaths": [], "places_of_effect": []}
-        )
-        seen_births: dict[str, set] = defaultdict(set)
-        seen_deaths: dict[str, set] = defaultdict(set)
-        seen_poe: dict[str, set] = defaultdict(set)
-
-        for person in persons.values():
-            base = cls._person_ref(person)
-            pid = base["id"]
-
-            birth_id = getattr(
-                getattr(getattr(person, "birth", None), "location", None), "id", None
-            )
-            if birth_id and pid not in seen_births[birth_id]:
-                date_obj = getattr(getattr(person, "birth", None), "date", None)
-                result[birth_id]["births"].append(
-                    {
-                        **base,
-                        "date": date_obj.iso8601_2_string() if date_obj else None,
-                        "date_formatted": date_obj.formatted() if date_obj else None,
-                    }
-                )
-                seen_births[birth_id].add(pid)
-
-            death_id = getattr(
-                getattr(getattr(person, "death", None), "location", None), "id", None
-            )
-            if death_id and pid not in seen_deaths[death_id]:
-                date_obj = getattr(getattr(person, "death", None), "date", None)
-                result[death_id]["deaths"].append(
-                    {
-                        **base,
-                        "date": date_obj.iso8601_2_string() if date_obj else None,
-                        "date_formatted": date_obj.formatted() if date_obj else None,
-                    }
-                )
-                seen_deaths[death_id].add(pid)
-
-            for poe in getattr(person, "places_of_effect", []):
-                place = getattr(getattr(poe, "place", None), "id", None)
-                if not place:
-                    continue
-                temporal = (
-                    poe.temporal.iso8601_2_string()
-                    if getattr(poe, "temporal", None)
-                    else None
-                )
-                temporal_label = (
-                    poe.temporal.formatted() if getattr(poe, "temporal", None) else None
-                )
-                institution = (getattr(poe, "institution", "") or "").strip() or None
-                occupation = (getattr(poe, "occupation", "") or "").strip() or None
-                key = (pid, temporal, institution, occupation)
-                if key not in seen_poe[place]:
-                    result[place]["places_of_effect"].append(
-                        {
-                            **base,
-                            "temporal": temporal,
-                            "temporal_formatted": temporal_label,
-                            "institution": institution,
-                            "occupation": occupation,
-                        }
-                    )
-                    seen_poe[place].add(key)
-
-        return dict(result)
-
-    @classmethod
-    def to_feature_collection(cls, locations: dict, registry, persons: dict) -> dict:
-        """Serialize all locations as a JSON-FG FeatureCollection with events."""
-        events = cls.compute_events(persons)
-        _zero = {"births": [], "deaths": [], "places_of_effect": []}
-        features = []
-        for loc in locations.values():
-            feature = loc.to_dict(registry)
-            feature["properties"]["events"] = events.get(feature["id"], _zero)
-            features.append(feature)
-        return {
-            "type": "FeatureCollection",
-            "conformsTo": ["http://www.opengis.net/spec/json-fg-1/0.2/conf/core"],
-            "features": features,
-        }
-
 
 class HerrnhutCollection(HerrnhutObject):
     def _parse_input(self, input_data: dict):
@@ -1139,29 +1071,35 @@ class HerrnhutCollection(HerrnhutObject):
         raise NotImplementedError
 
     def serialize_dikusa(self, g: Graph) -> URIRef:
-        node = dikusa.node_iri(self.id)
-        g.add((node, RDF.type, dikusa.NFPM.collection))
+        node = dikusa_export.node_iri(self.id)
+        g.add((node, RDF.type, dikusa_export.NFPM.collection))
         name = getattr(self.name, "value", None)
         if name:
-            dikusa.add_name(g, node, name, True)
+            dikusa_export.add_name(g, node, name, True)
         code = getattr(self.nybg_herbarium_code, "value", None)
         if code:
-            g.add((node, dikusa.NFPM.has_herbarium_code, Literal(code)))
+            g.add((node, dikusa_export.NFPM.has_herbarium_code, Literal(code)))
         if getattr(self.part_of_collection, "id", None):
             g.add(
                 (
                     node,
-                    dikusa.NFPM.is_part_of_collection,
-                    dikusa.node_iri(self.part_of_collection),
+                    dikusa_export.NFPM.is_part_of_collection,
+                    dikusa_export.node_iri(self.part_of_collection),
                 )
             )
         for institution in self.holding_institutions:
-            holder = dikusa.add_group_node(g, institution.value)
-            g.add((node, dikusa.NFPM.is_held_by, holder))
+            holder = dikusa_export.add_group_node(g, institution.value)
+            g.add((node, dikusa_export.NFPM.is_held_by, holder))
         url = getattr(self.website, "url", None)
         if url:
-            g.add((node, dikusa.NFPM.has_website, Literal(url, datatype=XSD.anyURI)))
-        dikusa.add_comment(g, node, getattr(self.notes, "value", None))
+            g.add(
+                (
+                    node,
+                    dikusa_export.NFPM.has_website,
+                    Literal(url, datatype=XSD.anyURI),
+                )
+            )
+        dikusa_export.add_comment(g, node, getattr(self.notes, "value", None))
         return node
 
     def to_dict(self, registry=None):

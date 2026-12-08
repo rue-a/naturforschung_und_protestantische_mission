@@ -7,6 +7,7 @@ be resolved to human-readable labels and links.
 from __future__ import annotations
 
 from projectlibs.py.field_datatypes import LiteratureID
+from projectlibs.py.helpers.website_export import source_dict
 
 
 class Registry:
@@ -179,29 +180,29 @@ class Registry:
 
     def resolve_person_attested(self, p) -> dict | None:
         ref = self.resolve_person(p)
-        return {**ref, "source": p.source_dict(self)} if ref else None
+        return {**ref, "source": source_dict(p, self)} if ref else None
 
     def resolve_location_attested(self, loc) -> dict | None:
         ref = self.resolve_location(loc)
         if ref is None:
             return None
-        src = loc.source_dict(self) if loc and not isinstance(loc, str) else None
+        src = source_dict(loc, self) if loc and not isinstance(loc, str) else None
         return {**ref, "source": src}
 
     def resolve_collection_attested(self, c) -> dict | None:
         ref = self.resolve_collection(c)
-        return {**ref, "source": c.source_dict(self)} if ref else None
+        return {**ref, "source": source_dict(c, self)} if ref else None
 
     def resolve_manuscript_attested(self, m) -> dict | None:
         ref = self.resolve_manuscript(m)
-        return {**ref, "source": m.source_dict(self)} if ref else None
+        return {**ref, "source": source_dict(m, self)} if ref else None
 
     def resolve_literature_attested(self, r) -> dict | None:
         ref = self.resolve_literature(r)
-        return {**ref, "source": r.source_dict(self)} if ref else None
+        return {**ref, "source": source_dict(r, self)} if ref else None
 
     def resolve_work_attested(self, w) -> dict | None:
         ref = self.resolve_work(w)
         if ref is None:
             return None
-        return {**ref, "source": w.source_dict(self)} if isinstance(ref, dict) else ref
+        return {**ref, "source": source_dict(w, self)} if isinstance(ref, dict) else ref
