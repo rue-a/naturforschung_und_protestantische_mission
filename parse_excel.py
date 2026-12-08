@@ -4,7 +4,7 @@ import json
 
 import pandas as pd
 
-from projectlibs.py.helpers.registry import Registry
+from projectlibs.py.registry import Registry
 from projectlibs.py.helpers.dikusa import new_dikusa_graph
 from projectlibs.py.herrnhut_objects import (
     HerrnhutArchive,

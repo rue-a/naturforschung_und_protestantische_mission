@@ -29,7 +29,7 @@ from projectlibs.py.helpers.wikidata_utils import (
     fetch_location_data_from_wikidata,
 )
 from projectlibs.py.helpers.life_trajectory import LifeTrajectory
-from projectlibs.py.helpers.registry import Registry
+from projectlibs.py.registry import Registry
 
 # Wikidata entity URLs, e.g. 'https://www.wikidata.org/wiki/Q2079'. Excludes
 # extra query strings or fragments (e.g. the '?wprov=srpw1_0' tracking
