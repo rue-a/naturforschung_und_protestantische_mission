@@ -27,7 +27,6 @@ from projectlibs.py.helpers.wikidata_utils import (
     fetch_person_data_from_wikipedia,
     fetch_location_data_from_wikidata,
 )
-from projectlibs.py.helpers.life_trajectory import LifeTrajectory
 from projectlibs.py.registry import Registry
 
 # Wikidata entity URLs, e.g. 'https://www.wikidata.org/wiki/Q2079'. Excludes
@@ -333,9 +332,6 @@ class HerrnhutPerson(HerrnhutObject):
             )
         if data["saebi"] and not self.links.saebi:
             self.links.saebi = self._parse_field("Links - Säbi", data["saebi"], URL)
-
-    def _create_life_trajectory(self, locations: dict):
-        self.life_trajectory = LifeTrajectory(self, locations)
 
     def serialize_dikusa(self, g: Graph) -> URIRef:
         """Adds this person and everything attached to it to graph g.
@@ -770,8 +766,8 @@ class HerrnhutPerson(HerrnhutObject):
                 "bionomia": website_export.labelled(self.links.bionomia, r),
                 "saebi": website_export.labelled(self.links.saebi, r),
             },
-            "life_trajectory": self.life_trajectory.to_dict()
-            if getattr(self, "life_trajectory", None)
+            "life_trajectory": website_export.create_life_trajectory(self, r)
+            if r
             else None,
         }
 

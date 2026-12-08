@@ -116,11 +116,6 @@ for obj_id, person in persons.items():
     # print(f"Enriching person {obj_id}")
     person.enrich(PERSONS_CACHE, rewrite_cache=REWRITE_CACHE)
 
-print("--- Building life trajectories ---")
-for obj_id, person in persons.items():
-    # print(f"Building life trajectory for {obj_id}")
-    person._create_life_trajectory(locations)
-
 print("Done.")
 
 print("--- Serializing ---")
@@ -154,6 +149,3 @@ for objects in (persons, locations, archives, manuscripts, literature, collectio
 
 dikusa_graph.serialize(destination=DIKUSA_OUTPUT, format="turtle")
 print(f"Written {DIKUSA_OUTPUT} ({len(dikusa_graph)} triples)")
-
-# %%
-# print(list(persons.values())[0].life_trajectory.to_dict())

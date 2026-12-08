@@ -161,3 +161,95 @@ def create_feature_collection(locations: dict, registry, persons: dict) -> dict:
         "conformsTo": ["http://www.opengis.net/spec/json-fg-1/0.2/conf/core"],
         "features": features,
     }
+
+
+JSON_FG_CONFORMS_TO = "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
+
+
+def _build_time(temporal_str: str | None) -> dict | None:
+    """Convert an ISO 8601-2 date or period string to a JSON-FG time object.
+
+    "1738~" -> {"date": "1738~"}; "1782/1785" -> {"interval": ["1782", "1785"]};
+    "/1800" -> {"interval": ["..", "1800"]}; "1782/" -> {"interval": ["1782", ".."]}.
+    """
+    if not temporal_str:
+        return None
+    temporal_str = temporal_str.strip()
+    if not temporal_str:
+        return None
+    if "/" in temporal_str:
+        start, end = temporal_str.split("/", 1)
+        return {"interval": [start.strip() or "..", end.strip() or ".."]}
+    return {"date": temporal_str}
+
+
+def _build_geometry(location) -> dict | None:
+    """GeoJSON Point of a HerrnhutLocation, or None without coordinates."""
+    coords = getattr(location, "coordinates", None)
+    if not coords:
+        return None
+    return {"type": "Point", "coordinates": [coords["lon"], coords["lat"]]}
+
+
+def _location_properties(location) -> dict:
+    """Minimal properties dict describing the location."""
+    return {
+        "location_wikidata": getattr(getattr(location, "wikidata", None), "url", None),
+        "place_name": getattr(getattr(location, "name", None), "value", None),
+    }
+
+
+def _trajectory_feature(feature_type: str, time, geometry, properties) -> dict:
+    return {
+        "type": "Feature",
+        "featureType": feature_type,
+        "time": time,
+        "geometry": geometry,
+        "properties": properties,
+    }
+
+
+def create_life_trajectory(person, registry) -> dict:
+    """JSON-FG FeatureCollection of a person's birth, death and places of effect.
+
+    Only events whose location has coordinates become features.
+    """
+    features = []
+
+    for kind in ("birth", "death"):
+        state = getattr(person, kind)
+        date = getattr(state, "date", None)
+        if date is None:
+            continue
+        loc = registry.location(getattr(state, "location", None))
+        geometry = _build_geometry(loc)
+        if geometry is not None:
+            features.append(
+                _trajectory_feature(
+                    kind,
+                    _build_time(getattr(date, "date", None)),
+                    geometry,
+                    _location_properties(loc),
+                )
+            )
+
+    for poe in person.places_of_effect or []:
+        loc = registry.location(getattr(poe, "place", None))
+        geometry = _build_geometry(loc)
+        if geometry is None:
+            continue
+        temporal_str = getattr(getattr(poe, "temporal", None), "raw", "").strip()
+        props = _location_properties(loc)
+        props["institution"] = getattr(poe, "institution", "").strip() or None
+        props["occupation"] = getattr(poe, "occupation", "").strip() or None
+        features.append(
+            _trajectory_feature(
+                "place_of_effect", _build_time(temporal_str), geometry, props
+            )
+        )
+
+    return {
+        "type": "FeatureCollection",
+        "conformsTo": [JSON_FG_CONFORMS_TO],
+        "features": features,
+    }

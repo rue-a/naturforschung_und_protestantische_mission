@@ -61,6 +61,11 @@ class Registry:
             "link": link,
         }
 
+    def location(self, id_obj_or_str):
+        """Return the HerrnhutLocation for an ID object or string, or None."""
+        raw = self._id_str(id_obj_or_str)
+        return self._locations.get(raw) if raw else None
+
     def resolve_person(self, id_obj) -> dict | None:
         raw = self._id_str(id_obj)
         if not raw:
