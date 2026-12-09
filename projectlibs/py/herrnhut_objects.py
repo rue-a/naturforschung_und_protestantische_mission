@@ -59,13 +59,10 @@ class HerrnhutObject(ABC):
         ] = []  # (column, raw_field, error_message)
         self._parse_input(raw_input)
 
-    def _parse_value(self, value, constructor):
-        return constructor(value)
-
     def _parse_field(self, column: str, input_data: dict, constructor) -> object:
         raw = input_data[column]
         try:
-            return self._parse_value(raw, constructor)
+            return constructor(raw)
         except (ValueError, KeyError) as e:
             self._errors.append((column, raw, str(e)))
             return None
@@ -79,7 +76,7 @@ class HerrnhutObject(ABC):
             if not el.strip():
                 continue
             try:
-                results.append(self._parse_value(el, constructor))
+                results.append(constructor(el))
             except (ValueError, KeyError) as e:
                 error_msgs.append(str(e))
 
