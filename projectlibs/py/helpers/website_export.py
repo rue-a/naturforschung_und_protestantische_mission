@@ -3,7 +3,7 @@
 Counterpart to helpers/dikusa_export.py: the datatypes only parse and validate,
 the output shapes are defined here. All helpers return None for an absent
 value (None) so call sites don't need `if x else None`.
-The registry is duck-typed (see projectlibs/py/registry.py).
+`Registry` (defined below) resolves cross-reference IDs to labels and links.
 """
 
 from __future__ import annotations
@@ -216,7 +216,7 @@ class Registry:
         return {**ref, "source": source_dict(w, self)} if isinstance(ref, dict) else ref
 
 
-def source_dict(x, registry) -> dict | None:
+def source_dict(x, registry: Registry) -> dict | None:
     """Serialize the .source of a datatype to {type, ...} or None."""
     source = getattr(x, "source", None)
     if source is None:
@@ -228,12 +228,16 @@ def source_dict(x, registry) -> dict | None:
         return {"type": "Web", "label": doc.url}
     if isinstance(doc, LiteratureID):
         ref = registry.resolve_literature(doc)
-        return {"type": "Druck", **{k: v for k, v in ref.items() if k != "source"}}
-    ref = registry.resolve_manuscript(doc)
-    return {"type": "Manuskript", **{k: v for k, v in ref.items() if k != "source"}}
+        source_type = "Druck"
+    else:
+        ref = registry.resolve_manuscript(doc)
+        source_type = "Manuskript"
+    if ref is None:
+        return None
+    return {"type": source_type, **{k: v for k, v in ref.items() if k != "source"}}
 
 
-def labelled(x, registry) -> dict | None:
+def labelled(x, registry: Registry) -> dict | None:
     """{label, source} for String and URL."""
     if x is None:
         return None
@@ -241,14 +245,14 @@ def labelled(x, registry) -> dict | None:
     return {"label": label, "source": source_dict(x, registry)}
 
 
-def date(x, registry) -> dict | None:
+def date_value(x, registry: Registry) -> dict | None:
     """{label, source} for ISO8601_2_Date."""
     if x is None:
         return None
     return {"label": x.formatted(), "source": source_dict(x, registry)}
 
 
-def codelist_value(x, registry) -> dict | None:
+def codelist_value(x, registry: Registry) -> dict | None:
     """{code, label, source} for CodelistValue."""
     if x is None:
         return None
@@ -350,23 +354,25 @@ def _compute_events(persons: dict) -> dict[str, dict]:
     return dict(result)
 
 
-def create_feature_collection(locations: dict, registry, persons: dict) -> dict:
+JSON_FG_CONFORMS_TO = "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
+
+
+def create_feature_collection(
+    locations: dict, registry: Registry, persons: dict
+) -> dict:
     """Serialize all locations as a JSON-FG FeatureCollection with events."""
     events = _compute_events(persons)
     _zero = {"births": [], "deaths": [], "places_of_effect": []}
     features = []
     for loc in locations.values():
-        feature = loc.to_dict(registry)
+        feature = loc.serialize_json(registry)
         feature["properties"]["events"] = events.get(feature["id"], _zero)
         features.append(feature)
     return {
         "type": "FeatureCollection",
-        "conformsTo": ["http://www.opengis.net/spec/json-fg-1/0.2/conf/core"],
+        "conformsTo": [JSON_FG_CONFORMS_TO],
         "features": features,
     }
-
-
-JSON_FG_CONFORMS_TO = "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
 
 
 def _build_time(temporal_str: str | None) -> dict | None:
@@ -412,7 +418,7 @@ def _trajectory_feature(feature_type: str, time, geometry, properties) -> dict:
     }
 
 
-def create_life_trajectory(person, registry) -> dict:
+def create_life_trajectory(person, registry: Registry) -> dict:
     """JSON-FG FeatureCollection of a person's birth, death and places of effect.
 
     Only events whose location has coordinates become features.
@@ -459,8 +465,34 @@ def create_life_trajectory(person, registry) -> dict:
 
 
 def create_json_outputs(
-    persons, locations, archives, manuscripts, literature, collections
-):
+    persons: dict,
+    locations: dict,
+    archives: dict,
+    manuscripts: dict,
+    literature: dict,
+    collections: dict,
+) -> tuple[list[dict], dict, list[dict], list[dict], list[dict], list[dict]]:
+    """Builds the JSON-serializable website data for all object types.
+
+    A Registry over all inputs is created first so that cross-references
+    (e.g. a person's birth place or a manuscript's archive) are resolved to
+    labels and links.
+
+    Args:
+        persons: HerrnhutPerson objects, keyed by their input key.
+        locations: HerrnhutLocation objects, keyed by their input key.
+        archives: HerrnhutArchive objects, keyed by their input key.
+        manuscripts: HerrnhutManuscript objects, keyed by their input key.
+        literature: HerrnhutLiterature objects, keyed by their input key.
+        collections: HerrnhutCollection objects, keyed by their input key.
+
+    Returns:
+        A tuple (persons, locations, archives, manuscripts, literature,
+        collections). `locations` is a JSON-FG FeatureCollection dict that
+        also carries per-location birth, death and place-of-effect events
+        derived from the persons; all other entries are lists of serialize_json()
+        results in input order.
+    """
     registry = Registry(
         persons=persons,
         locations=locations,
@@ -469,14 +501,14 @@ def create_json_outputs(
         literature=literature,
         collections=collections,
     )
-    persons_out = [p.to_dict(registry) for p in persons.values()]
+    persons_out = [p.serialize_json(registry) for p in persons.values()]
 
     locations_out = create_feature_collection(locations, registry, persons)
 
-    archives_out = [a.to_dict(registry) for a in archives.values()]
-    manuscripts_out = [m.to_dict(registry) for m in manuscripts.values()]
-    literature_out = [l.to_dict(registry) for l in literature.values()]
-    collections_out = [c.to_dict(registry) for c in collections.values()]
+    archives_out = [a.serialize_json(registry) for a in archives.values()]
+    manuscripts_out = [m.serialize_json(registry) for m in manuscripts.values()]
+    literature_out = [l.serialize_json(registry) for l in literature.values()]
+    collections_out = [c.serialize_json(registry) for c in collections.values()]
 
     return (
         persons_out,

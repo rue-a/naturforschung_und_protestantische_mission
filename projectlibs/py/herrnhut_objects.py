@@ -44,7 +44,7 @@ class HerrnhutObject(ABC):
         pass
 
     @abstractmethod
-    def to_dict(self, registry=None):
+    def serialize_json(self, registry=None):
         pass
 
     @abstractmethod
@@ -334,7 +334,7 @@ class HerrnhutPerson(HerrnhutObject):
         Births, deaths, places of effect, relatives, contacts and Moravian
         memberships become helper nodes of the core ontology; botanical
         relations use the nfpm extension. Cross-references to other entities
-        are plain IRIs; those entities are written by their own export_dikusa.
+        are plain IRIs; those entities are written by their own serialize_dikusa.
 
         Args:
             g: Graph to add the triples to.
@@ -572,7 +572,7 @@ class HerrnhutPerson(HerrnhutObject):
             g, change, getattr(state.location_notes, "value", None)
         )
 
-    def to_dict(self, registry=None):
+    def serialize_json(self, registry=None):
         r = registry
         person_id = getattr(self.id, "id", None)
 
@@ -608,7 +608,7 @@ class HerrnhutPerson(HerrnhutObject):
             ],
             "birth": {
                 "date": {
-                    **website_export.date(self.birth.date, r),
+                    **website_export.date_value(self.birth.date, r),
                     "notes": getattr(self.birth.date_notes, "value", None),
                 }
                 if self.birth.date
@@ -622,7 +622,7 @@ class HerrnhutPerson(HerrnhutObject):
             },
             "death": {
                 "date": {
-                    **website_export.date(self.death.date, r),
+                    **website_export.date_value(self.death.date, r),
                     "notes": getattr(self.death.date_notes, "value", None),
                 }
                 if self.death.date
@@ -796,7 +796,7 @@ class HerrnhutArchive(HerrnhutObject):
             )
         return node
 
-    def to_dict(self, registry=None):
+    def serialize_json(self, registry=None):
         return {
             "id": getattr(self.id, "id", None),
             "name": getattr(self.name, "value", None),
@@ -857,7 +857,7 @@ class HerrnhutManuscript(HerrnhutObject):
             )
         return node
 
-    def to_dict(self, registry=None):
+    def serialize_json(self, registry=None):
         return {
             "id": getattr(self.id, "id", None),
             "archive": registry.resolve_archive(self.archive)
@@ -901,7 +901,7 @@ class HerrnhutLiterature(HerrnhutObject):
             )
         return node
 
-    def to_dict(self, registry=None):
+    def serialize_json(self, registry=None):
         return {
             "id": getattr(self.id, "id", None),
             "title": getattr(self.title, "value", None),
@@ -991,7 +991,7 @@ class HerrnhutLocation(HerrnhutObject):
             dikusa_export.add_comment(g, node, f"Gründer: {founder}")
         return node
 
-    def to_dict(self, registry=None):
+    def serialize_json(self, registry=None):
         coords = getattr(self, "coordinates", None)
         geometry = (
             {"type": "Point", "coordinates": [coords["lon"], coords["lat"]]}
@@ -1079,7 +1079,7 @@ class HerrnhutCollection(HerrnhutObject):
         dikusa_export.add_comment(g, node, getattr(self.notes, "value", None))
         return node
 
-    def to_dict(self, registry=None):
+    def serialize_json(self, registry=None):
         return {
             "id": getattr(self.id, "id", None),
             "nybg_herbarium_code": getattr(self.nybg_herbarium_code, "value", None),
