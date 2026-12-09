@@ -61,17 +61,16 @@ def write_errors(file_path: str, all_errors: dict):
             f.write(f"\n## {sheet_name}\n")
             for entity_id, field_errors in sheet_errors.items():
                 f.write(f"\n### {entity_id}\n")
-                for column, causing, full_raw, message in field_errors:
-                    while "\n\n" in full_raw:
-                        full_raw = full_raw.replace("\n\n", "\n")
-                    full_raw = full_raw.strip("\n")
-                    causing = causing.strip("\n")
+                for column, raw_field, message in field_errors:
+                    while "\n\n" in raw_field:
+                        raw_field = raw_field.replace("\n\n", "\n")
+                    raw_field = raw_field.strip("\n")
                     f.write(f"\n- [ ] Error in **{column}**:\n")
                     f.write(f"  - *Row*: {entity_id}\n")
-                    f.write(f"  - *Error Message*: **{message}**\n")
-                    f.write(f"  - *Causing value*: **`{causing}`**\n")
-                    if causing.strip() != full_raw.strip() and len(full_raw) < 400:
-                        f.write(f"  - Full field: `{full_raw}`\n")
+                    first, *rest = message.splitlines() or [""]
+                    f.write(f"  - *Error Message*: **{first}**\n")
+                    for line in rest:
+                        f.write(f"    {line}\n")
 
 
 def load_objects(sheet_name: str, constructor, all_errors: dict, test_ids=None) -> dict:

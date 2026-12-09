@@ -55,28 +55,44 @@ class HerrnhutObject(ABC):
 
     def __init__(self, raw_input: dict):
         self._errors: list[
-            tuple[str, str, str, str]
-        ] = []  # (column, causing, full_raw, message)
+            tuple[str, str, str]
+        ] = []  # (column, raw_field, error_message)
         self._parse_input(raw_input)
+
+    def _parse_value(self, value, constructor):
+        return constructor(value)
 
     def _parse_field(self, column: str, input_data: dict, constructor) -> object:
         raw = input_data[column]
         try:
-            return constructor(raw)
+            return self._parse_value(raw, constructor)
         except (ValueError, KeyError) as e:
-            self._errors.append((column, raw, raw, str(e)))
+            self._errors.append((column, raw, str(e)))
             return None
 
     def _parse_list_field(self, column: str, input_data: dict, constructor) -> list:
         raw = input_data[column]
         results = []
+        error_msgs = []
+
         for el in raw.split("|"):
             if not el.strip():
                 continue
             try:
-                results.append(constructor(el))
+                results.append(self._parse_value(el, constructor))
             except (ValueError, KeyError) as e:
-                self._errors.append((column, el, raw, str(e)))
+                error_msgs.append(str(e))
+
+        if error_msgs:
+            joined = "\n- ".join(error_msgs)
+            self._errors.append(
+                (
+                    column,
+                    raw,
+                    f"The following values in this list field caused errors:\n- {joined}",
+                )
+            )
+
         return results
 
 
