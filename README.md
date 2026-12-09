@@ -373,7 +373,6 @@ classDiagram
 
 
 ```mermaid
-
 classDiagram
     direction TB
 
@@ -394,16 +393,17 @@ classDiagram
         +name
         +relatives
         +links
+        +member_of_moravians
         +birth
         +death
         +places_of_effect
-        +botany
+        +moravian_curriculum_vitae
         +contact
+        +botany
         +works
         +citations
-        +life_trajectory: LifeTrajectory
-        -_create_life_trajectory(locations)
         -_other_person_id(raw)
+        -_add_life_state_change()$
     }
     class HerrnhutLocation {
         +id: LocationID
@@ -454,22 +454,8 @@ classDiagram
     HerrnhutObject <|-- HerrnhutLiterature
     HerrnhutObject <|-- HerrnhutCollection
 
-    class LifeTrajectory {
-        +features: list~LifeTrajectoryFeature~
-        -_locs: dict
-        -_resolve(location_id)
-        -_build(person)
-        +to_dict()
-    }
-    class LifeTrajectoryFeature {
-        +feature_type
-        +time
-        +geometry
-        +properties
-        +to_dict()
-    }
-
     class Registry {
+        +location(id)
         +resolve_person(id)
         +resolve_location(id)
         +resolve_archive(id)
@@ -485,11 +471,6 @@ classDiagram
         +resolve_work_attested(w)
     }
 
-    HerrnhutPerson "1" *-- "0..1" LifeTrajectory
-    LifeTrajectory "1" *-- "*" LifeTrajectoryFeature
-    LifeTrajectory ..> HerrnhutPerson : builds from
-    LifeTrajectory ..> HerrnhutLocation : looks up
-
     Registry o-- "*" HerrnhutPerson
     Registry o-- "*" HerrnhutLocation
     Registry o-- "*" HerrnhutArchive
@@ -498,7 +479,7 @@ classDiagram
     Registry o-- "*" HerrnhutCollection
 
     HerrnhutObject ..> Registry : to_dict(registry)
+    HerrnhutPerson --> HerrnhutLocation : birth / death / places of effect
     HerrnhutManuscript --> HerrnhutArchive : archive
     HerrnhutCollection --> HerrnhutCollection : part_of_collection
-    HerrnhutPerson --> HerrnhutLocation : birth / death / places of effect
 ```    
