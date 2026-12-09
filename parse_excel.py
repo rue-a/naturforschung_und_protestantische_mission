@@ -4,7 +4,6 @@ import json
 
 import pandas as pd
 
-from projectlibs.py.registry import Registry
 from projectlibs.py.helpers import website_export
 from projectlibs.py.helpers.dikusa_export import new_dikusa_graph
 from projectlibs.py.herrnhut_objects import (
@@ -118,25 +117,26 @@ for obj_id, person in persons.items():
 print("Done.")
 
 print("--- Serializing ---")
-registry = Registry(
-    persons=persons,
-    locations=locations,
-    archives=archives,
-    manuscripts=manuscripts,
-    literature=literature,
-    collections=collections,
+
+
+(
+    persons_json,
+    locations_json,
+    archives_json,
+    mansucripts_json,
+    literature_josn,
+    collection_json,
+) = website_export.create_json_outputs(
+    persons, locations, archives, manuscripts, literature, collections
 )
 
-persons_out = [p.to_dict(registry) for p in persons.values()]
-
-locations_out = website_export.create_feature_collection(locations, registry, persons)
 
 with open(PERSONS_OUTPUT, "w", encoding="utf-8") as f:
-    json.dump(persons_out, f, ensure_ascii=False, indent=2)
+    json.dump(persons_json, f, ensure_ascii=False, indent=2)
 print(f"Written {PERSONS_OUTPUT}")
 
 with open(LOCATIONS_OUTPUT, "w", encoding="utf-8") as f:
-    json.dump(locations_out, f, ensure_ascii=False, indent=2)
+    json.dump(locations_json, f, ensure_ascii=False, indent=2)
 print(f"Written {LOCATIONS_OUTPUT}")
 
 print("--- Serializing DIKUSA ---")
