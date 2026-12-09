@@ -57,15 +57,15 @@ class HerrnhutObject(ABC):
         ] = []  # (column, raw_field, error_message)
         self._parse_input(raw_input)
 
-    def _parse_field(self, column: str, input_data: dict, constructor) -> object:
+    def _parse_field(self, column: str, input_data: dict, parser) -> object:
         raw = input_data[column]
         try:
-            return constructor(raw)
+            return parser(raw)
         except (ValueError, KeyError) as e:
             self._errors.append((column, raw, str(e)))
             return None
 
-    def _parse_list_field(self, column: str, input_data: dict, constructor) -> list:
+    def _parse_list_field(self, column: str, input_data: dict, parser) -> list:
         raw = input_data[column]
         results = []
         error_msgs = []
@@ -74,7 +74,7 @@ class HerrnhutObject(ABC):
             if not el.strip():
                 continue
             try:
-                results.append(constructor(el))
+                results.append(parser(el))
             except (ValueError, KeyError) as e:
                 error_msgs.append(str(e))
 
@@ -178,7 +178,7 @@ class HerrnhutPerson(HerrnhutObject):
         self.birth.date = self._parse_field(
             "Geburt - Datum",
             input_data,
-            lambda v: ISO8601_2_Date(v, require_source=True),
+            partial(ISO8601_2_Date, require_source=True),
         )
         self.birth.date_notes = self._parse_field(
             "Geburt - Datum - Anmerkungen",
@@ -188,7 +188,7 @@ class HerrnhutPerson(HerrnhutObject):
         self.birth.location = self._parse_field(
             "Geburt - Ort",
             input_data,
-            lambda v: LocationID(v, require_source=True),
+            partial(LocationID, require_source=True),
         )
         self.birth.location_notes = self._parse_field(
             "Geburt - Ort - Anmerkungen",
@@ -200,7 +200,7 @@ class HerrnhutPerson(HerrnhutObject):
         self.death.date = self._parse_field(
             "Tod - Datum",
             input_data,
-            lambda v: ISO8601_2_Date(v, require_source=True),
+            partial(ISO8601_2_Date, require_source=True),
         )
         self.death.date_notes = self._parse_field(
             "Tod - Datum - Anmerkungen", input_data, String
@@ -208,7 +208,7 @@ class HerrnhutPerson(HerrnhutObject):
         self.death.location = self._parse_field(
             "Tod - Ort",
             input_data,
-            lambda v: LocationID(v, require_source=True),
+            partial(LocationID, require_source=True),
         )
         self.death.location_notes = self._parse_field(
             "Tod - Ort - Anmerkungen", input_data, String
@@ -226,12 +226,12 @@ class HerrnhutPerson(HerrnhutObject):
         self.contact.with_moravians = self._parse_list_field(
             "Kontakt - Mit Herrnhutern",
             input_data,
-            lambda v: self._other_person_id(v, require_source=True),
+            partial(self._other_person_id, require_source=True),
         )
         self.contact.with_non_moravians = self._parse_list_field(
             "Kontakt - Mit Nicht-Herrnhutern",
             input_data,
-            lambda v: self._other_person_id(v, require_source=True),
+            partial(self._other_person_id, require_source=True),
         )
 
         self.botany = SimpleNamespace()
@@ -244,21 +244,21 @@ class HerrnhutPerson(HerrnhutObject):
             self._parse_list_field(
                 "Botanik - Beitrag zu Sammlungen (Objektnachweis)",
                 input_data,
-                lambda v: CollectionID(v, require_source=True),
+                partial(CollectionID, require_source=True),
             )
         )
         self.botany.contribution_to_collections.database_evidence = (
             self._parse_list_field(
                 "Botanik - Beitrag zu Sammlungen (Datenbanknachweis)",
                 input_data,
-                lambda v: CollectionID(v, require_source=True),
+                partial(CollectionID, require_source=True),
             )
         )
         self.botany.contribution_to_collections.literature_evidence = (
             self._parse_list_field(
                 "Botanik - Beitrag zu Sammlungen (Literaturnachweis)",
                 input_data,
-                lambda v: CollectionID(v, require_source=True),
+                partial(CollectionID, require_source=True),
             )
         )
         self.botany.contribution_to_collections.notes = self._parse_field(
