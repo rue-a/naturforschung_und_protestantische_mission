@@ -36,7 +36,7 @@ WIKIDATA_URL_PATTERN = r"https?://(www\.)?wikidata\.org/(wiki|entity)/Q\d+"
 
 class HerrnhutObject(ABC):
     @abstractmethod
-    def _parse_input(self, raw_input: dict):
+    def _parse_input(self):
         pass
 
     @abstractmethod
@@ -55,29 +55,26 @@ class HerrnhutObject(ABC):
         self._errors: list[
             tuple[str, str, str]
         ] = []  # (column, raw_field, error_message)
-        self._parse_input(raw_input)
+        self._input_data = raw_input
+        self._parse_input()
 
     def _parse_field(
-        self, column: str, input_data: dict, parser: Callable, is_list: bool = False
+        self, column: str, parser: Callable, is_list: bool = False
     ) -> object | list:
         if is_list:
-            return self._parse_list_field(column, input_data, parser)
-        return self._parse_singleton_field(column, input_data, parser)
+            return self._parse_list_field(column, parser)
+        return self._parse_singleton_field(column, parser)
 
-    def _parse_singleton_field(
-        self, column: str, input_data: dict, parser: Callable
-    ) -> object:
-        raw = input_data[column]
+    def _parse_singleton_field(self, column: str, parser: Callable) -> object:
+        raw = self._input_data[column]
         try:
             return parser(raw)
         except (ValueError, KeyError) as e:
             self._errors.append((column, raw, str(e)))
             return None
 
-    def _parse_list_field(
-        self, column: str, input_data: dict, parser: Callable
-    ) -> list:
-        raw = input_data[column]
+    def _parse_list_field(self, column: str, parser: Callable) -> list:
+        raw = self._input_data[column]
         results = []
         error_msgs = []
 
@@ -111,56 +108,45 @@ class HerrnhutPerson(HerrnhutObject):
             raise ValueError("A person cannot be related to themselves.")
         return person_id
 
-    def _parse_input(self, input_data: dict):
-        self.id = self._parse_field("ID", input_data, PersonID)
+    def _parse_input(self):
+        self.id = self._parse_field("ID", PersonID)
 
         self.visible = self._parse_field(
             "Übernahme in Personenlexikon",
-            input_data,
             partial(CodelistValue, codelist={"ja": True, "nein": False}),
         )
 
-        self.name_preferred = self._parse_field(
-            "Name - Vorzugsname", input_data, String
-        )
-        self.name_surname = self._parse_field("Name - Nachname(n)", input_data, String)
-        self.name_birth_name = self._parse_field(
-            "Name - Geburtsname(n)", input_data, String
-        )
-        self.name_given_name = self._parse_field(
-            "Name - Vorname(n)", input_data, String
-        )
+        self.name_preferred = self._parse_field("Name - Vorzugsname", String)
+        self.name_surname = self._parse_field("Name - Nachname(n)", String)
+        self.name_birth_name = self._parse_field("Name - Geburtsname(n)", String)
+        self.name_given_name = self._parse_field("Name - Vorname(n)", String)
         self.name_affixes = self._parse_field(
-            "Name - Namenszusatz", input_data, String, is_list=True
+            "Name - Namenszusatz", String, is_list=True
         )
-        self.name_notes = self._parse_field("Name - Anmerkungen", input_data, String)
+        self.name_notes = self._parse_field("Name - Anmerkungen", String)
 
         self.relatives_siblings = self._parse_field(
-            "Angehörige - Geschwister", input_data, self._other_person_id, is_list=True
+            "Angehörige - Geschwister", self._other_person_id, is_list=True
         )
         self.relatives_spouses = self._parse_field(
-            "Angehörige - Ehepartner", input_data, self._other_person_id, is_list=True
+            "Angehörige - Ehepartner", self._other_person_id, is_list=True
         )
         self.relatives_children = self._parse_field(
-            "Angehörige - Kinder", input_data, self._other_person_id, is_list=True
+            "Angehörige - Kinder", self._other_person_id, is_list=True
         )
-        self.relatives_notes = self._parse_field(
-            "Angehörige - Anmerkungen", input_data, String
-        )
+        self.relatives_notes = self._parse_field("Angehörige - Anmerkungen", String)
 
         self.links_wikidata = self._parse_field(
             "Links - Wikidata",
-            input_data,
             partial(URL, pattern=WIKIDATA_URL_PATTERN),
         )
-        self.links_gnd = self._parse_field("Links - GND", input_data, URL)
-        self.links_factgrid = self._parse_field("Links - FactGrid", input_data, URL)
-        self.links_bionomia = self._parse_field("Links - Bionomia", input_data, URL)
-        self.links_saebi = self._parse_field("Links - Säbi", input_data, URL)
+        self.links_gnd = self._parse_field("Links - GND", URL)
+        self.links_factgrid = self._parse_field("Links - FactGrid", URL)
+        self.links_bionomia = self._parse_field("Links - Bionomia", URL)
+        self.links_saebi = self._parse_field("Links - Säbi", URL)
 
         self.member_of_moravians = self._parse_field(
             "Zugehörigkeit Herrnhuter Brüdergemeine",
-            input_data,
             partial(
                 CodelistValue,
                 codelist={
@@ -179,115 +165,94 @@ class HerrnhutPerson(HerrnhutObject):
 
         self.birth_date = self._parse_field(
             "Geburt - Datum",
-            input_data,
             partial(ISO8601_2_Date, require_source=True),
         )
         self.birth_date_notes = self._parse_field(
             "Geburt - Datum - Anmerkungen",
-            input_data,
             String,
         )
         self.birth_location = self._parse_field(
             "Geburt - Ort",
-            input_data,
             partial(LocationID, require_source=True),
         )
         self.birth_location_notes = self._parse_field(
             "Geburt - Ort - Anmerkungen",
-            input_data,
             String,
         )
 
         self.death_date = self._parse_field(
             "Tod - Datum",
-            input_data,
             partial(ISO8601_2_Date, require_source=True),
         )
-        self.death_date_notes = self._parse_field(
-            "Tod - Datum - Anmerkungen", input_data, String
-        )
+        self.death_date_notes = self._parse_field("Tod - Datum - Anmerkungen", String)
         self.death_location = self._parse_field(
             "Tod - Ort",
-            input_data,
             partial(LocationID, require_source=True),
         )
-        self.death_location_notes = self._parse_field(
-            "Tod - Ort - Anmerkungen", input_data, String
-        )
+        self.death_location_notes = self._parse_field("Tod - Ort - Anmerkungen", String)
 
         self.places_of_effect = self._parse_field(
-            "Wirkungsorte", input_data, PlaceOfEffect, is_list=True
+            "Wirkungsorte", PlaceOfEffect, is_list=True
         )
 
         self.moravian_curriculum_vitae = self._parse_field(
-            "Herrnhuter Lebenslauf", input_data, WorkID, is_list=True
+            "Herrnhuter Lebenslauf", WorkID, is_list=True
         )
 
         self.contact_with_moravians = self._parse_field(
             "Kontakt - Mit Herrnhutern",
-            input_data,
             partial(self._other_person_id, require_source=True),
             is_list=True,
         )
         self.contact_with_non_moravians = self._parse_field(
             "Kontakt - Mit Nicht-Herrnhutern",
-            input_data,
             partial(self._other_person_id, require_source=True),
             is_list=True,
         )
 
-        self.botany_focuses = self._parse_field(
-            "Botanik - Foki", input_data, String, is_list=True
-        )
+        self.botany_focuses = self._parse_field("Botanik - Foki", String, is_list=True)
 
         self.botany_contribution_to_collections_object_evidence = self._parse_field(
             "Botanik - Beitrag zu Sammlungen (Objektnachweis)",
-            input_data,
             partial(CollectionID, require_source=True),
             is_list=True,
         )
         self.botany_contribution_to_collections_database_evidence = self._parse_field(
             "Botanik - Beitrag zu Sammlungen (Datenbanknachweis)",
-            input_data,
             partial(CollectionID, require_source=True),
             is_list=True,
         )
         self.botany_contribution_to_collections_literature_evidence = self._parse_field(
             "Botanik - Beitrag zu Sammlungen (Literaturnachweis)",
-            input_data,
             partial(CollectionID, require_source=True),
             is_list=True,
         )
         self.botany_contribution_to_collections_notes = self._parse_field(
             "Botanik - Beitrag zu Sammlungen - Anmerkungen",
-            input_data,
             String,
         )
 
         self.botany_works_manuscripts = self._parse_field(
-            "Botanik - Manuskripte der Person", input_data, ManuscriptID, is_list=True
+            "Botanik - Manuskripte der Person", ManuscriptID, is_list=True
         )
         self.botany_works_printed = self._parse_field(
-            "Botanik - Druckwerke der Person", input_data, LiteratureID, is_list=True
+            "Botanik - Druckwerke der Person", LiteratureID, is_list=True
         )
 
         self.botany_citations_in_botanical_works_by_others = self._parse_field(
             "Botanik - Erwähnungen der Person in Werken mit botanischen Kontext durch Andere",
-            input_data,
             WorkID,
             is_list=True,
         )
 
         self.works_without_botanical_context = self._parse_field(
             "Wichtige Werke der Person ohne botanischen Kontext",
-            input_data,
             WorkID,
             is_list=True,
         )
 
         self.citations_in_non_botanical_works_by_others = self._parse_field(
             "Erwähnungen der Person in Werken ohne botanischen Kontext durch Andere",
-            input_data,
             WorkID,
             is_list=True,
         )
@@ -791,13 +756,11 @@ class HerrnhutPerson(HerrnhutObject):
 
 
 class HerrnhutArchive(HerrnhutObject):
-    def _parse_input(self, input_data: dict):
-        self.id = self._parse_field("ID", input_data, ArchiveID)
-        self.name = self._parse_field("Name", input_data, String)
-        self.abbreviations = self._parse_field(
-            "Abkürzungen", input_data, String, is_list=True
-        )
-        self.link = self._parse_field("Link", input_data, URL)
+    def _parse_input(self):
+        self.id = self._parse_field("ID", ArchiveID)
+        self.name = self._parse_field("Name", String)
+        self.abbreviations = self._parse_field("Abkürzungen", String, is_list=True)
+        self.link = self._parse_field("Link", URL)
 
     def enrich(self, cache_path: str, rewrite_cache: bool = False):
         raise NotImplementedError
@@ -831,14 +794,14 @@ class HerrnhutArchive(HerrnhutObject):
 
 
 class HerrnhutManuscript(HerrnhutObject):
-    def _parse_input(self, input_data: dict):
-        self.id = self._parse_field("ID", input_data, ManuscriptID)
-        self.archive = self._parse_field("Archiv", input_data, ArchiveID)
-        self.signature = self._parse_field("Signatur", input_data, String)
-        self.title = self._parse_field("Titel", input_data, String)
-        self.permalink = self._parse_field("Permalink", input_data, URL)
-        self.description = self._parse_field("Beschreibung", input_data, String)
-        self.wikidata_id = self._parse_field("Wikidata ID", input_data, String)
+    def _parse_input(self):
+        self.id = self._parse_field("ID", ManuscriptID)
+        self.archive = self._parse_field("Archiv", ArchiveID)
+        self.signature = self._parse_field("Signatur", String)
+        self.title = self._parse_field("Titel", String)
+        self.permalink = self._parse_field("Permalink", URL)
+        self.description = self._parse_field("Beschreibung", String)
+        self.wikidata_id = self._parse_field("Wikidata ID", String)
 
     def enrich(self, cache_path: str, rewrite_cache: bool = False):
         raise NotImplementedError
@@ -897,11 +860,11 @@ class HerrnhutManuscript(HerrnhutObject):
 
 
 class HerrnhutLiterature(HerrnhutObject):
-    def _parse_input(self, input_data: dict):
-        self.id = self._parse_field("ID", input_data, LiteratureID)
-        self.title = self._parse_field("Titel", input_data, String)
-        self.permalink = self._parse_field("Permalink", input_data, URL)
-        self.description = self._parse_field("Beschreibung", input_data, String)
+    def _parse_input(self):
+        self.id = self._parse_field("ID", LiteratureID)
+        self.title = self._parse_field("Titel", String)
+        self.permalink = self._parse_field("Permalink", URL)
+        self.description = self._parse_field("Beschreibung", String)
 
     def enrich(self, cache_path: str, rewrite_cache: bool = False):
         raise NotImplementedError
@@ -936,18 +899,17 @@ class HerrnhutLiterature(HerrnhutObject):
 
 
 class HerrnhutLocation(HerrnhutObject):
-    def _parse_input(self, input_data: dict):
-        self.id = self._parse_field("ID", input_data, LocationID)
-        self.name = self._parse_field("Name", input_data, String)
+    def _parse_input(self):
+        self.id = self._parse_field("ID", LocationID)
+        self.name = self._parse_field("Name", String)
         self.variants = self._parse_field(
-            "Varianten", input_data, LanguageTaggedString, is_list=True
+            "Varianten", LanguageTaggedString, is_list=True
         )
         self.wikidata = self._parse_field(
             "Wikidata",
-            input_data,
             partial(URL, pattern=WIKIDATA_URL_PATTERN),
         )
-        self.description = self._parse_field("Beschreibung", input_data, String)
+        self.description = self._parse_field("Beschreibung", String)
 
     def enrich(self, cache_path: str, rewrite_cache: bool = False):
         """Enrich location with coordinates, temporal range, and founder from Wikidata.
@@ -1052,20 +1014,16 @@ class HerrnhutLocation(HerrnhutObject):
 
 
 class HerrnhutCollection(HerrnhutObject):
-    def _parse_input(self, input_data: dict):
-        self.id = self._parse_field("ID", input_data, CollectionID)
-        self.nybg_herbarium_code = self._parse_field(
-            "NYBG Herbarcode", input_data, String
-        )
-        self.name = self._parse_field("Name der Sammlung", input_data, String)
-        self.part_of_collection = self._parse_field(
-            "Teilsammlung von", input_data, CollectionID
-        )
+    def _parse_input(self):
+        self.id = self._parse_field("ID", CollectionID)
+        self.nybg_herbarium_code = self._parse_field("NYBG Herbarcode", String)
+        self.name = self._parse_field("Name der Sammlung", String)
+        self.part_of_collection = self._parse_field("Teilsammlung von", CollectionID)
         self.holding_institutions = self._parse_field(
-            "Sammlungshaltende Institution", input_data, String, is_list=True
+            "Sammlungshaltende Institution", String, is_list=True
         )
-        self.website = self._parse_field("Webseite", input_data, URL)
-        self.notes = self._parse_field("Anmerkungen", input_data, String)
+        self.website = self._parse_field("Webseite", URL)
+        self.notes = self._parse_field("Anmerkungen", String)
 
     def enrich(self, cache_path: str, rewrite_cache: bool = False):
         raise NotImplementedError
