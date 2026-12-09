@@ -75,7 +75,7 @@ class Registry:
             return None
         obj = self._persons.get(raw)
         label = getattr(getattr(obj, "name_preferred", None), "value", None)
-        link = getattr(getattr(obj, "links_wikidata", None), "url", None)
+        link = getattr(getattr(obj, "link_wikidata", None), "url", None)
         return self._ref(raw, label, link)
 
     def resolve_location(self, id_obj_or_str) -> dict | None:
@@ -254,7 +254,7 @@ def codelist_value(x, registry: Registry) -> dict | None:
 
 
 def _person_ref(person) -> dict:
-    wikidata_obj = getattr(person, "links_wikidata", None)
+    wikidata_obj = getattr(person, "link_wikidata", None)
     wikidata_url = getattr(wikidata_obj, "url", None)
     return {
         "id": getattr(getattr(person, "id", None), "id", None),

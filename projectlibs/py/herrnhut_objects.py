@@ -136,14 +136,14 @@ class HerrnhutPerson(HerrnhutObject):
         )
         self.relatives_notes = self._parse_field("Angehörige - Anmerkungen", String)
 
-        self.links_wikidata = self._parse_field(
+        self.link_wikidata = self._parse_field(
             "Links - Wikidata",
             partial(URL, pattern=WIKIDATA_URL_PATTERN),
         )
-        self.links_gnd = self._parse_field("Links - GND", URL)
-        self.links_factgrid = self._parse_field("Links - FactGrid", URL)
-        self.links_bionomia = self._parse_field("Links - Bionomia", URL)
-        self.links_saebi = self._parse_field("Links - Säbi", URL)
+        self.link_gnd = self._parse_field("Links - GND", URL)
+        self.link_factgrid = self._parse_field("Links - FactGrid", URL)
+        self.link_bionomia = self._parse_field("Links - Bionomia", URL)
+        self.link_saebi = self._parse_field("Links - Säbi", URL)
 
         self.member_of_moravians = self._parse_field(
             "Zugehörigkeit Herrnhuter Brüdergemeine",
@@ -192,7 +192,7 @@ class HerrnhutPerson(HerrnhutObject):
         self.death_location_notes = self._parse_field("Tod - Ort - Anmerkungen", String)
 
         self.places_of_effect = self._parse_field(
-            "Wirkungsorte", PlaceOfEffect, is_list=True
+            "Wirkungsorte", partial(PlaceOfEffect, require_source=True), is_list=True
         )
 
         self.moravian_curriculum_vitae = self._parse_field(
@@ -261,7 +261,7 @@ class HerrnhutPerson(HerrnhutObject):
         """Enrich person links (gnd, factgrid, bionomia, saebi) from Wikidata.
         Only fills fields that are currently empty; never overwrites.
         """
-        wikidata_url = getattr(self.links_wikidata, "url", None)
+        wikidata_url = getattr(self.link_wikidata, "url", None)
         if not wikidata_url:
             return
         try:
@@ -275,10 +275,10 @@ class HerrnhutPerson(HerrnhutObject):
             return
 
         for field in ("gnd", "factgrid", "bionomia", "saebi"):
-            if not data[field] or getattr(self, f"links_{field}"):
+            if not data[field] or getattr(self, f"link_{field}"):
                 continue
             try:
-                setattr(self, f"links_{field}", URL(data[field]))
+                setattr(self, f"link_{field}", URL(data[field]))
             except (ValueError, KeyError) as e:
                 warnings.warn(
                     f"Wikidata enrichment of '{field}' failed for person {self.id} "
@@ -324,7 +324,7 @@ class HerrnhutPerson(HerrnhutObject):
             ("saebi", dikusa_export.NFPM.saebi),
         ]:
             dikusa_export.add_identifier(
-                g, node, id_type, getattr(getattr(self, f"links_{field}"), "url", None)
+                g, node, id_type, getattr(getattr(self, f"link_{field}"), "url", None)
             )
 
         self._add_life_state_change(
@@ -743,11 +743,11 @@ class HerrnhutPerson(HerrnhutObject):
                 else [],
             },
             "links": {
-                "wikidata": website_export.labelled(self.links_wikidata, r),
-                "gnd": website_export.labelled(self.links_gnd, r),
-                "factgrid": website_export.labelled(self.links_factgrid, r),
-                "bionomia": website_export.labelled(self.links_bionomia, r),
-                "saebi": website_export.labelled(self.links_saebi, r),
+                "wikidata": website_export.labelled(self.link_wikidata, r),
+                "gnd": website_export.labelled(self.link_gnd, r),
+                "factgrid": website_export.labelled(self.link_factgrid, r),
+                "bionomia": website_export.labelled(self.link_bionomia, r),
+                "saebi": website_export.labelled(self.link_saebi, r),
             },
             "life_trajectory": website_export.create_life_trajectory(self, r)
             if r
