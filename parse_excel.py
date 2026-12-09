@@ -1,6 +1,6 @@
 # %%
-from datetime import datetime
 import json
+from datetime import datetime
 
 import pandas as pd
 
@@ -68,8 +68,7 @@ def write_errors(file_path: str, all_errors: dict):
                     f.write(f"  - *Row*: {entity_id}\n")
                     first, *rest = message.splitlines() or [""]
                     f.write(f"  - *Error Message*: **{first}**\n")
-                    for line in rest:
-                        f.write(f"    {line}\n")
+                    f.writelines(f"    {line}\n" for line in rest)
 
 
 def load_objects(sheet_name: str, constructor, all_errors: dict, test_ids=None) -> dict:
@@ -106,11 +105,11 @@ write_errors(ERRORS_FILE, all_errors)
 print(f"Parsing errors written to {ERRORS_FILE}")
 
 print("--- Enriching ---")
-for obj_id, location in locations.items():
+for location in locations.values():
     # print(f"Enriching location {obj_id}")
     location.enrich(LOCATIONS_CACHE, rewrite_cache=REWRITE_CACHE)
 
-for obj_id, person in persons.items():
+for person in persons.values():
     # print(f"Enriching person {obj_id}")
     person.enrich(PERSONS_CACHE, rewrite_cache=REWRITE_CACHE)
 

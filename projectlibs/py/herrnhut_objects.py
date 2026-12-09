@@ -1,31 +1,30 @@
-from abc import ABC, abstractmethod
 import json
-import re
 import warnings
+from abc import ABC, abstractmethod
 from functools import partial
 from types import SimpleNamespace
 
-from purrdf.compat.rdflib import Graph, Literal, RDF, URIRef, XSD
+from purrdf.compat.rdflib import RDF, XSD, Graph, Literal, URIRef
 
-from projectlibs.py.helpers import dikusa_export, website_export
 from projectlibs.py.field_datatypes import (
-    String,
-    CodelistValue,
     URL,
-    ISO8601_2_Date,
-    PlaceOfEffect,
-    LanguageTaggedString,
-    PersonID,
-    LocationID,
-    CollectionID,
-    ManuscriptID,
-    LiteratureID,
     ArchiveID,
+    CodelistValue,
+    CollectionID,
+    ISO8601_2_Date,
+    LanguageTaggedString,
+    LiteratureID,
+    LocationID,
+    ManuscriptID,
+    PersonID,
+    PlaceOfEffect,
+    String,
     WorkID,
 )
+from projectlibs.py.helpers import dikusa_export, website_export
 from projectlibs.py.helpers.wikidata_utils import (
-    fetch_person_data_from_wikipedia,
     fetch_location_data_from_wikidata,
+    fetch_person_data_from_wikipedia,
 )
 
 # Wikidata entity URLs, e.g. 'https://www.wikidata.org/wiki/Q2079'. Excludes
