@@ -1,8 +1,8 @@
 import json
 import warnings
 from abc import ABC, abstractmethod
+from collections.abc import Callable
 from functools import partial
-from types import SimpleNamespace
 
 from purrdf.compat.rdflib import RDF, XSD, Graph, Literal, URIRef
 
@@ -57,7 +57,7 @@ class HerrnhutObject(ABC):
         ] = []  # (column, raw_field, error_message)
         self._parse_input(raw_input)
 
-    def _parse_field(self, column: str, input_data: dict, parser) -> object:
+    def _parse_field(self, column: str, input_data: dict, parser: Callable) -> object:
         raw = input_data[column]
         try:
             return parser(raw)
@@ -65,7 +65,9 @@ class HerrnhutObject(ABC):
             self._errors.append((column, raw, str(e)))
             return None
 
-    def _parse_list_field(self, column: str, input_data: dict, parser) -> list:
+    def _parse_list_field(
+        self, column: str, input_data: dict, parser: Callable
+    ) -> list:
         raw = input_data[column]
         results = []
         error_msgs = []
@@ -109,52 +111,49 @@ class HerrnhutPerson(HerrnhutObject):
             partial(CodelistValue, codelist={"ja": True, "nein": False}),
         )
 
-        self.name = SimpleNamespace()
-        self.name.preferred = self._parse_field(
+        self.name_preferred = self._parse_field(
             "Name - Vorzugsname", input_data, String
         )
-        self.name.surname = self._parse_field("Name - Nachname(n)", input_data, String)
-        self.name.birth_name = self._parse_field(
+        self.name_surname = self._parse_field("Name - Nachname(n)", input_data, String)
+        self.name_birth_name = self._parse_field(
             "Name - Geburtsname(n)", input_data, String
         )
-        self.name.given_name = self._parse_field(
+        self.name_given_name = self._parse_field(
             "Name - Vorname(n)", input_data, String
         )
-        self.name.affixes = self._parse_list_field(
+        self.name_affixes = self._parse_list_field(
             "Name - Namenszusatz", input_data, String
         )
-        self.name.notes = self._parse_field("Name - Anmerkungen", input_data, String)
+        self.name_notes = self._parse_field("Name - Anmerkungen", input_data, String)
 
-        self.relatives = SimpleNamespace()
-        self.relatives.siblings = self._parse_list_field(
+        self.relatives_siblings = self._parse_list_field(
             "Angehörige - Geschwister",
             input_data,
             self._other_person_id,
         )
-        self.relatives.spouses = self._parse_list_field(
+        self.relatives_spouses = self._parse_list_field(
             "Angehörige - Ehepartner",
             input_data,
             self._other_person_id,
         )
-        self.relatives.children = self._parse_list_field(
+        self.relatives_children = self._parse_list_field(
             "Angehörige - Kinder",
             input_data,
             self._other_person_id,
         )
-        self.relatives.notes = self._parse_field(
+        self.relatives_notes = self._parse_field(
             "Angehörige - Anmerkungen", input_data, String
         )
 
-        self.links = SimpleNamespace()
-        self.links.wikidata = self._parse_field(
+        self.links_wikidata = self._parse_field(
             "Links - Wikidata",
             input_data,
             partial(URL, pattern=WIKIDATA_URL_PATTERN),
         )
-        self.links.gnd = self._parse_field("Links - GND", input_data, URL)
-        self.links.factgrid = self._parse_field("Links - FactGrid", input_data, URL)
-        self.links.bionomia = self._parse_field("Links - Bionomia", input_data, URL)
-        self.links.saebi = self._parse_field("Links - Säbi", input_data, URL)
+        self.links_gnd = self._parse_field("Links - GND", input_data, URL)
+        self.links_factgrid = self._parse_field("Links - FactGrid", input_data, URL)
+        self.links_bionomia = self._parse_field("Links - Bionomia", input_data, URL)
+        self.links_saebi = self._parse_field("Links - Säbi", input_data, URL)
 
         self.member_of_moravians = self._parse_list_field(
             "Zugehörigkeit Herrnhuter Brüdergemeine",
@@ -174,43 +173,41 @@ class HerrnhutPerson(HerrnhutObject):
             ),
         )
 
-        self.birth = SimpleNamespace()
-        self.birth.date = self._parse_field(
+        self.birth_date = self._parse_field(
             "Geburt - Datum",
             input_data,
             partial(ISO8601_2_Date, require_source=True),
         )
-        self.birth.date_notes = self._parse_field(
+        self.birth_date_notes = self._parse_field(
             "Geburt - Datum - Anmerkungen",
             input_data,
             String,
         )
-        self.birth.location = self._parse_field(
+        self.birth_location = self._parse_field(
             "Geburt - Ort",
             input_data,
             partial(LocationID, require_source=True),
         )
-        self.birth.location_notes = self._parse_field(
+        self.birth_location_notes = self._parse_field(
             "Geburt - Ort - Anmerkungen",
             input_data,
             String,
         )
 
-        self.death = SimpleNamespace()
-        self.death.date = self._parse_field(
+        self.death_date = self._parse_field(
             "Tod - Datum",
             input_data,
             partial(ISO8601_2_Date, require_source=True),
         )
-        self.death.date_notes = self._parse_field(
+        self.death_date_notes = self._parse_field(
             "Tod - Datum - Anmerkungen", input_data, String
         )
-        self.death.location = self._parse_field(
+        self.death_location = self._parse_field(
             "Tod - Ort",
             input_data,
             partial(LocationID, require_source=True),
         )
-        self.death.location_notes = self._parse_field(
+        self.death_location_notes = self._parse_field(
             "Tod - Ort - Anmerkungen", input_data, String
         )
 
@@ -222,79 +219,72 @@ class HerrnhutPerson(HerrnhutObject):
             "Herrnhuter Lebenslauf", input_data, WorkID
         )
 
-        self.contact = SimpleNamespace()
-        self.contact.with_moravians = self._parse_list_field(
+        self.contact_with_moravians = self._parse_list_field(
             "Kontakt - Mit Herrnhutern",
             input_data,
             partial(self._other_person_id, require_source=True),
         )
-        self.contact.with_non_moravians = self._parse_list_field(
+        self.contact_with_non_moravians = self._parse_list_field(
             "Kontakt - Mit Nicht-Herrnhutern",
             input_data,
             partial(self._other_person_id, require_source=True),
         )
 
-        self.botany = SimpleNamespace()
-        self.botany.focuses = self._parse_list_field(
+        self.botany_focuses = self._parse_list_field(
             "Botanik - Foki", input_data, String
         )
 
-        self.botany.contribution_to_collections = SimpleNamespace()
-        self.botany.contribution_to_collections.object_evidence = (
+        self.botany_contribution_to_collections_object_evidence = (
             self._parse_list_field(
                 "Botanik - Beitrag zu Sammlungen (Objektnachweis)",
                 input_data,
                 partial(CollectionID, require_source=True),
             )
         )
-        self.botany.contribution_to_collections.database_evidence = (
+        self.botany_contribution_to_collections_database_evidence = (
             self._parse_list_field(
                 "Botanik - Beitrag zu Sammlungen (Datenbanknachweis)",
                 input_data,
                 partial(CollectionID, require_source=True),
             )
         )
-        self.botany.contribution_to_collections.literature_evidence = (
+        self.botany_contribution_to_collections_literature_evidence = (
             self._parse_list_field(
                 "Botanik - Beitrag zu Sammlungen (Literaturnachweis)",
                 input_data,
                 partial(CollectionID, require_source=True),
             )
         )
-        self.botany.contribution_to_collections.notes = self._parse_field(
+        self.botany_contribution_to_collections_notes = self._parse_field(
             "Botanik - Beitrag zu Sammlungen - Anmerkungen",
             input_data,
             String,
         )
 
-        self.botany.works = SimpleNamespace()
-        self.botany.works.manuscripts = self._parse_list_field(
+        self.botany_works_manuscripts = self._parse_list_field(
             "Botanik - Manuskripte der Person",
             input_data,
             ManuscriptID,
         )
-        self.botany.works.printed = self._parse_list_field(
+        self.botany_works_printed = self._parse_list_field(
             "Botanik - Druckwerke der Person",
             input_data,
             LiteratureID,
         )
 
-        self.botany.citations = SimpleNamespace()
-        self.botany.citations.in_botanical_works_by_others = self._parse_list_field(
+        self.botany_citations_in_botanical_works_by_others = self._parse_list_field(
             "Botanik - Erwähnungen der Person in Werken mit botanischen Kontext durch Andere",
             input_data,
             WorkID,
         )
 
-        self.works = SimpleNamespace()
-        self.works.without_botanical_context = self._parse_list_field(
+        self.works_without_botanical_context = self._parse_list_field(
             "Wichtige Werke der Person ohne botanischen Kontext",
             input_data,
             WorkID,
         )
 
-        self.citations = SimpleNamespace()
-        self.citations.in_non_botanical_works_by_others = self._parse_list_field(
+        self.citations_in_non_botanical_works_by_others = self._parse_list_field(
             "Erwähnungen der Person in Werken ohne botanischen Kontext durch Andere",
             input_data,
             WorkID,
@@ -304,7 +294,7 @@ class HerrnhutPerson(HerrnhutObject):
         """Enrich person links (gnd, factgrid, bionomia, saebi) from Wikidata.
         Only fills fields that are currently empty; never overwrites.
         """
-        wikidata_url = getattr(self.links.wikidata, "url", None)
+        wikidata_url = getattr(self.links_wikidata, "url", None)
         if not wikidata_url:
             return
         try:
@@ -318,10 +308,10 @@ class HerrnhutPerson(HerrnhutObject):
             return
 
         for field in ("gnd", "factgrid", "bionomia", "saebi"):
-            if not data[field] or getattr(self.links, field):
+            if not data[field] or getattr(self, f"links_{field}"):
                 continue
             try:
-                setattr(self.links, field, URL(data[field]))
+                setattr(self, f"links_{field}", URL(data[field]))
             except (ValueError, KeyError) as e:
                 warnings.warn(
                     f"Wikidata enrichment of '{field}' failed for person {self.id} "
@@ -346,17 +336,17 @@ class HerrnhutPerson(HerrnhutObject):
         g.add((node, RDF.type, dikusa_export.CORE.person))
 
         # names (surname, given name and affixes have no counterpart in the core ontology)
-        preferred = getattr(self.name.preferred, "value", None)
+        preferred = getattr(self.name_preferred, "value", None)
         if preferred:
             dikusa_export.add_name(
-                g, node, preferred, True, attested=self.name.preferred
+                g, node, preferred, True, attested=self.name_preferred
             )
-        birth_name = getattr(self.name.birth_name, "value", None)
+        birth_name = getattr(self.name_birth_name, "value", None)
         if birth_name:
             dikusa_export.add_name(
-                g, node, birth_name, False, attested=self.name.birth_name
+                g, node, birth_name, False, attested=self.name_birth_name
             )
-        dikusa_export.add_comment(g, node, getattr(self.name.notes, "value", None))
+        dikusa_export.add_comment(g, node, getattr(self.name_notes, "value", None))
 
         # external identifiers
         for field, id_type in [
@@ -367,14 +357,28 @@ class HerrnhutPerson(HerrnhutObject):
             ("saebi", dikusa_export.NFPM.saebi),
         ]:
             dikusa_export.add_identifier(
-                g, node, id_type, getattr(getattr(self.links, field), "url", None)
+                g, node, id_type, getattr(getattr(self, f"links_{field}"), "url", None)
             )
 
         self._add_life_state_change(
-            g, node, dikusa_export.CORE.has_birth, "birth", self.birth
+            g,
+            node,
+            dikusa_export.CORE.has_birth,
+            "birth",
+            self.birth_date,
+            self.birth_date_notes,
+            self.birth_location,
+            self.birth_location_notes,
         )
         self._add_life_state_change(
-            g, node, dikusa_export.CORE.has_death, "death", self.death
+            g,
+            node,
+            dikusa_export.CORE.has_death,
+            "death",
+            self.death_date,
+            self.death_date_notes,
+            self.death_location,
+            self.death_location_notes,
         )
 
         for i, poe in enumerate(self.places_of_effect, start=1):
@@ -438,16 +442,16 @@ class HerrnhutPerson(HerrnhutObject):
 
         # relatives and contacts: (person IDs, relation type, role of this person, role of the other)
         for others, relation_type, own_role, other_role in [
-            (self.relatives.siblings, dikusa_export.NFPM.sibling, None, None),
-            (self.relatives.spouses, dikusa_export.NFPM.spouse, None, None),
+            (self.relatives_siblings, dikusa_export.NFPM.sibling, None, None),
+            (self.relatives_spouses, dikusa_export.NFPM.spouse, None, None),
             (
-                self.relatives.children,
+                self.relatives_children,
                 dikusa_export.NFPM.parent_child,
                 dikusa_export.NFPM.parent,
                 dikusa_export.NFPM.child,
             ),
-            (self.contact.with_moravians, dikusa_export.NFPM.contact, None, None),
-            (self.contact.with_non_moravians, dikusa_export.NFPM.contact, None, None),
+            (self.contact_with_moravians, dikusa_export.NFPM.contact, None, None),
+            (self.contact_with_non_moravians, dikusa_export.NFPM.contact, None, None),
         ]:
             for other in dikusa_export.with_id(others):
                 dikusa_export.add_person_relation(
@@ -459,10 +463,10 @@ class HerrnhutPerson(HerrnhutObject):
                     other_role,
                     other,
                 )
-        dikusa_export.add_comment(g, node, getattr(self.relatives.notes, "value", None))
+        dikusa_export.add_comment(g, node, getattr(self.relatives_notes, "value", None))
 
         # botany
-        for focus in self.botany.focuses:
+        for focus in self.botany_focuses:
             g.add(
                 (
                     node,
@@ -470,11 +474,19 @@ class HerrnhutPerson(HerrnhutObject):
                     dikusa_export.lit(focus.value, None),
                 )
             )
-        contributions = self.botany.contribution_to_collections
         for collections, evidence_type in [
-            (contributions.object_evidence, dikusa_export.NFPM.object_evidence),
-            (contributions.database_evidence, dikusa_export.NFPM.database_evidence),
-            (contributions.literature_evidence, dikusa_export.NFPM.literature_evidence),
+            (
+                self.botany_contribution_to_collections_object_evidence,
+                dikusa_export.NFPM.object_evidence,
+            ),
+            (
+                self.botany_contribution_to_collections_database_evidence,
+                dikusa_export.NFPM.database_evidence,
+            ),
+            (
+                self.botany_contribution_to_collections_literature_evidence,
+                dikusa_export.NFPM.literature_evidence,
+            ),
         ]:
             for collection in dikusa_export.with_id(collections):
                 dikusa_export.add_statement(
@@ -490,12 +502,16 @@ class HerrnhutPerson(HerrnhutObject):
                         )
                     ],
                 )
-        dikusa_export.add_comment(g, node, getattr(contributions.notes, "value", None))
+        dikusa_export.add_comment(
+            g,
+            node,
+            getattr(self.botany_contribution_to_collections_notes, "value", None),
+        )
 
         # works written by the person: the work points to its author
         for works, botanical in [
-            ([*self.botany.works.manuscripts, *self.botany.works.printed], True),
-            (self.works.without_botanical_context, False),
+            ([*self.botany_works_manuscripts, *self.botany_works_printed], True),
+            (self.works_without_botanical_context, False),
         ]:
             for work in dikusa_export.with_id(works):
                 work_node = dikusa_export.node_iri(getattr(work, "document", work))
@@ -524,8 +540,8 @@ class HerrnhutPerson(HerrnhutObject):
 
         # mentions of the person in works by others
         for works, botanical in [
-            (self.botany.citations.in_botanical_works_by_others, True),
-            (self.citations.in_non_botanical_works_by_others, False),
+            (self.botany_citations_in_botanical_works_by_others, True),
+            (self.citations_in_non_botanical_works_by_others, False),
         ]:
             for work in dikusa_export.with_id(works):
                 work_node = dikusa_export.node_iri(work.document)
@@ -547,11 +563,18 @@ class HerrnhutPerson(HerrnhutObject):
 
     @staticmethod
     def _add_life_state_change(
-        g: Graph, person: URIRef, predicate: URIRef, kind: str, state: SimpleNamespace
+        g: Graph,
+        person: URIRef,
+        predicate: URIRef,
+        kind: str,
+        date_obj,
+        date_notes,
+        location,
+        location_notes,
     ) -> None:
         """Adds a birth or death node with place, date and notes, if the person has any of them."""
-        date = getattr(state.date, "date", None)
-        place = getattr(state.location, "id", None)
+        date = getattr(date_obj, "date", None)
+        place = getattr(location, "id", None)
         if not (date or place):
             return
         change = dikusa_export.sub_node(person, kind)
@@ -562,22 +585,20 @@ class HerrnhutPerson(HerrnhutObject):
                 g,
                 change,
                 dikusa_export.CORE.has_place,
-                dikusa_export.node_iri(state.location),
-                attested=state.location,
+                dikusa_export.node_iri(location),
+                attested=location,
             )
         if date:
-            dikusa_export.add_timepoint(g, change, state.date)
-        dikusa_export.add_comment(g, change, getattr(state.date_notes, "value", None))
-        dikusa_export.add_comment(
-            g, change, getattr(state.location_notes, "value", None)
-        )
+            dikusa_export.add_timepoint(g, change, date_obj)
+        dikusa_export.add_comment(g, change, getattr(date_notes, "value", None))
+        dikusa_export.add_comment(g, change, getattr(location_notes, "value", None))
 
     def serialize_json(self, registry=None):
         r = registry
         person_id = getattr(self.id, "id", None)
 
         def _preferred_name():
-            d = website_export.labelled(self.name.preferred, r)
+            d = website_export.labelled(self.name_preferred, r)
             if d and d.get("label"):
                 return d
             label = f"[fallback value: {person_id}]"
@@ -593,45 +614,45 @@ class HerrnhutPerson(HerrnhutObject):
             "visible": getattr(self.visible, "label", None),
             "name": {
                 "preferred": _preferred_name(),
-                "surname": website_export.labelled(self.name.surname, r),
-                "birth_name": website_export.labelled(self.name.birth_name, r),
-                "given_name": website_export.labelled(self.name.given_name, r),
+                "surname": website_export.labelled(self.name_surname, r),
+                "birth_name": website_export.labelled(self.name_birth_name, r),
+                "given_name": website_export.labelled(self.name_given_name, r),
                 "affixes": [
-                    website_export.labelled(affix, r) for affix in self.name.affixes
+                    website_export.labelled(affix, r) for affix in self.name_affixes
                 ]
-                if self.name.affixes
+                if self.name_affixes
                 else None,
-                "notes": getattr(self.name.notes, "value", None),
+                "notes": getattr(self.name_notes, "value", None),
             },
             "member_of_moravians": [
                 website_export.codelist_value(m, r) for m in self.member_of_moravians
             ],
             "birth": {
                 "date": {
-                    **website_export.date_value(self.birth.date, r),
-                    "notes": getattr(self.birth.date_notes, "value", None),
+                    **website_export.date_value(self.birth_date, r),
+                    "notes": getattr(self.birth_date_notes, "value", None),
                 }
-                if self.birth.date
+                if self.birth_date
                 else None,
                 "location": {
-                    **(r.resolve_location_attested(self.birth.location) or {}),
-                    "notes": getattr(self.birth.location_notes, "value", None),
+                    **(r.resolve_location_attested(self.birth_location) or {}),
+                    "notes": getattr(self.birth_location_notes, "value", None),
                 }
-                if r and self.birth.location
+                if r and self.birth_location
                 else None,
             },
             "death": {
                 "date": {
-                    **website_export.date_value(self.death.date, r),
-                    "notes": getattr(self.death.date_notes, "value", None),
+                    **website_export.date_value(self.death_date, r),
+                    "notes": getattr(self.death_date_notes, "value", None),
                 }
-                if self.death.date
+                if self.death_date
                 else None,
                 "location": {
-                    **(r.resolve_location_attested(self.death.location) or {}),
-                    "notes": getattr(self.death.location_notes, "value", None),
+                    **(r.resolve_location_attested(self.death_location) or {}),
+                    "notes": getattr(self.death_location_notes, "value", None),
                 }
-                if r and self.death.location
+                if r and self.death_location
                 else None,
             },
             "places_of_effect": [
@@ -661,70 +682,70 @@ class HerrnhutPerson(HerrnhutObject):
             else [],
             "relatives": {
                 "siblings": [
-                    r.resolve_person_attested(p) for p in self.relatives.siblings
+                    r.resolve_person_attested(p) for p in self.relatives_siblings
                 ]
                 if r
                 else [],
                 "spouses": [
-                    r.resolve_person_attested(p) for p in self.relatives.spouses
+                    r.resolve_person_attested(p) for p in self.relatives_spouses
                 ]
                 if r
                 else [],
                 "children": [
-                    r.resolve_person_attested(p) for p in self.relatives.children
+                    r.resolve_person_attested(p) for p in self.relatives_children
                 ]
                 if r
                 else [],
-                "notes": getattr(self.relatives.notes, "value", None),
+                "notes": getattr(self.relatives_notes, "value", None),
             },
             "contact": {
                 "with_moravians": [
-                    r.resolve_person_attested(p) for p in self.contact.with_moravians
+                    r.resolve_person_attested(p) for p in self.contact_with_moravians
                 ]
                 if r
                 else [],
                 "with_non_moravians": [
                     r.resolve_person_attested(p)
-                    for p in self.contact.with_non_moravians
+                    for p in self.contact_with_non_moravians
                 ]
                 if r
                 else [],
             },
             "botany": {
-                "focuses": [website_export.labelled(f, r) for f in self.botany.focuses],
+                "focuses": [website_export.labelled(f, r) for f in self.botany_focuses],
                 "contribution_to_collections": {
                     "object_evidence": [
                         r.resolve_collection_attested(c)
-                        for c in self.botany.contribution_to_collections.object_evidence
+                        for c in self.botany_contribution_to_collections_object_evidence
                     ]
                     if r
                     else [],
                     "database_evidence": [
                         r.resolve_collection_attested(c)
-                        for c in self.botany.contribution_to_collections.database_evidence
+                        for c in self.botany_contribution_to_collections_database_evidence
                     ]
                     if r
                     else [],
                     "literature_evidence": [
                         r.resolve_collection_attested(c)
-                        for c in self.botany.contribution_to_collections.literature_evidence
+                        for c in self.botany_contribution_to_collections_literature_evidence
                     ]
                     if r
                     else [],
                     "notes": getattr(
-                        self.botany.contribution_to_collections.notes, "value", None
+                        self.botany_contribution_to_collections_notes, "value", None
                     ),
                 },
                 "works": {
                     "manuscripts": [
                         r.resolve_manuscript_attested(m)
-                        for m in self.botany.works.manuscripts
+                        for m in self.botany_works_manuscripts
                     ]
                     if r
                     else [],
                     "printed": [
                         r.resolve_literature_attested(lit)
-                        for lit in self.botany.works.printed
+                        for lit in self.botany_works_printed
                     ]
                     if r
                     else [],
@@ -732,7 +753,7 @@ class HerrnhutPerson(HerrnhutObject):
                 "citations": {
                     "in_botanical_works_by_others": [
                         r.resolve_work_attested(w)
-                        for w in self.botany.citations.in_botanical_works_by_others
+                        for w in self.botany_citations_in_botanical_works_by_others
                     ]
                     if r
                     else [],
@@ -741,7 +762,7 @@ class HerrnhutPerson(HerrnhutObject):
             "works": {
                 "without_botanical_context": [
                     r.resolve_work_attested(w)
-                    for w in self.works.without_botanical_context
+                    for w in self.works_without_botanical_context
                 ]
                 if r
                 else [],
@@ -749,17 +770,17 @@ class HerrnhutPerson(HerrnhutObject):
             "citations": {
                 "in_non_botanical_works_by_others": [
                     r.resolve_work_attested(w)
-                    for w in self.citations.in_non_botanical_works_by_others
+                    for w in self.citations_in_non_botanical_works_by_others
                 ]
                 if r
                 else [],
             },
             "links": {
-                "wikidata": website_export.labelled(self.links.wikidata, r),
-                "gnd": website_export.labelled(self.links.gnd, r),
-                "factgrid": website_export.labelled(self.links.factgrid, r),
-                "bionomia": website_export.labelled(self.links.bionomia, r),
-                "saebi": website_export.labelled(self.links.saebi, r),
+                "wikidata": website_export.labelled(self.links_wikidata, r),
+                "gnd": website_export.labelled(self.links_gnd, r),
+                "factgrid": website_export.labelled(self.links_factgrid, r),
+                "bionomia": website_export.labelled(self.links_bionomia, r),
+                "saebi": website_export.labelled(self.links_saebi, r),
             },
             "life_trajectory": website_export.create_life_trajectory(self, r)
             if r

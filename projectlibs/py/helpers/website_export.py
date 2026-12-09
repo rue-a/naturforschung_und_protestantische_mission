@@ -74,18 +74,8 @@ class Registry:
         if not raw:
             return None
         obj = self._persons.get(raw)
-        label = (
-            getattr(
-                getattr(getattr(obj, "name", None), "preferred", None), "value", None
-            )
-            if obj
-            else None
-        )
-        link = (
-            getattr(getattr(getattr(obj, "links", None), "wikidata", None), "url", None)
-            if obj
-            else None
-        )
+        label = getattr(getattr(obj, "name_preferred", None), "value", None)
+        link = getattr(getattr(obj, "links_wikidata", None), "url", None)
         return self._ref(raw, label, link)
 
     def resolve_location(self, id_obj_or_str) -> dict | None:
@@ -264,11 +254,11 @@ def codelist_value(x, registry: Registry) -> dict | None:
 
 
 def _person_ref(person) -> dict:
-    wikidata_obj = getattr(getattr(person, "links", None), "wikidata", None)
+    wikidata_obj = getattr(person, "links_wikidata", None)
     wikidata_url = getattr(wikidata_obj, "url", None)
     return {
         "id": getattr(getattr(person, "id", None), "id", None),
-        "name": getattr(getattr(person.name, "preferred", None), "value", None),
+        "name": getattr(person.name_preferred, "value", None),
         "wikidata": wikidata_url,
     }
 
@@ -296,11 +286,9 @@ def _compute_events(persons: dict) -> dict[str, dict]:
         base = _person_ref(person)
         pid = base["id"]
 
-        birth_id = getattr(
-            getattr(getattr(person, "birth", None), "location", None), "id", None
-        )
+        birth_id = getattr(person.birth_location, "id", None)
         if birth_id and pid not in seen_births[birth_id]:
-            date_obj = getattr(getattr(person, "birth", None), "date", None)
+            date_obj = person.birth_date
             result[birth_id]["births"].append(
                 {
                     **base,
@@ -310,11 +298,9 @@ def _compute_events(persons: dict) -> dict[str, dict]:
             )
             seen_births[birth_id].add(pid)
 
-        death_id = getattr(
-            getattr(getattr(person, "death", None), "location", None), "id", None
-        )
+        death_id = getattr(person.death_location, "id", None)
         if death_id and pid not in seen_deaths[death_id]:
-            date_obj = getattr(getattr(person, "death", None), "date", None)
+            date_obj = person.death_date
             result[death_id]["deaths"].append(
                 {
                     **base,
@@ -425,12 +411,13 @@ def create_life_trajectory(person, registry: Registry) -> dict:
     """
     features = []
 
-    for kind in ("birth", "death"):
-        state = getattr(person, kind)
-        date = getattr(state, "date", None)
+    for kind, date, location in (
+        ("birth", person.birth_date, person.birth_location),
+        ("death", person.death_date, person.death_location),
+    ):
         if date is None:
             continue
-        loc = registry.location(getattr(state, "location", None))
+        loc = registry.location(location)
         geometry = _build_geometry(loc)
         if geometry is not None:
             features.append(
