@@ -14,7 +14,7 @@ from projectlibs.py.field_datatypes import (
     URL,
     ISO8601_2_Date,
     PlaceOfEffect,
-    Variant,
+    LanguageTaggedString,
     PersonID,
     LocationID,
     CollectionID,
@@ -916,7 +916,9 @@ class HerrnhutLocation(HerrnhutObject):
     def _parse_input(self, input_data: dict):
         self.id = self._parse_field("ID", input_data, LocationID)
         self.name = self._parse_field("Name", input_data, String)
-        self.variants = self._parse_list_field("Varianten", input_data, Variant)
+        self.variants = self._parse_list_field(
+            "Varianten", input_data, LanguageTaggedString
+        )
         self.wikidata = self._parse_field(
             "Wikidata",
             input_data,
@@ -960,7 +962,7 @@ class HerrnhutLocation(HerrnhutObject):
             dikusa_export.add_name(g, node, name, True, attested=self.name)
         for variant in self.variants:
             dikusa_export.add_name(
-                g, node, variant.variant, False, lang=variant.lang_tag or None
+                g, node, variant.value, False, lang=variant.lang or None
             )
         description = getattr(self.description, "value", None)
         if description:
@@ -1018,9 +1020,7 @@ class HerrnhutLocation(HerrnhutObject):
             "geometry": geometry,
             "properties": {
                 "name": getattr(self.name, "value", None),
-                "variants": [
-                    {"name": v.variant, "lang": v.lang_tag} for v in self.variants
-                ],
+                "variants": [{"name": v.value, "lang": v.lang} for v in self.variants],
                 "wikidata": getattr(self.wikidata, "url", None),
                 "description": getattr(self.description, "value", None),
                 "founder": getattr(self, "founder", None),

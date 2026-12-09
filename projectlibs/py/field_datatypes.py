@@ -384,14 +384,14 @@ def parse_temporal(value: str) -> "ISO8601_2_Temporal":
     raise ValueError(f"Cannot parse as date or period: {value!r}")
 
 
-class Variant(AttestableDatatype):
-    """Contains a spell variant of a location name.
-    The "@:" symbol splits the spell from its BCP47 language/dialect tag"""
+class LanguageTaggedString(AttestableDatatype):
+    """A string with an optional BCP47 language/dialect tag.
+    The "@" symbol splits the string from its tag; without a tag, `lang` is empty."""
 
     def _parse_value(self, value: str):
         if "@" not in value:
             value += "@"
-        self.variant, self.lang_tag = value.split("@", maxsplit=1)
+        self.value, self.lang = value.split("@", maxsplit=1)
 
 
 class PlaceOfEffect(AttestableDatatype):
