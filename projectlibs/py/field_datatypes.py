@@ -183,13 +183,14 @@ class WorkID(AttestableDatatype):
 class URL(AttestableDatatype):
     """A validated URL.
 
-    Pass `pattern` to additionally constrain the URL to a regex (matched
-    against the full raw string via `re.fullmatch`), e.g. to pin down an
-    expected host/path scheme and reject stray query strings or fragments.
+    URLs are checked against the default regex pattern. Pass `pattern`
+    to override the default and constrain the URL further.
     """
 
+    DEFAULT_URL_PATTERN = r"https?://.+"
+
     def __init__(self, raw: str, pattern: str = None, require_source=False):
-        self._pattern = pattern
+        self._pattern = pattern or self.DEFAULT_URL_PATTERN
         super().__init__(raw, require_source=require_source)
         del self._pattern
 
