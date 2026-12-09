@@ -10,7 +10,7 @@ from purrdf.compat.rdflib import Graph, Literal, RDF, URIRef, XSD
 from projectlibs.py.helpers import dikusa_export, website_export
 from projectlibs.py.field_datatypes import (
     String,
-    EncodedString,
+    CodelistValue,
     URL,
     ISO8601_2_Date,
     PlaceOfEffect,
@@ -108,7 +108,7 @@ class HerrnhutPerson(HerrnhutObject):
         self.visible = self._parse_field(
             "Übernahme in Personenlexikon",
             input_data,
-            partial(EncodedString, codelist={"ja": True, "nein": False}),
+            partial(CodelistValue, codelist={"ja": True, "nein": False}),
         )
 
         self.name = SimpleNamespace()
@@ -162,7 +162,7 @@ class HerrnhutPerson(HerrnhutObject):
             "Zugehörigkeit Herrnhuter Brüdergemeine",
             input_data,
             partial(
-                EncodedString,
+                CodelistValue,
                 codelist={
                     "ja-a": "qua Geburt und Erziehung, in einer Herrnhuter Gemeinschaft bzw. von Herrnhuter Eltern geboren und aufgewachsen",
                     "ja-b": "als Erwachsene aufgenommen, z.B. Konvertitien oder Missionierte",
@@ -435,7 +435,7 @@ class HerrnhutPerson(HerrnhutObject):
                 attested=membership,
             )
             dikusa_export.add_comment(
-                g, relation, f"{membership.encoded_value}: {membership.decoded_value}"
+                g, relation, f"{membership.code}: {membership.label}"
             )
 
         # relatives and contacts: (person IDs, relation type, role of this person, role of the other)
@@ -592,7 +592,7 @@ class HerrnhutPerson(HerrnhutObject):
 
         return {
             "id": person_id,
-            "visible": getattr(self.visible, "decoded_value", None),
+            "visible": getattr(self.visible, "label", None),
             "name": {
                 "preferred": _preferred_name(),
                 "surname": website_export.labelled(self.name.surname, r),
@@ -606,7 +606,7 @@ class HerrnhutPerson(HerrnhutObject):
                 "notes": getattr(self.name.notes, "value", None),
             },
             "member_of_moravians": [
-                website_export.encoded(m, r) for m in self.member_of_moravians
+                website_export.codelist_value(m, r) for m in self.member_of_moravians
             ],
             "birth": {
                 "date": {

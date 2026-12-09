@@ -104,9 +104,9 @@ classDiagram
     class String {
         +value: str
     }
-    class EncodedString {
-        +encoded_value
-        +decoded_value
+    class CodelistValue {
+        +code
+        +label
     }
     class Variant {
         +variant: str
@@ -142,7 +142,7 @@ classDiagram
     AttestableDatatype <|-- WorkID
     AttestableDatatype <|-- URL
     AttestableDatatype <|-- String
-    AttestableDatatype <|-- EncodedString
+    AttestableDatatype <|-- CodelistValue
     AttestableDatatype <|-- Variant
     AttestableDatatype <|-- PlaceOfEffect
     AttestableDatatype <|-- ID
@@ -307,9 +307,9 @@ classDiagram
     class String {
         +value: str
     }
-    class EncodedString {
-        +encoded_value
-        +decoded_value
+    class CodelistValue {
+        +code
+        +label
     }
     class Variant {
         +variant: str
@@ -347,7 +347,7 @@ classDiagram
     AttestableDatatype <|-- WorkID
     AttestableDatatype <|-- URL
     AttestableDatatype <|-- String
-    AttestableDatatype <|-- EncodedString
+    AttestableDatatype <|-- CodelistValue
     AttestableDatatype <|-- Variant
     AttestableDatatype <|-- PlaceOfEffect
     AttestableDatatype <|-- ID
@@ -389,7 +389,7 @@ classDiagram
 
     class HerrnhutPerson {
         +id: PersonID
-        +visible: EncodedString
+        +visible: CodelistValue
         +name
         +relatives
         +links

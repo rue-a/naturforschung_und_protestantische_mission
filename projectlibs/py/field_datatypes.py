@@ -262,7 +262,7 @@ class String(AttestableDatatype):
         self.value = value
 
 
-class EncodedString(AttestableDatatype):
+class CodelistValue(AttestableDatatype):
     """A string that has to adhere to codes from a codelist.
     The codelist is provided as a dict mapping codes to their decoded meaning.
     It is used for validation only and not stored on the instance."""
@@ -275,8 +275,8 @@ class EncodedString(AttestableDatatype):
     def _parse_value(self, value: str):
         if value not in self._codelist:
             raise ValueError(f"Provided string is not in codelist: {value}")
-        self.encoded_value = value
-        self.decoded_value = self._codelist[value]
+        self.code = value
+        self.label = self._codelist[value]
 
 
 class ISO8601_2_Temporal(AttestableDatatype):

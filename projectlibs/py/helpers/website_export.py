@@ -45,13 +45,13 @@ def date(x, registry) -> dict | None:
     return {"label": x.formatted(), "source": source_dict(x, registry)}
 
 
-def encoded(x, registry) -> dict | None:
-    """{code, label, source} for EncodedString."""
+def codelist_value(x, registry) -> dict | None:
+    """{code, label, source} for CodelistValue."""
     if x is None:
         return None
     return {
-        "code": getattr(x, "encoded_value", None),
-        "label": getattr(x, "decoded_value", None),
+        "code": getattr(x, "code", None),
+        "label": getattr(x, "label", None),
         "source": source_dict(x, registry),
     }
 
