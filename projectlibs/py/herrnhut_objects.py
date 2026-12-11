@@ -301,6 +301,12 @@ class HerrnhutPerson(HerrnhutObject):
         """
         node = dikusa_export.node_iri(self.id)
         g.add((node, RDF.type, dikusa_export.CORE.person))
+        dikusa_export.add_label(
+            g,
+            node,
+            getattr(self.name_preferred, "value", None),
+            fallback=getattr(self.id, "id", None),
+        )
 
         # names (surname, given name and affixes have no counterpart in the core ontology)
         preferred = getattr(self.name_preferred, "value", None)
@@ -768,6 +774,12 @@ class HerrnhutArchive(HerrnhutObject):
     def serialize_dikusa(self, g: Graph) -> URIRef:
         node = dikusa_export.node_iri(self.id)
         g.add((node, RDF.type, dikusa_export.NFPM.archive))
+        dikusa_export.add_label(
+            g,
+            node,
+            getattr(self.name, "value", None),
+            fallback=getattr(self.id, "id", None),
+        )
         dikusa_export.add_name(g, node, getattr(self.name, "value", ""), True)
         for abbreviation in self.abbreviations:
             g.add(
@@ -809,6 +821,12 @@ class HerrnhutManuscript(HerrnhutObject):
     def serialize_dikusa(self, g: Graph) -> URIRef:
         node = dikusa_export.node_iri(self.id)
         g.add((node, RDF.type, dikusa_export.CORE.physical_work))
+        dikusa_export.add_label(
+            g,
+            node,
+            getattr(self.title, "value", None),
+            fallback=getattr(self.id, "id", None),
+        )
         title = getattr(self.title, "value", None)
         if title:
             dikusa_export.add_title(g, node, title)
@@ -872,6 +890,12 @@ class HerrnhutLiterature(HerrnhutObject):
     def serialize_dikusa(self, g: Graph) -> URIRef:
         node = dikusa_export.node_iri(self.id)
         g.add((node, RDF.type, dikusa_export.CORE.published_work))
+        dikusa_export.add_label(
+            g,
+            node,
+            getattr(self.title, "value", None),
+            fallback=getattr(self.id, "id", None),
+        )
         title = getattr(self.title, "value", None)
         if title:
             dikusa_export.add_title(g, node, title)
@@ -941,6 +965,12 @@ class HerrnhutLocation(HerrnhutObject):
         """
         node = dikusa_export.node_iri(self.id)
         g.add((node, RDF.type, dikusa_export.CORE.place))
+        dikusa_export.add_label(
+            g,
+            node,
+            getattr(self.name, "value", None),
+            fallback=getattr(self.id, "id", None),
+        )
 
         name = getattr(self.name, "value", None)
         if name:
@@ -1031,6 +1061,12 @@ class HerrnhutCollection(HerrnhutObject):
     def serialize_dikusa(self, g: Graph) -> URIRef:
         node = dikusa_export.node_iri(self.id)
         g.add((node, RDF.type, dikusa_export.NFPM.collection))
+        dikusa_export.add_label(
+            g,
+            node,
+            getattr(self.name, "value", None),
+            fallback=getattr(self.id, "id", None),
+        )
         name = getattr(self.name, "value", None)
         if name:
             dikusa_export.add_name(g, node, name, True)

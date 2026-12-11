@@ -51,7 +51,6 @@ _NAMESPACE_BY_ID_TYPE: dict[type[ID], Namespace] = {
     CollectionID: COLLECTION,
 }
 
-DEFAULT_LANG = "de"
 MORAVIAN_CHURCH = GROUP["Herrnhuter_Bruedergemeine"]
 
 
@@ -119,7 +118,7 @@ def numbered_node(g: Graph, parent: URIRef, kind: str) -> URIRef:
     return sub_node(parent, f"{kind}_{next_index(g, (parent, kind))}")
 
 
-def lit(text: str, lang: str | None = DEFAULT_LANG) -> Literal:
+def lit(text: str, lang: str | None = None) -> Literal:
     return Literal(text.strip(), lang=lang) if lang else Literal(text.strip())
 
 
@@ -213,7 +212,7 @@ def add_name(
     node: URIRef,
     value: str,
     preferred: bool,
-    lang: str | None = DEFAULT_LANG,
+    lang: str | None = None,
     attested: AttestableDatatype | None = None,
 ) -> None:
     created = _REUSED.setdefault(id(g), {})
@@ -226,6 +225,20 @@ def add_name(
     add_statement(g, node, predicate, name, attested)
     g.add((name, RDF.type, CORE.name))
     g.add((name, CORE.has_name_value, lit(value, lang)))
+
+
+def add_label(
+    g: Graph,
+    node: URIRef,
+    value: str | None,
+    fallback: str | None = None,
+    lang: str | None = None,
+) -> None:
+    """Adds one rdfs:label to `node` using `value` or `fallback` if needed."""
+    chosen = value if value and value.strip() else fallback
+    if not chosen or not chosen.strip():
+        return
+    g.add((node, RDFS.label, lit(chosen, lang)))
 
 
 def add_description(
