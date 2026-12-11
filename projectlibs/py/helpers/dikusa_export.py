@@ -30,6 +30,7 @@ from projectlibs.py.field_datatypes import (
 
 CORE = Namespace("https://purl.archive.org/kompetenzwerkd/core_ontology/")
 NFPM = Namespace("https://tu-dresden.de/mn/biologie/botanik/forschung/herrnhut#")
+EDTFO = Namespace("https://periodo.github.io/edtf-ontology/edtfo.ttl#")
 
 _INSTANCE_BASE = "https://tu-dresden.de/mn/biologie/botanik/forschung/herrnhut/"
 PERSON = Namespace(_INSTANCE_BASE + "person/")
@@ -62,6 +63,7 @@ def new_dikusa_graph() -> Graph:
     for prefix, namespace in [
         ("", CORE),
         ("nfpm", NFPM),
+        ("edtfo", EDTFO),
         ("person", PERSON),
         ("place", PLACE),
         ("archive", ARCHIVE),
@@ -308,6 +310,11 @@ def _xsd_date(day: str) -> Literal:
     return Literal(day, datatype=XSD.date)
 
 
+def _add_edtf_description(g: Graph, node: URIRef, value: str | None) -> None:
+    if value and value.strip():
+        g.add((node, EDTFO.hasEDTFDateTimeDescription, Literal(value.strip())))
+
+
 def add_timepoint(
     g: Graph,
     node: URIRef,
@@ -319,6 +326,7 @@ def add_timepoint(
         g, node, CORE.has_date_earliest, _xsd_date(earliest), attested or date
     )
     add_statement(g, node, CORE.has_date_latest, _xsd_date(latest), attested or date)
+    _add_edtf_description(g, node, date.iso8601_2_string())
 
 
 def add_timeframe(g: Graph, node: URIRef, temporal: ISO8601_2_Temporal) -> None:
@@ -342,10 +350,12 @@ def add_timeframe(g: Graph, node: URIRef, temporal: ISO8601_2_Temporal) -> None:
                 earliest, latest = date_bounds(date)
                 g.add((node, earliest_p, _xsd_date(earliest)))
                 g.add((node, latest_p, _xsd_date(latest)))
+                _add_edtf_description(g, node, date.iso8601_2_string())
     else:
         earliest, latest = date_bounds(temporal)
         g.add((node, CORE.has_begin_earliest, _xsd_date(earliest)))
         g.add((node, CORE.has_end_latest, _xsd_date(latest)))
+        _add_edtf_description(g, node, temporal.iso8601_2_string())
 
 
 def add_existence_change(
@@ -361,6 +371,7 @@ def add_existence_change(
     g.add((change, RDF.type, CORE[f"{kind}_of_existence"]))
     g.add((change, CORE.has_begin_earliest, _xsd_date(match.group(1))))
     g.add((change, CORE.has_end_latest, _xsd_date(match.group(1))))
+    _add_edtf_description(g, change, match.group(1))
 
 
 # ----------------------------------------------------------------------

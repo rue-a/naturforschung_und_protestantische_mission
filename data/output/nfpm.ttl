@@ -9,6 +9,7 @@
 @prefix place: <https://tu-dresden.de/mn/biologie/botanik/forschung/herrnhut/place/> .
 @prefix nfpm: <https://tu-dresden.de/mn/biologie/botanik/forschung/herrnhut#> .
 @prefix : <https://purl.archive.org/kompetenzwerkd/core_ontology/> .
+@prefix edtfo: <https://periodo.github.io/edtf-ontology/edtfo.ttl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -9388,6 +9389,7 @@ person:P0010000
 
 person:P0010000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1769-02-17" ;
     :has_date_earliest "1769-02-17"^^xsd:date ;
     :has_date_latest "1769-02-17"^^xsd:date ;
     :has_place place:L2200000 .
@@ -9410,6 +9412,7 @@ person:P0010000_citation_4
 
 person:P0010000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1831-12-06" ;
     :has_date_earliest "1831-12-06"^^xsd:date ;
     :has_date_latest "1831-12-06"^^xsd:date ;
     :has_place place:L0400000 .
@@ -9460,6 +9463,8 @@ person:P0010000_name_1
 
 person:P0010000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1773" ,
+        "1782" ;
     :has_begin_earliest "1773-01-01"^^xsd:date ;
     :has_begin_latest "1773-12-31"^^xsd:date ;
     :has_end_earliest "1782-01-01"^^xsd:date ;
@@ -9470,6 +9475,8 @@ person:P0010000_place_of_effect_1
 
 person:P0010000_place_of_effect_2
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1782" ,
+        "1785" ;
     :has_begin_earliest "1782-01-01"^^xsd:date ;
     :has_begin_latest "1782-12-31"^^xsd:date ;
     :has_end_earliest "1785-01-01"^^xsd:date ;
@@ -9480,6 +9487,8 @@ person:P0010000_place_of_effect_2
 
 person:P0010000_place_of_effect_3
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1785" ,
+        "1788" ;
     :has_begin_earliest "1785-01-01"^^xsd:date ;
     :has_begin_latest "1785-12-31"^^xsd:date ;
     :has_end_earliest "1788-01-01"^^xsd:date ;
@@ -9490,6 +9499,8 @@ person:P0010000_place_of_effect_3
 
 person:P0010000_place_of_effect_4
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1788" ,
+        "1789" ;
     :has_begin_earliest "1788-01-01"^^xsd:date ;
     :has_begin_latest "1788-12-31"^^xsd:date ;
     :has_end_earliest "1789-01-01"^^xsd:date ;
@@ -9500,6 +9511,8 @@ person:P0010000_place_of_effect_4
 
 person:P0010000_place_of_effect_5
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1789" ,
+        "1796" ;
     :has_begin_earliest "1789-01-01"^^xsd:date ;
     :has_begin_latest "1789-12-31"^^xsd:date ;
     :has_end_earliest "1796-01-01"^^xsd:date ;
@@ -9510,6 +9523,8 @@ person:P0010000_place_of_effect_5
 
 person:P0010000_place_of_effect_6
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1796" ,
+        "1808" ;
     :has_begin_earliest "1796-01-01"^^xsd:date ;
     :has_begin_latest "1796-12-31"^^xsd:date ;
     :has_end_earliest "1808-01-01"^^xsd:date ;
@@ -9520,6 +9535,7 @@ person:P0010000_place_of_effect_6
 
 person:P0010000_place_of_effect_7
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1814" ;
     :has_begin_earliest "1814-01-01"^^xsd:date ;
     :has_end_latest "1814-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect ;
@@ -9528,6 +9544,7 @@ person:P0010000_place_of_effect_7
 
 person:P0010000_place_of_effect_8
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1818" ;
     :has_begin_earliest "1818-01-01"^^xsd:date ;
     :has_end_latest "1818-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect ;
@@ -9535,6 +9552,7 @@ person:P0010000_place_of_effect_8
 
 person:P0010000_place_of_effect_9
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1821" ;
     :has_begin_earliest "1821-01-01"^^xsd:date ;
     :has_end_latest "1821-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect ;
@@ -9587,6 +9605,7 @@ person:P0020000
 
 person:P0020000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1800" ;
     :has_date_earliest "1800-01-01"^^xsd:date ;
     :has_date_latest "1800-12-31"^^xsd:date ;
     :has_place place:L1104000 .
@@ -9601,6 +9620,7 @@ person:P0020000_citation_2
 
 person:P0020000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1888" ;
     :has_date_earliest "1888-01-01"^^xsd:date ;
     :has_date_latest "1888-12-31"^^xsd:date .
 
@@ -9620,6 +9640,8 @@ person:P0020000_name_1
 
 person:P0020000_place_of_effect_2
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1835" ,
+        "1838" ;
     :has_begin_earliest "1835-01-01"^^xsd:date ;
     :has_begin_latest "1835-12-31"^^xsd:date ;
     :has_end_earliest "1838-01-01"^^xsd:date ;
@@ -9629,6 +9651,8 @@ person:P0020000_place_of_effect_2
 
 person:P0020000_place_of_effect_3
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1845" ,
+        "1852" ;
     :has_begin_earliest "1845-01-01"^^xsd:date ;
     :has_begin_latest "1845-12-31"^^xsd:date ;
     :has_end_earliest "1852-01-01"^^xsd:date ;
@@ -9638,6 +9662,8 @@ person:P0020000_place_of_effect_3
 
 person:P0020000_place_of_effect_4
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1852" ,
+        "1864" ;
     :has_begin_earliest "1852-01-01"^^xsd:date ;
     :has_begin_latest "1852-12-31"^^xsd:date ;
     :has_end_earliest "1864-01-01"^^xsd:date ;
@@ -9647,6 +9673,8 @@ person:P0020000_place_of_effect_4
 
 person:P0020000_place_of_effect_5
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1865" ,
+        "1888" ;
     :has_begin_earliest "1865-01-01"^^xsd:date ;
     :has_begin_latest "1865-12-31"^^xsd:date ;
     :has_end_earliest "1888-01-01"^^xsd:date ;
@@ -9669,6 +9697,8 @@ person:P0030000_name_1
 
 person:P0030000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1818" ,
+        "1853" ;
     :has_begin_earliest "1818-01-01"^^xsd:date ;
     :has_begin_latest "1818-12-31"^^xsd:date ;
     :has_end_earliest "1853-01-01"^^xsd:date ;
@@ -9678,6 +9708,8 @@ person:P0030000_place_of_effect_1
 
 person:P0030000_place_of_effect_2
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1853" ,
+        "1879" ;
     :has_begin_earliest "1853-01-01"^^xsd:date ;
     :has_begin_latest "1853-12-31"^^xsd:date ;
     :has_end_earliest "1879-01-01"^^xsd:date ;
@@ -9687,6 +9719,8 @@ person:P0030000_place_of_effect_2
 
 person:P0030000_place_of_effect_3
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1879" ,
+        "1899" ;
     :has_begin_earliest "1879-01-01"^^xsd:date ;
     :has_begin_latest "1879-12-31"^^xsd:date ;
     :has_end_earliest "1899-01-01"^^xsd:date ;
@@ -9707,12 +9741,14 @@ person:P0040000
 
 person:P0040000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1761-05-19" ;
     :has_date_earliest "1761-05-19"^^xsd:date ;
     :has_date_latest "1761-05-19"^^xsd:date ;
     :has_place place:L1120000 .
 
 person:P0040000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1815-06-21" ;
     :has_date_earliest "1815-06-21"^^xsd:date ;
     :has_date_latest "1815-06-21"^^xsd:date ;
     :has_place place:L2250000 .
@@ -9752,6 +9788,7 @@ person:P0040750
 
 person:P0040750_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1823-06-03" ;
     :has_date_earliest "1823-06-03"^^xsd:date ;
     :has_date_latest "1823-06-03"^^xsd:date ;
     :has_place place:L1700000 .
@@ -9792,6 +9829,7 @@ person:P0041000
 
 person:P0041000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1835-11-24" ;
     :has_comment "1835–1914 (laut Wikipediaeintrag zu William Gustav Baer https://de.wikipedia.org/wiki/William_Gustav_Baer" ;
     :has_date_earliest "1835-11-24"^^xsd:date ;
     :has_date_latest "1835-11-24"^^xsd:date ;
@@ -9799,6 +9837,7 @@ person:P0041000_birth
 
 person:P0041000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1914-05-19" ;
     :has_date_earliest "1914-05-19"^^xsd:date ;
     :has_date_latest "1914-05-19"^^xsd:date ;
     :has_place place:L2250000 .
@@ -9843,12 +9882,14 @@ person:P0050000
 
 person:P0050000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1867-04-17" ;
     :has_date_earliest "1867-04-17"^^xsd:date ;
     :has_date_latest "1867-04-17"^^xsd:date ;
     :has_place place:L1120000 .
 
 person:P0050000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1934-09-16" ;
     :has_date_earliest "1934-09-16"^^xsd:date ;
     :has_date_latest "1934-09-16"^^xsd:date ;
     :has_place place:L2450000 .
@@ -9889,6 +9930,7 @@ person:P0060000
 
 person:P0060000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1810" ;
     :has_date_earliest "1810-01-01"^^xsd:date ;
     :has_date_latest "1810-12-31"^^xsd:date .
 
@@ -9925,12 +9967,14 @@ person:P0080000
 
 person:P0080000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1888-01-29" ;
     :has_date_earliest "1888-01-29"^^xsd:date ;
     :has_date_latest "1888-01-29"^^xsd:date ;
     :has_place place:L1500000 .
 
 person:P0080000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1967-06-09" ;
     :has_date_earliest "1967-06-09"^^xsd:date ;
     :has_date_latest "1967-06-09"^^xsd:date ;
     :has_place place:L1550000 .
@@ -10142,12 +10186,15 @@ person:P0150000
 
 person:P0150000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1823-02-10" ;
     :has_date_earliest "1823-02-10"^^xsd:date ;
     :has_date_latest "1823-02-10"^^xsd:date ;
     :has_place place:L1950000 .
 
 person:P0150000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1894-05-17" ,
+        "1895-05-17" ;
     :has_date_earliest "1894-05-17"^^xsd:date ,
         "1895-05-17"^^xsd:date ;
     :has_date_latest "1894-05-17"^^xsd:date ,
@@ -10176,6 +10223,7 @@ person:P0160000
 
 person:P0160000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1751" ;
     :has_date_earliest "1751-01-01"^^xsd:date ;
     :has_date_latest "1751-12-31"^^xsd:date .
 
@@ -10207,6 +10255,7 @@ person:P0165500
 
 person:P0165500_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1761" ;
     :has_date_earliest "1761-01-01"^^xsd:date ;
     :has_date_latest "1761-12-31"^^xsd:date .
 
@@ -10250,12 +10299,14 @@ person:P0170000
 
 person:P0170000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1721-04-17" ;
     :has_date_earliest "1721-04-17"^^xsd:date ;
     :has_date_latest "1721-04-17"^^xsd:date ;
     :has_place place:L0300000 .
 
 person:P0170000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1789-11-13" ;
     :has_date_earliest "1789-11-13"^^xsd:date ;
     :has_date_latest "1789-11-13"^^xsd:date ;
     :has_place place:L0200000 .
@@ -10291,6 +10342,8 @@ person:P0170000_name_1
 
 person:P0170000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1736" ,
+        "1739" ;
     :has_begin_earliest "1736-01-01"^^xsd:date ;
     :has_begin_latest "1736-12-31"^^xsd:date ;
     :has_end_earliest "1739-01-01"^^xsd:date ;
@@ -10301,6 +10354,8 @@ person:P0170000_place_of_effect_1
 
 person:P0170000_place_of_effect_2
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1747" ,
+        "1749" ;
     :has_begin_earliest "1747-01-01"^^xsd:date ;
     :has_begin_latest "1747-12-31"^^xsd:date ;
     :has_end_earliest "1749-01-01"^^xsd:date ;
@@ -10311,6 +10366,8 @@ person:P0170000_place_of_effect_2
 
 person:P0170000_place_of_effect_3
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1749" ,
+        "1750" ;
     :has_begin_earliest "1749-01-01"^^xsd:date ;
     :has_begin_latest "1749-12-31"^^xsd:date ;
     :has_end_earliest "1750-01-01"^^xsd:date ;
@@ -10320,6 +10377,8 @@ person:P0170000_place_of_effect_3
 
 person:P0170000_place_of_effect_4
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1750" ,
+        "1760" ;
     :has_begin_earliest "1750-01-01"^^xsd:date ;
     :has_begin_latest "1750-12-31"^^xsd:date ;
     :has_end_earliest "1760-01-01"^^xsd:date ;
@@ -10330,6 +10389,8 @@ person:P0170000_place_of_effect_4
 
 person:P0170000_place_of_effect_5
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1760" ,
+        "1764" ;
     :has_begin_earliest "1760-01-01"^^xsd:date ;
     :has_begin_latest "1760-12-31"^^xsd:date ;
     :has_end_earliest "1764-01-01"^^xsd:date ;
@@ -10340,6 +10401,8 @@ person:P0170000_place_of_effect_5
 
 person:P0170000_place_of_effect_6
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1764" ,
+        "1766" ;
     :has_begin_earliest "1764-01-01"^^xsd:date ;
     :has_begin_latest "1764-12-31"^^xsd:date ;
     :has_end_earliest "1766-01-01"^^xsd:date ;
@@ -10348,6 +10411,8 @@ person:P0170000_place_of_effect_6
 
 person:P0170000_place_of_effect_7
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1766" ,
+        "1789" ;
     :has_begin_earliest "1766-01-01"^^xsd:date ;
     :has_begin_latest "1766-12-31"^^xsd:date ;
     :has_end_earliest "1789-01-01"^^xsd:date ;
@@ -10367,11 +10432,13 @@ person:P0180000
 
 person:P0180000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1833-11-24" ;
     :has_date_earliest "1833-11-24"^^xsd:date ;
     :has_date_latest "1833-11-24"^^xsd:date .
 
 person:P0180000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1914-12-17" ;
     :has_date_earliest "1914-12-17"^^xsd:date ;
     :has_date_latest "1914-12-17"^^xsd:date ;
     :has_place place:L1120000 .
@@ -10396,12 +10463,14 @@ person:P0190000
 
 person:P0190000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1844-12-08" ;
     :has_date_earliest "1844-12-08"^^xsd:date ;
     :has_date_latest "1844-12-08"^^xsd:date ;
     :has_place place:L1120000 .
 
 person:P0190000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1889-12-03" ;
     :has_date_earliest "1889-12-03"^^xsd:date ;
     :has_date_latest "1889-12-03"^^xsd:date ;
     :has_place place:L1120000 .
@@ -10428,11 +10497,13 @@ person:P0200000
 
 person:P0200000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1802-09-27" ;
     :has_date_earliest "1802-09-27"^^xsd:date ;
     :has_date_latest "1802-09-27"^^xsd:date .
 
 person:P0200000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1872-08-15" ;
     :has_date_earliest "1872-08-15"^^xsd:date ;
     :has_date_latest "1872-08-15"^^xsd:date ;
     :has_place place:L0400000 .
@@ -10468,6 +10539,7 @@ person:P0210000_citation_2
 
 person:P0210000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1774-09-15" ;
     :has_date_earliest "1774-09-15"^^xsd:date ;
     :has_date_latest "1774-09-15"^^xsd:date .
 
@@ -10491,6 +10563,7 @@ person:P0215000
 
 person:P0215000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1778-09-12" ;
     :has_comment "Geburtsjahr von EBGS-Archief bestätigt" ,
         "Geburtsort von EBGS-Archief mitgeteilt" ;
     :has_date_earliest "1778-09-12"^^xsd:date ;
@@ -10580,6 +10653,7 @@ person:P0220000
 
 person:P0220000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1788-01-21" ;
     :has_date_earliest "1788-01-21"^^xsd:date ;
     :has_date_latest "1788-01-21"^^xsd:date ;
     :has_place place:L2500000 .
@@ -10602,6 +10676,7 @@ person:P0220000_citation_4
 
 person:P0220000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1875-02-18" ;
     :has_comment "Laut Wikidata gestorben in Berthelsdorf bei Herrnhut, laut GND in Herrnhut." ;
     :has_date_earliest "1875-02-18"^^xsd:date ;
     :has_date_latest "1875-02-18"^^xsd:date .
@@ -10658,6 +10733,7 @@ person:P0221000
 
 person:P0221000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1797-05-04" ;
     :has_comment "\"nahe bei Fulneck auf einem Landsitz, Bankhaus genannt\"" ;
     :has_date_earliest "1797-05-04"^^xsd:date ;
     :has_date_latest "1797-05-04"^^xsd:date ;
@@ -10665,6 +10741,7 @@ person:P0221000_birth
 
 person:P0221000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1863-09-10" ;
     :has_date_earliest "1863-09-10"^^xsd:date ;
     :has_date_latest "1863-09-10"^^xsd:date .
 
@@ -10688,6 +10765,8 @@ person:P0221000_name_2
 
 person:P0221000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1822" ,
+        "1823" ;
     :has_begin_earliest "1822-01-01"^^xsd:date ;
     :has_begin_latest "1822-12-31"^^xsd:date ;
     :has_end_earliest "1823-01-01"^^xsd:date ;
@@ -10717,12 +10796,14 @@ person:P0222000
 
 person:P0222000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1826-08-06" ;
     :has_date_earliest "1826-08-06"^^xsd:date ;
     :has_date_latest "1826-08-06"^^xsd:date ;
     :has_place place:L2250000 .
 
 person:P0222000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1899-05-30" ;
     :has_date_earliest "1899-05-30"^^xsd:date ;
     :has_date_latest "1899-05-30"^^xsd:date ;
     :has_place place:L2250000 .
@@ -10758,6 +10839,7 @@ person:P0223000
 
 person:P0223000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1830-07-24" ;
     :has_comment "L2250000" ;
     :has_date_earliest "1830-07-24"^^xsd:date ;
     :has_date_latest "1830-07-24"^^xsd:date ;
@@ -10797,6 +10879,7 @@ person:P0224000
 
 person:P0224000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1833-05-17" ;
     :has_date_earliest "1833-05-17"^^xsd:date ;
     :has_date_latest "1833-05-17"^^xsd:date ;
     :has_place place:L0400000 .
@@ -10836,6 +10919,7 @@ person:P0225000
 
 person:P0225000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1828-11-11" ;
     :has_comment "L2250000" ;
     :has_date_earliest "1828-11-11"^^xsd:date ;
     :has_date_latest "1828-11-11"^^xsd:date ;
@@ -10843,6 +10927,7 @@ person:P0225000_birth
 
 person:P0225000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1829-03-29" ;
     :has_date_earliest "1829-03-29"^^xsd:date ;
     :has_date_latest "1829-03-29"^^xsd:date ;
     :has_place place:L2250000 .
@@ -10868,12 +10953,14 @@ person:P0226000
 
 person:P0226000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1836-03-28" ;
     :has_date_earliest "1836-03-28"^^xsd:date ;
     :has_date_latest "1836-03-28"^^xsd:date ;
     :has_place place:L0300000 .
 
 person:P0226000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1897-10-28" ;
     :has_date_earliest "1897-10-28"^^xsd:date ;
     :has_date_latest "1897-10-28"^^xsd:date ;
     :has_place place:L2250000 .
@@ -10907,11 +10994,13 @@ person:P0230000
 
 person:P0230000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1764-02-25" ;
     :has_date_earliest "1764-02-25"^^xsd:date ;
     :has_date_latest "1764-02-25"^^xsd:date .
 
 person:P0230000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1847-12-25" ;
     :has_date_earliest "1847-12-25"^^xsd:date ;
     :has_date_latest "1847-12-25"^^xsd:date .
 
@@ -10935,11 +11024,13 @@ person:P0240000
 
 person:P0240000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1718" ;
     :has_date_earliest "1718-01-01"^^xsd:date ;
     :has_date_latest "1718-12-31"^^xsd:date .
 
 person:P0240000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1803" ;
     :has_date_earliest "1803-01-01"^^xsd:date ;
     :has_date_latest "1803-12-31"^^xsd:date .
 
@@ -10970,6 +11061,7 @@ person:P0250000
 
 person:P0250000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1785-01-06" ;
     :has_date_earliest "1785-01-06"^^xsd:date ;
     :has_date_latest "1785-01-06"^^xsd:date ;
     :has_place place:L1130000 .
@@ -10980,6 +11072,7 @@ person:P0250000_citation_1
 
 person:P0250000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1854-04-24" ;
     :has_date_earliest "1854-04-24"^^xsd:date ;
     :has_date_latest "1854-04-24"^^xsd:date .
 
@@ -11012,12 +11105,14 @@ person:P0260000
 
 person:P0260000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1831-04-16" ;
     :has_date_earliest "1831-04-16"^^xsd:date ;
     :has_date_latest "1831-04-16"^^xsd:date ;
     :has_place place:L1120000 .
 
 person:P0260000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1894-11-06" ;
     :has_date_earliest "1894-11-06"^^xsd:date ;
     :has_date_latest "1894-11-06"^^xsd:date ;
     :has_place place:L2410000 .
@@ -11053,6 +11148,7 @@ person:P0270000
 
 person:P0270000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1723-02-03" ;
     :has_date_earliest "1723-02-03"^^xsd:date ;
     :has_date_latest "1723-02-03"^^xsd:date ;
     :has_place place:L1960000 .
@@ -11063,6 +11159,7 @@ person:P0270000_citation_1
 
 person:P0270000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1777-06-06" ;
     :has_date_earliest "1777-06-06"^^xsd:date ;
     :has_date_latest "1777-06-06"^^xsd:date ;
     :has_place place:L1000000 .
@@ -11092,11 +11189,13 @@ person:P0280000
 
 person:P0280000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1852-05-15" ;
     :has_date_earliest "1852-05-15"^^xsd:date ;
     :has_date_latest "1852-05-15"^^xsd:date .
 
 person:P0280000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1925-09-23" ;
     :has_date_earliest "1925-09-23"^^xsd:date ;
     :has_date_latest "1925-09-23"^^xsd:date .
 
@@ -11124,12 +11223,14 @@ person:P0290000
 
 person:P0290000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1758-01-04" ;
     :has_date_earliest "1758-01-04"^^xsd:date ;
     :has_date_latest "1758-01-04"^^xsd:date ;
     :has_place place:L1105500 .
 
 person:P0290000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1824-07-30" ;
     :has_date_earliest "1824-07-30"^^xsd:date ;
     :has_date_latest "1824-07-30"^^xsd:date .
 
@@ -11185,6 +11286,7 @@ person:P0300000
 
 person:P0300000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1777-06-28" ;
     :has_date_earliest "1777-06-28"^^xsd:date ;
     :has_date_latest "1777-06-28"^^xsd:date ;
     :has_place place:L1950000 .
@@ -11199,6 +11301,7 @@ person:P0300000_citation_2
 
 person:P0300000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1855-02-10" ;
     :has_date_earliest "1855-02-10"^^xsd:date ;
     :has_date_latest "1855-02-10"^^xsd:date ;
     :has_place place:L0400000 .
@@ -11219,6 +11322,8 @@ person:P0300000_name_1
 
 person:P0300000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1785" ,
+        "1790" ;
     :has_begin_earliest "1785-01-01"^^xsd:date ;
     :has_begin_latest "1785-12-31"^^xsd:date ;
     :has_end_earliest "1790-01-01"^^xsd:date ;
@@ -11228,6 +11333,8 @@ person:P0300000_place_of_effect_1
 
 person:P0300000_place_of_effect_10
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1812" ,
+        "1821" ;
     :has_begin_earliest "1812-01-01"^^xsd:date ;
     :has_begin_latest "1812-12-31"^^xsd:date ;
     :has_end_earliest "1821-01-01"^^xsd:date ;
@@ -11238,6 +11345,8 @@ person:P0300000_place_of_effect_10
 
 person:P0300000_place_of_effect_11
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1821" ,
+        "1825" ;
     :has_begin_earliest "1821-01-01"^^xsd:date ;
     :has_begin_latest "1821-12-31"^^xsd:date ;
     :has_end_earliest "1825-01-01"^^xsd:date ;
@@ -11246,6 +11355,8 @@ person:P0300000_place_of_effect_11
 
 person:P0300000_place_of_effect_12
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1825" ,
+        "1855" ;
     :has_begin_earliest "1825-01-01"^^xsd:date ;
     :has_begin_latest "1825-12-31"^^xsd:date ;
     :has_end_earliest "1855-01-01"^^xsd:date ;
@@ -11254,6 +11365,8 @@ person:P0300000_place_of_effect_12
 
 person:P0300000_place_of_effect_2
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1790" ,
+        "1795" ;
     :has_begin_earliest "1790-01-01"^^xsd:date ;
     :has_begin_latest "1790-12-31"^^xsd:date ;
     :has_end_earliest "1795-01-01"^^xsd:date ;
@@ -11263,6 +11376,8 @@ person:P0300000_place_of_effect_2
 
 person:P0300000_place_of_effect_3
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1795" ,
+        "1798" ;
     :has_begin_earliest "1795-01-01"^^xsd:date ;
     :has_begin_latest "1795-12-31"^^xsd:date ;
     :has_end_earliest "1798-01-01"^^xsd:date ;
@@ -11272,6 +11387,7 @@ person:P0300000_place_of_effect_3
 
 person:P0300000_place_of_effect_4
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1798" ;
     :has_begin_earliest "1798-01-01"^^xsd:date ;
     :has_end_latest "1798-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect ;
@@ -11280,6 +11396,7 @@ person:P0300000_place_of_effect_4
 
 person:P0300000_place_of_effect_5
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1801" ;
     :has_begin_earliest "1801-01-01"^^xsd:date ;
     :has_end_latest "1801-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect ;
@@ -11288,6 +11405,7 @@ person:P0300000_place_of_effect_5
 
 person:P0300000_place_of_effect_6
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1803" ;
     :has_begin_earliest "1803-01-01"^^xsd:date ;
     :has_end_latest "1803-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect ;
@@ -11296,6 +11414,7 @@ person:P0300000_place_of_effect_6
 
 person:P0300000_place_of_effect_7
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1804" ;
     :has_begin_earliest "1804-01-01"^^xsd:date ;
     :has_end_latest "1804-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect ;
@@ -11304,6 +11423,7 @@ person:P0300000_place_of_effect_7
 
 person:P0300000_place_of_effect_8
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1808" ;
     :has_begin_earliest "1808-01-01"^^xsd:date ;
     :has_end_latest "1808-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect ;
@@ -11311,6 +11431,7 @@ person:P0300000_place_of_effect_8
 
 person:P0300000_place_of_effect_9
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1811" ;
     :has_begin_earliest "1811-01-01"^^xsd:date ;
     :has_end_latest "1811-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect .
@@ -11332,6 +11453,7 @@ person:P0310000
 
 person:P0310000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1794?" ;
     :has_date_earliest "1794-01-01"^^xsd:date ;
     :has_date_latest "1794-12-31"^^xsd:date .
 
@@ -11341,6 +11463,7 @@ person:P0310000_citation_1
 
 person:P0310000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1826" ;
     :has_date_earliest "1826-01-01"^^xsd:date ;
     :has_date_latest "1826-12-31"^^xsd:date .
 
@@ -11360,6 +11483,8 @@ person:P0310000_name_1
 
 person:P0310000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1799" ,
+        "1806" ;
     :has_begin_earliest "1799-01-01"^^xsd:date ;
     :has_begin_latest "1799-12-31"^^xsd:date ;
     :has_end_earliest "1806-01-01"^^xsd:date ;
@@ -11384,6 +11509,7 @@ person:P0320000
 
 person:P0320000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1775-09-08" ;
     :has_date_earliest "1775-09-08"^^xsd:date ;
     :has_date_latest "1775-09-08"^^xsd:date ;
     :has_place place:L0500000 .
@@ -11394,6 +11520,7 @@ person:P0320000_citation_1
 
 person:P0320000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1838-01-12" ;
     :has_date_earliest "1838-01-12"^^xsd:date ;
     :has_date_latest "1838-01-12"^^xsd:date ;
     :has_place place:L2270000 .
@@ -11424,11 +11551,13 @@ person:P0330000
 
 person:P0330000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1826-09-22" ;
     :has_date_earliest "1826-09-22"^^xsd:date ;
     :has_date_latest "1826-09-22"^^xsd:date .
 
 person:P0330000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1911-03-03" ;
     :has_date_earliest "1911-03-03"^^xsd:date ;
     :has_date_latest "1911-03-03"^^xsd:date ;
     :has_place place:L1120000 .
@@ -11465,6 +11594,7 @@ person:P0350000
 
 person:P0350000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1773-10-18" ;
     :has_date_earliest "1773-10-18"^^xsd:date ;
     :has_date_latest "1773-10-18"^^xsd:date ;
     :has_place place:L2110000 .
@@ -11475,6 +11605,7 @@ person:P0350000_citation_1
 
 person:P0350000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1859-01-16" ;
     :has_date_earliest "1859-01-16"^^xsd:date ;
     :has_date_latest "1859-01-16"^^xsd:date ;
     :has_place place:L1500000 .
@@ -11504,6 +11635,7 @@ person:P0355000
 
 person:P0355000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1822" ;
     :has_date_earliest "1822-01-01"^^xsd:date ;
     :has_date_latest "1822-12-31"^^xsd:date .
 
@@ -11513,6 +11645,7 @@ person:P0355000_citation_1
 
 person:P0355000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1895" ;
     :has_date_earliest "1895-01-01"^^xsd:date ;
     :has_date_latest "1895-12-31"^^xsd:date .
 
@@ -11556,6 +11689,7 @@ person:P0355500
 
 person:P0355500_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1810" ;
     :has_date_earliest "1810-01-01"^^xsd:date ;
     :has_date_latest "1810-12-31"^^xsd:date .
 
@@ -11569,6 +11703,7 @@ person:P0355500_citation_2
 
 person:P0355500_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1873" ;
     :has_date_earliest "1873-01-01"^^xsd:date ;
     :has_date_latest "1873-12-31"^^xsd:date .
 
@@ -11597,12 +11732,14 @@ person:P0360000
 
 person:P0360000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1789-02-02" ;
     :has_date_earliest "1789-02-02"^^xsd:date ;
     :has_date_latest "1789-02-02"^^xsd:date ;
     :has_place place:L1120000 .
 
 person:P0360000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1834-02-09" ;
     :has_date_earliest "1834-02-09"^^xsd:date ;
     :has_date_latest "1834-02-09"^^xsd:date ;
     :has_place place:L1120000 .
@@ -11627,11 +11764,13 @@ person:P0370000
 
 person:P0370000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1840-06-15" ;
     :has_date_earliest "1840-06-15"^^xsd:date ;
     :has_date_latest "1840-06-15"^^xsd:date .
 
 person:P0370000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1931-12-12" ;
     :has_date_earliest "1931-12-12"^^xsd:date ;
     :has_date_latest "1931-12-12"^^xsd:date ;
     :has_place place:L1120000 .
@@ -11660,6 +11799,7 @@ person:P0380000
 
 person:P0380000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1870" ;
     :has_date_earliest "1870-01-01"^^xsd:date ;
     :has_date_latest "1870-12-31"^^xsd:date .
 
@@ -11736,12 +11876,14 @@ person:P0390000
 
 person:P0390000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1870-11-05" ;
     :has_date_earliest "1870-11-05"^^xsd:date ;
     :has_date_latest "1870-11-05"^^xsd:date ;
     :has_place place:L1100000 .
 
 person:P0390000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1930-02-16" ;
     :has_date_earliest "1930-02-16"^^xsd:date ;
     :has_date_latest "1930-02-16"^^xsd:date ;
     :has_place place:L0360000 .
@@ -11781,11 +11923,13 @@ person:P0410000
 
 person:P0410000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1855-12-01" ;
     :has_date_earliest "1855-12-01"^^xsd:date ;
     :has_date_latest "1855-12-01"^^xsd:date .
 
 person:P0410000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1940-08-20" ;
     :has_date_earliest "1940-08-20"^^xsd:date ;
     :has_date_latest "1940-08-20"^^xsd:date ;
     :has_place place:L1120000 .
@@ -11810,12 +11954,14 @@ person:P0420000
 
 person:P0420000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1773-08-23" ;
     :has_date_earliest "1773-08-23"^^xsd:date ;
     :has_date_latest "1773-08-23"^^xsd:date ;
     :has_place place:L0200000 .
 
 person:P0420000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1843-08-10" ;
     :has_date_earliest "1843-08-10"^^xsd:date ;
     :has_date_latest "1843-08-10"^^xsd:date .
 
@@ -11838,6 +11984,7 @@ person:P0440000
 
 person:P0440000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1806" ;
     :has_date_earliest "1806-01-01"^^xsd:date ;
     :has_date_latest "1806-12-31"^^xsd:date .
 
@@ -11847,6 +11994,7 @@ person:P0440000_citation_1
 
 person:P0440000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1879" ;
     :has_date_earliest "1879-01-01"^^xsd:date ;
     :has_date_latest "1879-12-31"^^xsd:date .
 
@@ -11866,11 +12014,13 @@ person:P0450000
 
 person:P0450000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1760-06-16" ;
     :has_date_earliest "1760-06-16"^^xsd:date ;
     :has_date_latest "1760-06-16"^^xsd:date .
 
 person:P0450000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1827-11-07" ;
     :has_date_earliest "1827-11-07"^^xsd:date ;
     :has_date_latest "1827-11-07"^^xsd:date .
 
@@ -11897,6 +12047,7 @@ person:P0460000
 
 person:P0460000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1762-05-01" ;
     :has_date_earliest "1762-05-01"^^xsd:date ;
     :has_date_latest "1762-05-01"^^xsd:date .
 
@@ -11906,6 +12057,7 @@ person:P0460000_citation_1
 
 person:P0460000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1821-02-19" ;
     :has_date_earliest "1821-02-19"^^xsd:date ;
     :has_date_latest "1821-02-19"^^xsd:date .
 
@@ -11934,11 +12086,13 @@ person:P0470000
 
 person:P0470000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1761-03-03" ;
     :has_date_earliest "1761-03-03"^^xsd:date ;
     :has_date_latest "1761-03-03"^^xsd:date .
 
 person:P0470000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1836-11-05" ;
     :has_date_earliest "1836-11-05"^^xsd:date ;
     :has_date_latest "1836-11-05"^^xsd:date .
 
@@ -11983,6 +12137,7 @@ person:P0490000
 
 person:P0490000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1907" ;
     :has_date_earliest "1907-01-01"^^xsd:date ;
     :has_date_latest "1907-12-31"^^xsd:date .
 
@@ -12002,11 +12157,13 @@ person:P0500000
 
 person:P0500000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1827-12-29" ;
     :has_date_earliest "1827-12-29"^^xsd:date ;
     :has_date_latest "1827-12-29"^^xsd:date .
 
 person:P0500000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1891-11-13" ;
     :has_date_earliest "1891-11-13"^^xsd:date ;
     :has_date_latest "1891-11-13"^^xsd:date .
 
@@ -12030,11 +12187,13 @@ person:P0510000
 
 person:P0510000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1823-04-23" ;
     :has_date_earliest "1823-04-23"^^xsd:date ;
     :has_date_latest "1823-04-23"^^xsd:date .
 
 person:P0510000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1887-11-22" ;
     :has_date_earliest "1887-11-22"^^xsd:date ;
     :has_date_latest "1887-11-22"^^xsd:date .
 
@@ -12059,11 +12218,13 @@ person:P0520000
 
 person:P0520000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1820-08-30" ;
     :has_date_earliest "1820-08-30"^^xsd:date ;
     :has_date_latest "1820-08-30"^^xsd:date .
 
 person:P0520000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1883-10-15" ;
     :has_date_earliest "1883-10-15"^^xsd:date ;
     :has_date_latest "1883-10-15"^^xsd:date .
 
@@ -12088,6 +12249,7 @@ person:P0530000
 
 person:P0530000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1857-10-23" ;
     :has_date_earliest "1857-10-23"^^xsd:date ;
     :has_date_latest "1857-10-23"^^xsd:date .
 
@@ -12125,6 +12287,7 @@ person:P0535000
 
 person:P0535000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1819-04-01" ;
     :has_date_earliest "1819-04-01"^^xsd:date ;
     :has_date_latest "1819-04-01"^^xsd:date ;
     :has_place place:L0350000 .
@@ -12139,6 +12302,7 @@ person:P0535000_citation_2
 
 person:P0535000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1866-01-05" ;
     :has_date_earliest "1866-01-05"^^xsd:date ;
     :has_date_latest "1866-01-05"^^xsd:date .
 
@@ -12153,6 +12317,7 @@ person:P0535000_name_1
 
 person:P0535000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1832" ;
     :has_begin_earliest "1832-01-01"^^xsd:date ;
     :has_end_latest "1832-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect ;
@@ -12161,6 +12326,8 @@ person:P0535000_place_of_effect_1
 
 person:P0535000_place_of_effect_2
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1833" ,
+        "1839" ;
     :has_begin_earliest "1833-01-01"^^xsd:date ;
     :has_begin_latest "1833-12-31"^^xsd:date ;
     :has_end_earliest "1839-01-01"^^xsd:date ;
@@ -12171,6 +12338,7 @@ person:P0535000_place_of_effect_2
 
 person:P0535000_place_of_effect_3
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1839" ;
     :has_begin_earliest "1839-01-01"^^xsd:date ;
     :has_end_latest "1839-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect ;
@@ -12179,6 +12347,8 @@ person:P0535000_place_of_effect_3
 
 person:P0535000_place_of_effect_4
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1841" ,
+        "1842" ;
     :has_begin_earliest "1841-01-01"^^xsd:date ;
     :has_begin_latest "1841-12-31"^^xsd:date ;
     :has_end_earliest "1842-01-01"^^xsd:date ;
@@ -12189,6 +12359,8 @@ person:P0535000_place_of_effect_4
 
 person:P0535000_place_of_effect_5
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1842" ,
+        "1846" ;
     :has_begin_earliest "1842-01-01"^^xsd:date ;
     :has_begin_latest "1842-12-31"^^xsd:date ;
     :has_end_earliest "1846-01-01"^^xsd:date ;
@@ -12199,6 +12371,7 @@ person:P0535000_place_of_effect_5
 
 person:P0535000_place_of_effect_6
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1846" ;
     :has_begin_earliest "1846-01-01"^^xsd:date ;
     :has_end_latest "1846-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect ;
@@ -12218,11 +12391,13 @@ person:P0540000
 
 person:P0540000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1740-07-14" ;
     :has_date_earliest "1740-07-14"^^xsd:date ;
     :has_date_latest "1740-07-14"^^xsd:date .
 
 person:P0540000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1792-12-15" ;
     :has_date_earliest "1792-12-15"^^xsd:date ;
     :has_date_latest "1792-12-15"^^xsd:date .
 
@@ -12245,11 +12420,13 @@ person:P0545000
 
 person:P0545000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1844" ;
     :has_date_earliest "1844-01-01"^^xsd:date ;
     :has_date_latest "1844-12-31"^^xsd:date .
 
 person:P0545000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1889-10-08" ;
     :has_date_earliest "1889-10-08"^^xsd:date ;
     :has_date_latest "1889-10-08"^^xsd:date ;
     :has_place place:L1300000 .
@@ -12269,11 +12446,13 @@ person:P0550000
 
 person:P0550000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1788-01-30" ;
     :has_date_earliest "1788-01-30"^^xsd:date ;
     :has_date_latest "1788-01-30"^^xsd:date .
 
 person:P0550000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1862-09-22" ;
     :has_date_earliest "1862-09-22"^^xsd:date ;
     :has_date_latest "1862-09-22"^^xsd:date .
 
@@ -12295,11 +12474,13 @@ person:P0555000
 
 person:P0555000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1795" ;
     :has_date_earliest "1795-01-01"^^xsd:date ;
     :has_date_latest "1795-12-31"^^xsd:date .
 
 person:P0555000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1880" ;
     :has_date_earliest "1880-01-01"^^xsd:date ;
     :has_date_latest "1880-12-31"^^xsd:date .
 
@@ -12318,11 +12499,13 @@ person:P0560000
 
 person:P0560000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1773-06-13" ;
     :has_date_earliest "1773-06-13"^^xsd:date ;
     :has_date_latest "1773-06-13"^^xsd:date .
 
 person:P0560000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1846-11-02" ;
     :has_date_earliest "1846-11-02"^^xsd:date ;
     :has_date_latest "1846-11-02"^^xsd:date .
 
@@ -12346,11 +12529,13 @@ person:P0565000
 
 person:P0565000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1832-01-12" ;
     :has_date_earliest "1832-01-12"^^xsd:date ;
     :has_date_latest "1832-01-12"^^xsd:date .
 
 person:P0565000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1894-11-20" ;
     :has_date_earliest "1894-11-20"^^xsd:date ;
     :has_date_latest "1894-11-20"^^xsd:date .
 
@@ -12380,6 +12565,7 @@ person:P0570000
 
 person:P0570000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1840-06-24" ;
     :has_date_earliest "1840-06-24"^^xsd:date ;
     :has_date_latest "1840-06-24"^^xsd:date .
 
@@ -12389,6 +12575,7 @@ person:P0570000_citation_1
 
 person:P0570000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1896-02-04" ;
     :has_date_earliest "1896-02-04"^^xsd:date ;
     :has_date_latest "1896-02-04"^^xsd:date .
 
@@ -12417,11 +12604,13 @@ person:P0580000
 
 person:P0580000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1749-11-08" ;
     :has_date_earliest "1749-11-08"^^xsd:date ;
     :has_date_latest "1749-11-08"^^xsd:date .
 
 person:P0580000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1814-02-17" ;
     :has_date_earliest "1814-02-17"^^xsd:date ;
     :has_date_latest "1814-02-17"^^xsd:date .
 
@@ -12451,6 +12640,7 @@ person:P0600000
 
 person:P0600000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1827-09-06" ;
     :has_date_earliest "1827-09-06"^^xsd:date ;
     :has_date_latest "1827-09-06"^^xsd:date .
 
@@ -12470,11 +12660,13 @@ person:P0610000
 
 person:P0610000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1798-11-20" ;
     :has_date_earliest "1798-11-20"^^xsd:date ;
     :has_date_latest "1798-11-20"^^xsd:date .
 
 person:P0610000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1879-12-28" ;
     :has_date_earliest "1879-12-28"^^xsd:date ;
     :has_date_latest "1879-12-28"^^xsd:date ;
     :has_place place:L1120000 .
@@ -12502,6 +12694,7 @@ person:P0615000
 
 person:P0615000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1813-12-30" ;
     :has_date_earliest "1813-12-30"^^xsd:date ;
     :has_date_latest "1813-12-30"^^xsd:date ;
     :has_place place:L0951000 .
@@ -12512,6 +12705,7 @@ person:P0615000_citation_1
 
 person:P0615000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1894-12-12" ;
     :has_date_earliest "1894-12-12"^^xsd:date ;
     :has_date_latest "1894-12-12"^^xsd:date .
 
@@ -12553,6 +12747,7 @@ person:P0620000
 
 person:P0620000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1724-06-23" ;
     :has_date_earliest "1724-06-23"^^xsd:date ;
     :has_date_latest "1724-06-23"^^xsd:date ;
     :has_place place:L2455000 .
@@ -12567,6 +12762,7 @@ person:P0620000_citation_2
 
 person:P0620000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1796-04-16" ;
     :has_date_earliest "1796-04-16"^^xsd:date ;
     :has_date_latest "1796-04-16"^^xsd:date ;
     :has_place place:L1120000 .
@@ -12587,6 +12783,8 @@ person:P0620000_name_1
 
 person:P0620000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1758" ,
+        "1762" ;
     :has_begin_earliest "1758-01-01"^^xsd:date ;
     :has_begin_latest "1758-12-31"^^xsd:date ;
     :has_end_earliest "1762-01-01"^^xsd:date ;
@@ -12597,6 +12795,8 @@ person:P0620000_place_of_effect_1
 
 person:P0620000_place_of_effect_2
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1763" ,
+        "1764" ;
     :has_begin_earliest "1763-01-01"^^xsd:date ;
     :has_begin_latest "1763-12-31"^^xsd:date ;
     :has_end_earliest "1764-01-01"^^xsd:date ;
@@ -12605,12 +12805,15 @@ person:P0620000_place_of_effect_2
 
 person:P0620000_place_of_effect_3
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1764" ;
     :has_begin_earliest "1764-01-01"^^xsd:date ;
     :has_end_latest "1764-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect .
 
 person:P0620000_place_of_effect_4
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1771" ,
+        "1777" ;
     :has_begin_earliest "1771-01-01"^^xsd:date ;
     :has_begin_latest "1771-12-31"^^xsd:date ;
     :has_end_earliest "1777-01-01"^^xsd:date ;
@@ -12621,6 +12824,8 @@ person:P0620000_place_of_effect_4
 
 person:P0620000_place_of_effect_5
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1777" ,
+        "1778" ;
     :has_begin_earliest "1777-01-01"^^xsd:date ;
     :has_begin_latest "1777-12-31"^^xsd:date ;
     :has_end_earliest "1778-01-01"^^xsd:date ;
@@ -12629,6 +12834,7 @@ person:P0620000_place_of_effect_5
 
 person:P0620000_place_of_effect_6
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1778" ;
     :has_begin_earliest "1778-01-01"^^xsd:date ;
     :has_begin_latest "1778-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect ;
@@ -12643,6 +12849,8 @@ person:P0620000_place_of_effect_7
 
 person:P0620000_place_of_effect_8
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1784" ,
+        "1796" ;
     :has_begin_earliest "1784-01-01"^^xsd:date ;
     :has_begin_latest "1784-12-31"^^xsd:date ;
     :has_end_earliest "1796-01-01"^^xsd:date ;
@@ -12659,11 +12867,13 @@ person:P0630000
 
 person:P0630000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1743" ;
     :has_date_earliest "1743-01-01"^^xsd:date ;
     :has_date_latest "1743-12-31"^^xsd:date .
 
 person:P0630000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1823" ;
     :has_date_earliest "1823-01-01"^^xsd:date ;
     :has_date_latest "1823-12-31"^^xsd:date .
 
@@ -12686,6 +12896,7 @@ person:P0640000
 
 person:P0640000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1846" ;
     :has_date_earliest "1846-01-01"^^xsd:date ;
     :has_date_latest "1846-12-31"^^xsd:date .
 
@@ -12695,6 +12906,7 @@ person:P0640000_citation_1
 
 person:P0640000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1917" ;
     :has_date_earliest "1917-01-01"^^xsd:date ;
     :has_date_latest "1917-12-31"^^xsd:date .
 
@@ -12728,6 +12940,7 @@ person:P0650000
 
 person:P0650000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1844" ;
     :has_date_earliest "1844-01-01"^^xsd:date ;
     :has_date_latest "1844-12-31"^^xsd:date .
 
@@ -12777,6 +12990,7 @@ person:P0660000
 
 person:P0660000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1792-02-11" ;
     :has_date_earliest "1792-02-11"^^xsd:date ;
     :has_date_latest "1792-02-11"^^xsd:date ;
     :has_place place:L1101600 .
@@ -12791,6 +13005,7 @@ person:P0660000_citation_2
 
 person:P0660000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1864-04-15" ;
     :has_date_earliest "1864-04-15"^^xsd:date ;
     :has_date_latest "1864-04-15"^^xsd:date ;
     :has_place place:L2250000 .
@@ -12824,6 +13039,7 @@ person:P0670000
 
 person:P0670000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1831-08-14" ;
     :has_date_earliest "1831-08-14"^^xsd:date ;
     :has_date_latest "1831-08-14"^^xsd:date ;
     :has_place place:L0305000 .
@@ -12834,6 +13050,7 @@ person:P0670000_citation_1
 
 person:P0670000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1918-02-10" ;
     :has_date_earliest "1918-02-10"^^xsd:date ;
     :has_date_latest "1918-02-10"^^xsd:date ;
     :has_place place:L1120000 .
@@ -12866,6 +13083,7 @@ person:P0680000
 
 person:P0680000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1873-08-09" ;
     :has_date_earliest "1873-08-09"^^xsd:date ;
     :has_date_latest "1873-08-09"^^xsd:date ;
     :has_place place:L0700000 .
@@ -12888,6 +13106,7 @@ person:P0680000_citation_4
 
 person:P0680000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1949-02-18" ;
     :has_date_earliest "1949-02-18"^^xsd:date ;
     :has_date_latest "1949-02-18"^^xsd:date ;
     :has_place place:L2000000 .
@@ -12921,6 +13140,7 @@ person:P0690000
 
 person:P0690000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1834-05-27" ;
     :has_date_earliest "1834-05-27"^^xsd:date ;
     :has_date_latest "1834-05-27"^^xsd:date .
 
@@ -12930,6 +13150,7 @@ person:P0690000_citation_1
 
 person:P0690000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1905" ;
     :has_date_earliest "1905-01-01"^^xsd:date ;
     :has_date_latest "1905-12-31"^^xsd:date .
 
@@ -12964,6 +13185,7 @@ person:P0700000
 
 person:P0700000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1825-02-16" ;
     :has_date_earliest "1825-02-16"^^xsd:date ;
     :has_date_latest "1825-02-16"^^xsd:date .
 
@@ -12977,6 +13199,7 @@ person:P0700000_citation_2
 
 person:P0700000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "2796?" ;
     :has_date_earliest "2796-01-01"^^xsd:date ;
     :has_date_latest "2796-12-31"^^xsd:date .
 
@@ -13009,6 +13232,7 @@ person:P0710000
 
 person:P0710000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1770-01-01" ;
     :has_date_earliest "1770-01-01"^^xsd:date ;
     :has_date_latest "1770-01-01"^^xsd:date .
 
@@ -13018,6 +13242,7 @@ person:P0710000_citation_1
 
 person:P0710000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1819-02-06" ;
     :has_date_earliest "1819-02-06"^^xsd:date ;
     :has_date_latest "1819-02-06"^^xsd:date .
 
@@ -13046,11 +13271,13 @@ person:P0720000
 
 person:P0720000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1759-04-20" ;
     :has_date_earliest "1759-04-20"^^xsd:date ;
     :has_date_latest "1759-04-20"^^xsd:date .
 
 person:P0720000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1797-08-18" ;
     :has_date_earliest "1797-08-18"^^xsd:date ;
     :has_date_latest "1797-08-18"^^xsd:date .
 
@@ -13077,11 +13304,13 @@ person:P0730000
 
 person:P0730000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1834-03-09" ;
     :has_date_earliest "1834-03-09"^^xsd:date ;
     :has_date_latest "1834-03-09"^^xsd:date .
 
 person:P0730000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1878-05-16" ;
     :has_date_earliest "1878-05-16"^^xsd:date ;
     :has_date_latest "1878-05-16"^^xsd:date ;
     :has_place place:L1120000 .
@@ -13139,11 +13368,13 @@ person:P0740000
 
 person:P0740000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1820-05-15" ;
     :has_date_earliest "1820-05-15"^^xsd:date ;
     :has_date_latest "1820-05-15"^^xsd:date .
 
 person:P0740000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1894-05-21" ;
     :has_date_earliest "1894-05-21"^^xsd:date ;
     :has_date_latest "1894-05-21"^^xsd:date .
 
@@ -13186,6 +13417,7 @@ person:P0760000
 
 person:P0760000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1713" ;
     :has_date_earliest "1713-01-01"^^xsd:date ;
     :has_date_latest "1713-12-31"^^xsd:date .
 
@@ -13195,6 +13427,7 @@ person:P0760000_citation_1
 
 person:P0760000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1801" ;
     :has_date_earliest "1801-01-01"^^xsd:date ;
     :has_date_latest "1801-12-31"^^xsd:date .
 
@@ -13221,11 +13454,13 @@ person:P0770000
 
 person:P0770000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1761" ;
     :has_date_earliest "1761-01-01"^^xsd:date ;
     :has_date_latest "1761-12-31"^^xsd:date .
 
 person:P0770000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1813" ;
     :has_date_earliest "1813-01-01"^^xsd:date ;
     :has_date_latest "1813-12-31"^^xsd:date .
 
@@ -13243,6 +13478,7 @@ person:P0780000
 
 person:P0780000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1795" ;
     :has_date_earliest "1795-01-01"^^xsd:date ;
     :has_date_latest "1795-12-31"^^xsd:date .
 
@@ -13252,6 +13488,7 @@ person:P0780000_citation_1
 
 person:P0780000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1849" ;
     :has_date_earliest "1849-01-01"^^xsd:date ;
     :has_date_latest "1849-12-31"^^xsd:date .
 
@@ -13270,6 +13507,7 @@ person:P0790000
 
 person:P0790000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1806" ;
     :has_date_earliest "1806-01-01"^^xsd:date ;
     :has_date_latest "1806-12-31"^^xsd:date .
 
@@ -13283,6 +13521,7 @@ person:P0790000_citation_2
 
 person:P0790000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1870" ;
     :has_date_earliest "1870-01-01"^^xsd:date ;
     :has_date_latest "1870-12-31"^^xsd:date .
 
@@ -13306,6 +13545,7 @@ person:P0800000
 
 person:P0800000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1762-09-13" ;
     :has_date_earliest "1762-09-13"^^xsd:date ;
     :has_date_latest "1762-09-13"^^xsd:date ;
     :has_place place:L1500000 .
@@ -13316,6 +13556,7 @@ person:P0800000_citation_1
 
 person:P0800000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1842-06-07" ;
     :has_date_earliest "1842-06-07"^^xsd:date ;
     :has_date_latest "1842-06-07"^^xsd:date ;
     :has_place place:L1120000 .
@@ -13344,6 +13585,7 @@ person:P0810000
 
 person:P0810000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1787" ;
     :has_date_earliest "1787-01-01"^^xsd:date ;
     :has_date_latest "1787-12-31"^^xsd:date .
 
@@ -13384,6 +13626,7 @@ person:P0820000
 
 person:P0820000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1817-05-17" ;
     :has_date_earliest "1817-05-17"^^xsd:date ;
     :has_date_latest "1817-05-17"^^xsd:date .
 
@@ -13421,6 +13664,7 @@ person:P0820000_citation_8
 
 person:P0820000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1883-09-24" ;
     :has_date_earliest "1883-09-24"^^xsd:date ;
     :has_date_latest "1883-09-24"^^xsd:date ;
     :has_place place:L1120000 .
@@ -13449,6 +13693,7 @@ person:P0830000
 
 person:P0830000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1745" ;
     :has_date_earliest "1745-01-01"^^xsd:date ;
     :has_date_latest "1745-12-31"^^xsd:date .
 
@@ -13458,6 +13703,7 @@ person:P0830000_citation_1
 
 person:P0830000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1832" ;
     :has_date_earliest "1832-01-01"^^xsd:date ;
     :has_date_latest "1832-12-31"^^xsd:date .
 
@@ -13481,12 +13727,14 @@ person:P0835000
 
 person:P0835000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1817-05-15" ;
     :has_date_earliest "1817-05-15"^^xsd:date ;
     :has_date_latest "1817-05-15"^^xsd:date ;
     :has_place place:L0810000 .
 
 person:P0835000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1899-05-03" ;
     :has_date_earliest "1899-05-03"^^xsd:date ;
     :has_date_latest "1899-05-03"^^xsd:date ;
     :has_place place:L1120000 .
@@ -13507,6 +13755,8 @@ person:P0835000_name_1
 
 person:P0835000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1874" ,
+        "1876" ;
     :has_begin_earliest "1874-01-01"^^xsd:date ;
     :has_begin_latest "1874-12-31"^^xsd:date ;
     :has_end_earliest "1876-01-01"^^xsd:date ;
@@ -13526,11 +13776,13 @@ person:P0840000
 
 person:P0840000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1812-04-17" ;
     :has_date_earliest "1812-04-17"^^xsd:date ;
     :has_date_latest "1812-04-17"^^xsd:date .
 
 person:P0840000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1895-09-18" ;
     :has_date_earliest "1895-09-18"^^xsd:date ;
     :has_date_latest "1895-09-18"^^xsd:date .
 
@@ -13561,11 +13813,13 @@ person:P0850000
 
 person:P0850000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1766" ;
     :has_date_earliest "1766-01-01"^^xsd:date ;
     :has_date_latest "1766-12-31"^^xsd:date .
 
 person:P0850000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1821" ;
     :has_date_earliest "1821-01-01"^^xsd:date ;
     :has_date_latest "1821-12-31"^^xsd:date .
 
@@ -13597,11 +13851,13 @@ person:P0860000
 
 person:P0860000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1814-02-27" ;
     :has_date_earliest "1814-02-27"^^xsd:date ;
     :has_date_latest "1814-02-27"^^xsd:date .
 
 person:P0860000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1886-02-08" ;
     :has_date_earliest "1886-02-08"^^xsd:date ;
     :has_date_latest "1886-02-08"^^xsd:date .
 
@@ -13625,11 +13881,13 @@ person:P0864000
 
 person:P0864000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1834" ;
     :has_date_earliest "1834-01-01"^^xsd:date ;
     :has_date_latest "1834-12-31"^^xsd:date .
 
 person:P0864000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1918" ;
     :has_date_earliest "1918-01-01"^^xsd:date ;
     :has_date_latest "1918-12-31"^^xsd:date .
 
@@ -13657,6 +13915,7 @@ person:P0865000
 
 person:P0865000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1801-12-15" ;
     :has_date_earliest "1801-12-15"^^xsd:date ;
     :has_date_latest "1801-12-15"^^xsd:date ;
     :has_place place:L0550000 .
@@ -13667,6 +13926,7 @@ person:P0865000_citation_1
 
 person:P0865000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1862-10-19" ;
     :has_date_earliest "1862-10-19"^^xsd:date ;
     :has_date_latest "1862-10-19"^^xsd:date ;
     :has_place place:L1600000 .
@@ -13696,11 +13956,13 @@ person:P0866000
 
 person:P0866000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1793" ;
     :has_date_earliest "1793-01-01"^^xsd:date ;
     :has_date_latest "1793-12-31"^^xsd:date .
 
 person:P0866000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1873" ;
     :has_date_earliest "1873-01-01"^^xsd:date ;
     :has_date_latest "1873-12-31"^^xsd:date .
 
@@ -13762,6 +14024,7 @@ person:P0880000
 
 person:P0880000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1756-02-06" ;
     :has_date_earliest "1756-02-06"^^xsd:date ;
     :has_date_latest "1756-02-06"^^xsd:date ;
     :has_place place:L2266000 .
@@ -13776,6 +14039,7 @@ person:P0880000_citation_2
 
 person:P0880000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1844-06-03" ;
     :has_date_earliest "1844-06-03"^^xsd:date ;
     :has_date_latest "1844-06-03"^^xsd:date ;
     :has_place place:L2251000 .
@@ -13809,12 +14073,14 @@ person:P0890000
 
 person:P0890000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1803-09-04" ;
     :has_date_earliest "1803-09-04"^^xsd:date ;
     :has_date_latest "1803-09-04"^^xsd:date ;
     :has_place place:L2200000 .
 
 person:P0890000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1850-05-24" ;
     :has_date_earliest "1850-05-24"^^xsd:date ;
     :has_date_latest "1850-05-24"^^xsd:date ;
     :has_place place:L0400000 .
@@ -13844,11 +14110,13 @@ person:P0900000
 
 person:P0900000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1790-02-14" ;
     :has_date_earliest "1790-02-14"^^xsd:date ;
     :has_date_latest "1790-02-14"^^xsd:date .
 
 person:P0900000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1863-06-17" ;
     :has_date_earliest "1863-06-17"^^xsd:date ;
     :has_date_latest "1863-06-17"^^xsd:date .
 
@@ -13876,12 +14144,14 @@ person:P0910000
 
 person:P0910000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1810-07-02" ;
     :has_date_earliest "1810-07-02"^^xsd:date ;
     :has_date_latest "1810-07-02"^^xsd:date ;
     :has_place place:L2250000 .
 
 person:P0910000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1860-12-28" ;
     :has_date_earliest "1860-12-28"^^xsd:date ;
     :has_date_latest "1860-12-28"^^xsd:date ;
     :has_place place:L1101500 .
@@ -13911,11 +14181,13 @@ person:P0920000
 
 person:P0920000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1774-10-16" ;
     :has_date_earliest "1774-10-16"^^xsd:date ;
     :has_date_latest "1774-10-16"^^xsd:date .
 
 person:P0920000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1840-12-13" ;
     :has_date_earliest "1840-12-13"^^xsd:date ;
     :has_date_latest "1840-12-13"^^xsd:date .
 
@@ -13937,11 +14209,13 @@ person:P0930000
 
 person:P0930000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1869-04-02" ;
     :has_date_earliest "1869-04-02"^^xsd:date ;
     :has_date_latest "1869-04-02"^^xsd:date .
 
 person:P0930000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "6789?" ;
     :has_date_earliest "6789-01-01"^^xsd:date ;
     :has_date_latest "6789-12-31"^^xsd:date .
 
@@ -13959,6 +14233,7 @@ person:P0940000
 
 person:P0940000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1882-06-03" ;
     :has_date_earliest "1882-06-03"^^xsd:date ;
     :has_date_latest "1882-06-03"^^xsd:date .
 
@@ -13982,6 +14257,7 @@ person:P0950000
 
 person:P0950000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1872-11-24" ;
     :has_date_earliest "1872-11-24"^^xsd:date ;
     :has_date_latest "1872-11-24"^^xsd:date .
 
@@ -14021,11 +14297,13 @@ person:P0970000
 
 person:P0970000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1928" ;
     :has_date_earliest "1928-01-01"^^xsd:date ;
     :has_date_latest "1928-12-31"^^xsd:date .
 
 person:P0970000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1971" ;
     :has_date_earliest "1971-01-01"^^xsd:date ;
     :has_date_latest "1971-12-31"^^xsd:date .
 
@@ -14050,6 +14328,7 @@ person:P0980000
 
 person:P0980000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1756-09-07" ;
     :has_date_earliest "1756-09-07"^^xsd:date ;
     :has_date_latest "1756-09-07"^^xsd:date .
 
@@ -14063,6 +14342,7 @@ person:P0980000_citation_2
 
 person:P0980000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1824-02-02" ;
     :has_date_earliest "1824-02-02"^^xsd:date ;
     :has_date_latest "1824-02-02"^^xsd:date .
 
@@ -14110,12 +14390,14 @@ person:P1000000
 
 person:P1000000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1804-06-12" ;
     :has_date_earliest "1804-06-12"^^xsd:date ;
     :has_date_latest "1804-06-12"^^xsd:date ;
     :has_place place:L2360000 .
 
 person:P1000000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1863-12-31" ;
     :has_date_earliest "1863-12-31"^^xsd:date ;
     :has_date_latest "1863-12-31"^^xsd:date ;
     :has_place place:L1200000 .
@@ -14136,12 +14418,14 @@ person:P1000000_name_1
 
 person:P1000000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1826" ;
     :has_begin_earliest "1826-01-01"^^xsd:date ;
     :has_end_latest "1826-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect .
 
 person:P1000000_place_of_effect_2
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1847" ;
     :has_begin_earliest "1847-01-01"^^xsd:date ;
     :has_end_latest "1847-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect ;
@@ -14160,11 +14444,13 @@ person:P1010000
 
 person:P1010000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1815-05-15" ;
     :has_date_earliest "1815-05-15"^^xsd:date ;
     :has_date_latest "1815-05-15"^^xsd:date .
 
 person:P1010000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1890-01-08" ;
     :has_date_earliest "1890-01-08"^^xsd:date ;
     :has_date_latest "1890-01-08"^^xsd:date .
 
@@ -14185,6 +14471,7 @@ person:P1020000
 
 person:P1020000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1845-12-27" ;
     :has_date_earliest "1845-12-27"^^xsd:date ;
     :has_date_latest "1845-12-27"^^xsd:date .
 
@@ -14206,11 +14493,13 @@ person:P1030000
 
 person:P1030000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1802-02-28" ;
     :has_date_earliest "1802-02-28"^^xsd:date ;
     :has_date_latest "1802-02-28"^^xsd:date .
 
 person:P1030000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1882-08-12" ;
     :has_date_earliest "1882-08-12"^^xsd:date ;
     :has_date_latest "1882-08-12"^^xsd:date .
 
@@ -14280,11 +14569,13 @@ person:P1036000
 
 person:P1036000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1801" ;
     :has_date_earliest "1801-01-01"^^xsd:date ;
     :has_date_latest "1801-12-31"^^xsd:date .
 
 person:P1036000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1875" ;
     :has_date_earliest "1875-01-01"^^xsd:date ;
     :has_date_latest "1875-12-31"^^xsd:date .
 
@@ -14334,11 +14625,13 @@ person:P1040000
 
 person:P1040000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1731" ;
     :has_date_earliest "1731-01-01"^^xsd:date ;
     :has_date_latest "1731-12-31"^^xsd:date .
 
 person:P1040000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1784" ;
     :has_date_earliest "1784-01-01"^^xsd:date ;
     :has_date_latest "1784-12-31"^^xsd:date .
 
@@ -14362,12 +14655,14 @@ person:P1044000
 
 person:P1044000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1841-08-28" ;
     :has_date_earliest "1841-08-28"^^xsd:date ;
     :has_date_latest "1841-08-28"^^xsd:date ;
     :has_place place:L0315000 .
 
 person:P1044000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1922-11-06" ;
     :has_date_earliest "1922-11-06"^^xsd:date ;
     :has_date_latest "1922-11-06"^^xsd:date ;
     :has_place place:L2270000 .
@@ -14413,6 +14708,7 @@ person:P1050000
 
 person:P1050000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1786-05-04" ;
     :has_date_earliest "1786-05-04"^^xsd:date ;
     :has_date_latest "1786-05-04"^^xsd:date .
 
@@ -14422,6 +14718,7 @@ person:P1050000_citation_1
 
 person:P1050000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1856-03-08" ;
     :has_date_earliest "1856-03-08"^^xsd:date ;
     :has_date_latest "1856-03-08"^^xsd:date .
 
@@ -14450,11 +14747,13 @@ person:P1060000
 
 person:P1060000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1764" ;
     :has_date_earliest "1764-01-01"^^xsd:date ;
     :has_date_latest "1764-12-31"^^xsd:date .
 
 person:P1060000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1797" ;
     :has_date_earliest "1797-01-01"^^xsd:date ;
     :has_date_latest "1797-12-31"^^xsd:date .
 
@@ -14483,6 +14782,7 @@ person:P1070000
 
 person:P1070000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1861-10-17" ;
     :has_date_earliest "1861-10-17"^^xsd:date ;
     :has_date_latest "1861-10-17"^^xsd:date .
 
@@ -14504,6 +14804,7 @@ person:P1070000_citation_4
 
 person:P1070000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1934-10-23" ;
     :has_date_earliest "1934-10-23"^^xsd:date ;
     :has_date_latest "1934-10-23"^^xsd:date .
 
@@ -14529,12 +14830,14 @@ person:P1080000
 
 person:P1080000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1815-11-05" ;
     :has_date_earliest "1815-11-05"^^xsd:date ;
     :has_date_latest "1815-11-05"^^xsd:date ;
     :has_place place:L1000000 .
 
 person:P1080000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1885-03-07" ;
     :has_date_earliest "1885-03-07"^^xsd:date ;
     :has_date_latest "1885-03-07"^^xsd:date .
 
@@ -14564,6 +14867,7 @@ person:P1090000
 
 person:P1090000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1857" ;
     :has_date_earliest "1857-01-01"^^xsd:date ;
     :has_date_latest "1857-12-31"^^xsd:date .
 
@@ -14573,6 +14877,7 @@ person:P1090000_citation_1
 
 person:P1090000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1891" ;
     :has_date_earliest "1891-01-01"^^xsd:date ;
     :has_date_latest "1891-12-31"^^xsd:date .
 
@@ -14638,11 +14943,13 @@ person:P1100000
 
 person:P1100000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1824-11-25" ;
     :has_date_earliest "1824-11-25"^^xsd:date ;
     :has_date_latest "1824-11-25"^^xsd:date .
 
 person:P1100000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1890-01-17" ;
     :has_date_earliest "1890-01-17"^^xsd:date ;
     :has_date_latest "1890-01-17"^^xsd:date ;
     :has_place place:L1500000 .
@@ -14721,11 +15028,13 @@ person:P1145000
 
 person:P1145000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1785-11-11" ;
     :has_date_earliest "1785-11-11"^^xsd:date ;
     :has_date_latest "1785-11-11"^^xsd:date .
 
 person:P1145000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1862" ;
     :has_date_earliest "1862-01-01"^^xsd:date ;
     :has_date_latest "1862-12-31"^^xsd:date .
 
@@ -14757,6 +15066,7 @@ person:P1150000
 
 person:P1150000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1817-08-21" ;
     :has_date_earliest "1817-08-21"^^xsd:date ;
     :has_date_latest "1817-08-21"^^xsd:date .
 
@@ -14770,6 +15080,7 @@ person:P1150000_citation_2
 
 person:P1150000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1875-03-30" ;
     :has_date_earliest "1875-03-30"^^xsd:date ;
     :has_date_latest "1875-03-30"^^xsd:date ;
     :has_place place:L1500000 .
@@ -14790,6 +15101,8 @@ person:P1150000_name_1
 
 person:P1150000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1832" ,
+        "1844" ;
     :has_begin_earliest "1832-01-01"^^xsd:date ;
     :has_begin_latest "1832-12-31"^^xsd:date ;
     :has_end_earliest "1844-01-01"^^xsd:date ;
@@ -14799,6 +15112,8 @@ person:P1150000_place_of_effect_1
 
 person:P1150000_place_of_effect_2
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1844" ,
+        "1849" ;
     :has_begin_earliest "1844-01-01"^^xsd:date ;
     :has_begin_latest "1844-12-31"^^xsd:date ;
     :has_end_earliest "1849-01-01"^^xsd:date ;
@@ -14809,6 +15124,8 @@ person:P1150000_place_of_effect_2
 
 person:P1150000_place_of_effect_3
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1861" ,
+        "1869" ;
     :has_begin_earliest "1861-01-01"^^xsd:date ;
     :has_begin_latest "1861-12-31"^^xsd:date ;
     :has_end_earliest "1869-01-01"^^xsd:date ;
@@ -14819,6 +15136,8 @@ person:P1150000_place_of_effect_3
 
 person:P1150000_place_of_effect_4
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1869" ,
+        "1875" ;
     :has_begin_earliest "1869-01-01"^^xsd:date ;
     :has_begin_latest "1869-12-31"^^xsd:date ;
     :has_end_earliest "1875-01-01"^^xsd:date ;
@@ -14851,11 +15170,13 @@ person:P1180000
 
 person:P1180000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1831-10-28" ;
     :has_date_earliest "1831-10-28"^^xsd:date ;
     :has_date_latest "1831-10-28"^^xsd:date .
 
 person:P1180000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1888-11-21" ;
     :has_date_earliest "1888-11-21"^^xsd:date ;
     :has_date_latest "1888-11-21"^^xsd:date .
 
@@ -14886,6 +15207,7 @@ person:P1190000
 
 person:P1190000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1864-11-07" ;
     :has_date_earliest "1864-11-07"^^xsd:date ;
     :has_date_latest "1864-11-07"^^xsd:date .
 
@@ -14926,11 +15248,13 @@ person:P1210000
 
 person:P1210000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1800-06-12" ;
     :has_date_earliest "1800-06-12"^^xsd:date ;
     :has_date_latest "1800-06-12"^^xsd:date .
 
 person:P1210000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1885-01-20" ;
     :has_date_earliest "1885-01-20"^^xsd:date ;
     :has_date_latest "1885-01-20"^^xsd:date .
 
@@ -14957,11 +15281,13 @@ person:P1220000
 
 person:P1220000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1941-01-04" ;
     :has_date_earliest "1941-01-04"^^xsd:date ;
     :has_date_latest "1941-01-04"^^xsd:date .
 
 person:P1220000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "2023-09-13" ;
     :has_date_earliest "2023-09-13"^^xsd:date ;
     :has_date_latest "2023-09-13"^^xsd:date .
 
@@ -14982,11 +15308,13 @@ person:P1225000
 
 person:P1225000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1676-09-18" ;
     :has_date_earliest "1676-09-18"^^xsd:date ;
     :has_date_latest "1676-09-18"^^xsd:date .
 
 person:P1225000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1758-04-14" ;
     :has_date_earliest "1758-04-14"^^xsd:date ;
     :has_date_latest "1758-04-14"^^xsd:date .
 
@@ -15010,11 +15338,13 @@ person:P1230000
 
 person:P1230000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1721-03-08" ;
     :has_date_earliest "1721-03-08"^^xsd:date ;
     :has_date_latest "1721-03-08"^^xsd:date .
 
 person:P1230000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1787-03-09" ;
     :has_date_earliest "1787-03-09"^^xsd:date ;
     :has_date_latest "1787-03-09"^^xsd:date .
 
@@ -15038,11 +15368,13 @@ person:P1240000
 
 person:P1240000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1772-04-27" ;
     :has_date_earliest "1772-04-27"^^xsd:date ;
     :has_date_latest "1772-04-27"^^xsd:date .
 
 person:P1240000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1844-11-01" ;
     :has_date_earliest "1844-11-01"^^xsd:date ;
     :has_date_latest "1844-11-01"^^xsd:date .
 
@@ -15066,6 +15398,7 @@ person:P1250000
 
 person:P1250000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1869-10-01" ;
     :has_date_earliest "1869-10-01"^^xsd:date ;
     :has_date_latest "1869-10-01"^^xsd:date .
 
@@ -15093,6 +15426,7 @@ person:P1260000
 
 person:P1260000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1869-09-13" ;
     :has_date_earliest "1869-09-13"^^xsd:date ;
     :has_date_latest "1869-09-13"^^xsd:date .
 
@@ -15125,12 +15459,14 @@ person:P1270000
 
 person:P1270000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1778-01-13" ;
     :has_date_earliest "1778-01-13"^^xsd:date ;
     :has_date_latest "1778-01-13"^^xsd:date ;
     :has_place place:L1106000 .
 
 person:P1270000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1841-07-29" ;
     :has_date_earliest "1841-07-29"^^xsd:date ;
     :has_date_latest "1841-07-29"^^xsd:date ;
     :has_place place:L1120000 .
@@ -15160,6 +15496,7 @@ person:P1280000
 
 person:P1280000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1715" ;
     :has_date_earliest "1715-01-01"^^xsd:date ;
     :has_date_latest "1715-12-31"^^xsd:date .
 
@@ -15183,11 +15520,13 @@ person:P1290000
 
 person:P1290000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1740" ;
     :has_date_earliest "1740-01-01"^^xsd:date ;
     :has_date_latest "1740-12-31"^^xsd:date .
 
 person:P1290000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1824" ;
     :has_date_earliest "1824-01-01"^^xsd:date ;
     :has_date_latest "1824-12-31"^^xsd:date .
 
@@ -15217,6 +15556,7 @@ person:P1310000_citation_1
 
 person:P1310000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1891" ;
     :has_date_earliest "1891-01-01"^^xsd:date ;
     :has_date_latest "1891-12-31"^^xsd:date .
 
@@ -15249,12 +15589,14 @@ person:P1320000
 
 person:P1320000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1812-03-04" ;
     :has_date_earliest "1812-03-04"^^xsd:date ;
     :has_date_latest "1812-03-04"^^xsd:date ;
     :has_place place:L0500000 .
 
 person:P1320000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1878-05-23" ;
     :has_date_earliest "1878-05-23"^^xsd:date ;
     :has_date_latest "1878-05-23"^^xsd:date ;
     :has_place place:L0400000 .
@@ -15286,12 +15628,14 @@ person:P1330000
 
 person:P1330000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1806-10-11" ;
     :has_date_earliest "1806-10-11"^^xsd:date ;
     :has_date_latest "1806-10-11"^^xsd:date ;
     :has_place place:L2250000 .
 
 person:P1330000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1878-06-19" ;
     :has_date_earliest "1878-06-19"^^xsd:date ;
     :has_date_latest "1878-06-19"^^xsd:date ;
     :has_place place:L0400000 .
@@ -15319,12 +15663,14 @@ person:P1335000
 
 person:P1335000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1793-01-08" ;
     :has_date_earliest "1793-01-08"^^xsd:date ;
     :has_date_latest "1793-01-08"^^xsd:date ;
     :has_place place:L1580000 .
 
 person:P1335000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1879-03-17" ;
     :has_date_earliest "1879-03-17"^^xsd:date ;
     :has_date_latest "1879-03-17"^^xsd:date .
 
@@ -15365,6 +15711,7 @@ person:P1350000
 
 person:P1350000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1717-09-05" ;
     :has_date_earliest "1717-09-05"^^xsd:date ;
     :has_date_latest "1717-09-05"^^xsd:date .
 
@@ -15378,6 +15725,7 @@ person:P1350000_citation_2
 
 person:P1350000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1777-12-30" ;
     :has_date_earliest "1777-12-30"^^xsd:date ;
     :has_date_latest "1777-12-30"^^xsd:date ;
     :has_place place:L2270000 .
@@ -15406,6 +15754,7 @@ person:P1355000
 
 person:P1355000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1817" ;
     :has_date_earliest "1817-01-01"^^xsd:date ;
     :has_date_latest "1817-12-31"^^xsd:date .
 
@@ -15415,6 +15764,7 @@ person:P1355000_citation_1
 
 person:P1355000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1891" ;
     :has_date_earliest "1891-01-01"^^xsd:date ;
     :has_date_latest "1891-12-31"^^xsd:date .
 
@@ -15460,6 +15810,7 @@ person:P1360000
 
 person:P1360000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1864-07-19" ;
     :has_date_earliest "1864-07-19"^^xsd:date ;
     :has_date_latest "1864-07-19"^^xsd:date .
 
@@ -15481,6 +15832,7 @@ person:P1370000
 
 person:P1370000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1817" ;
     :has_date_earliest "1817-01-01"^^xsd:date ;
     :has_date_latest "1817-12-31"^^xsd:date .
 
@@ -15499,11 +15851,13 @@ person:P1380000
 
 person:P1380000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1729-02-19" ;
     :has_date_earliest "1729-02-19"^^xsd:date ;
     :has_date_latest "1729-02-19"^^xsd:date .
 
 person:P1380000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1778-08-26" ;
     :has_date_earliest "1778-08-26"^^xsd:date ;
     :has_date_latest "1778-08-26"^^xsd:date .
 
@@ -15540,6 +15894,7 @@ person:P1390000_citation_2
 
 person:P1390000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1883" ;
     :has_date_earliest "1883-01-01"^^xsd:date ;
     :has_date_latest "1883-12-31"^^xsd:date .
 
@@ -15570,6 +15925,7 @@ person:P1400000
 
 person:P1400000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1812-10-13" ;
     :has_date_earliest "1812-10-13"^^xsd:date ;
     :has_date_latest "1812-10-13"^^xsd:date .
 
@@ -15597,6 +15953,7 @@ person:P1410000
 
 person:P1410000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1854-11-27" ;
     :has_date_earliest "1854-11-27"^^xsd:date ;
     :has_date_latest "1854-11-27"^^xsd:date .
 
@@ -15619,6 +15976,7 @@ person:P1420000
 
 person:P1420000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1848-10-26" ;
     :has_date_earliest "1848-10-26"^^xsd:date ;
     :has_date_latest "1848-10-26"^^xsd:date .
 
@@ -15643,11 +16001,13 @@ person:P1430000
 
 person:P1430000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1768-11-21" ;
     :has_date_earliest "1768-11-21"^^xsd:date ;
     :has_date_latest "1768-11-21"^^xsd:date .
 
 person:P1430000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1834-02-12" ;
     :has_date_earliest "1834-02-12"^^xsd:date ;
     :has_date_latest "1834-02-12"^^xsd:date .
 
@@ -15675,6 +16035,7 @@ person:P1440000
 
 person:P1440000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1738" ;
     :has_date_earliest "1738-01-01"^^xsd:date ;
     :has_date_latest "1738-12-31"^^xsd:date .
 
@@ -15688,6 +16049,7 @@ person:P1440000_citation_2
 
 person:P1440000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1769" ;
     :has_date_earliest "1769-01-01"^^xsd:date ;
     :has_date_latest "1769-12-31"^^xsd:date .
 
@@ -15733,6 +16095,7 @@ person:P1470000
 
 person:P1470000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1822" ;
     :has_date_earliest "1822-01-01"^^xsd:date ;
     :has_date_latest "1822-12-31"^^xsd:date .
 
@@ -15775,6 +16138,7 @@ person:P1480000
 
 person:P1480000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1718-12-26" ;
     :has_date_earliest "1718-12-26"^^xsd:date ;
     :has_date_latest "1718-12-26"^^xsd:date ;
     :has_place place:L0310000 .
@@ -15785,6 +16149,7 @@ person:P1480000_citation_1
 
 person:P1480000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1785-04-03" ;
     :has_date_earliest "1785-04-03"^^xsd:date ;
     :has_date_latest "1785-04-03"^^xsd:date ;
     :has_place place:L0200000 .
@@ -15816,11 +16181,13 @@ person:P1480500
 
 person:P1480500_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1873" ;
     :has_date_earliest "1873-01-01"^^xsd:date ;
     :has_date_latest "1873-12-31"^^xsd:date .
 
 person:P1480500_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1949" ;
     :has_date_earliest "1949-01-01"^^xsd:date ;
     :has_date_latest "1949-12-31"^^xsd:date .
 
@@ -15851,11 +16218,13 @@ person:P1485000
 
 person:P1485000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1739-01-17" ;
     :has_date_earliest "1739-01-17"^^xsd:date ;
     :has_date_latest "1739-01-17"^^xsd:date .
 
 person:P1485000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1810-12-12" ;
     :has_date_earliest "1810-12-12"^^xsd:date ;
     :has_date_latest "1810-12-12"^^xsd:date .
 
@@ -15884,6 +16253,7 @@ person:P1490000
 
 person:P1490000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1844-09-08" ;
     :has_date_earliest "1844-09-08"^^xsd:date ;
     :has_date_latest "1844-09-08"^^xsd:date .
 
@@ -15893,6 +16263,7 @@ person:P1490000_citation_1
 
 person:P1490000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1895-01-04" ;
     :has_date_earliest "1895-01-04"^^xsd:date ;
     :has_date_latest "1895-01-04"^^xsd:date .
 
@@ -15921,11 +16292,13 @@ person:P1495000
 
 person:P1495000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1700-07-01" ;
     :has_date_earliest "1700-07-01"^^xsd:date ;
     :has_date_latest "1700-07-01"^^xsd:date .
 
 person:P1495000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1760-10-06" ;
     :has_date_earliest "1760-10-06"^^xsd:date ;
     :has_date_latest "1760-10-06"^^xsd:date .
 
@@ -15954,6 +16327,7 @@ person:P1500000
 
 person:P1500000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1780-02-13" ;
     :has_date_earliest "1780-02-13"^^xsd:date ;
     :has_date_latest "1780-02-13"^^xsd:date .
 
@@ -15963,6 +16337,7 @@ person:P1500000_citation_1
 
 person:P1500000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1834-02-08" ;
     :has_date_earliest "1834-02-08"^^xsd:date ;
     :has_date_latest "1834-02-08"^^xsd:date .
 
@@ -15994,11 +16369,13 @@ person:P1505000
 
 person:P1505000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1785-08-19" ;
     :has_date_earliest "1785-08-19"^^xsd:date ;
     :has_date_latest "1785-08-19"^^xsd:date .
 
 person:P1505000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1868-02-05" ;
     :has_date_earliest "1868-02-05"^^xsd:date ;
     :has_date_latest "1868-02-05"^^xsd:date .
 
@@ -16028,6 +16405,7 @@ person:P1505500
 
 person:P1505500_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1780-11-05" ;
     :has_date_earliest "1780-11-05"^^xsd:date ;
     :has_date_latest "1780-11-05"^^xsd:date .
 
@@ -16053,6 +16431,7 @@ person:P1506000
 
 person:P1506000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1836-02-01" ;
     :has_date_earliest "1836-02-01"^^xsd:date ;
     :has_date_latest "1836-02-01"^^xsd:date .
 
@@ -16062,6 +16441,7 @@ person:P1506000_citation_1
 
 person:P1506000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1921-11-11" ;
     :has_date_earliest "1921-11-11"^^xsd:date ;
     :has_date_latest "1921-11-11"^^xsd:date ;
     :has_place place:L1120000 .
@@ -16094,6 +16474,7 @@ person:P1510000
 
 person:P1510000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1859-07-10" ;
     :has_date_earliest "1859-07-10"^^xsd:date ;
     :has_date_latest "1859-07-10"^^xsd:date .
 
@@ -16129,6 +16510,7 @@ person:P1520000
 
 person:P1520000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1782" ;
     :has_date_earliest "1782-01-01"^^xsd:date ;
     :has_date_latest "1782-12-31"^^xsd:date .
 
@@ -16138,6 +16520,7 @@ person:P1520000_citation_1
 
 person:P1520000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1818" ;
     :has_date_earliest "1818-01-01"^^xsd:date ;
     :has_date_latest "1818-12-31"^^xsd:date .
 
@@ -16169,6 +16552,7 @@ person:P1530000
 
 person:P1530000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1785" ;
     :has_date_earliest "1785-01-01"^^xsd:date ;
     :has_date_latest "1785-12-31"^^xsd:date .
 
@@ -16178,6 +16562,7 @@ person:P1530000_citation_1
 
 person:P1530000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1852" ;
     :has_date_earliest "1852-01-01"^^xsd:date ;
     :has_date_latest "1852-12-31"^^xsd:date .
 
@@ -16209,12 +16594,14 @@ person:P1540000
 
 person:P1540000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1881-01-25" ;
     :has_date_earliest "1881-01-25"^^xsd:date ;
     :has_date_latest "1881-01-25"^^xsd:date ;
     :has_place place:L2265000 .
 
 person:P1540000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1917-09-27" ;
     :has_date_earliest "1917-09-27"^^xsd:date ;
     :has_date_latest "1917-09-27"^^xsd:date .
 
@@ -16243,6 +16630,7 @@ person:P1550000
 
 person:P1550000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1871-01-17" ;
     :has_date_earliest "1871-01-17"^^xsd:date ;
     :has_date_latest "1871-01-17"^^xsd:date ;
     :has_place place:L0860000 .
@@ -16253,6 +16641,7 @@ person:P1550000_citation_1
 
 person:P1550000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1917-12-25" ;
     :has_date_earliest "1917-12-25"^^xsd:date ;
     :has_date_latest "1917-12-25"^^xsd:date ;
     :has_place place:L2455000 .
@@ -16284,11 +16673,13 @@ person:P1560000
 
 person:P1560000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1792-12-22" ;
     :has_date_earliest "1792-12-22"^^xsd:date ;
     :has_date_latest "1792-12-22"^^xsd:date .
 
 person:P1560000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1858-06-24" ;
     :has_date_earliest "1858-06-24"^^xsd:date ;
     :has_date_latest "1858-06-24"^^xsd:date .
 
@@ -16318,12 +16709,14 @@ person:P1570000
 
 person:P1570000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1776-09-08" ;
     :has_date_earliest "1776-09-08"^^xsd:date ;
     :has_date_latest "1776-09-08"^^xsd:date ;
     :has_place place:L2460000 .
 
 person:P1570000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1842-03-26" ;
     :has_date_earliest "1842-03-26"^^xsd:date ;
     :has_date_latest "1842-03-26"^^xsd:date ;
     :has_place place:L1120000 .
@@ -16358,6 +16751,7 @@ person:P1589000
 
 person:P1589000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1794-01-24" ;
     :has_date_earliest "1794-01-24"^^xsd:date ;
     :has_date_latest "1794-01-24"^^xsd:date .
 
@@ -16375,6 +16769,7 @@ person:P1589000_citation_3
 
 person:P1589000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1858-09-23" ;
     :has_date_earliest "1858-09-23"^^xsd:date ;
     :has_date_latest "1858-09-23"^^xsd:date ;
     :has_place place:L0100000 .
@@ -16421,12 +16816,14 @@ person:P1595000
 
 person:P1595000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1791-07-08" ;
     :has_date_earliest "1791-07-08"^^xsd:date ;
     :has_date_latest "1791-07-08"^^xsd:date ;
     :has_place place:L0800000 .
 
 person:P1595000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1866-12-01" ;
     :has_date_earliest "1866-12-01"^^xsd:date ;
     :has_date_latest "1866-12-01"^^xsd:date ;
     :has_place place:L2250000 .
@@ -16461,6 +16858,7 @@ person:P1595500
 
 person:P1595500_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1788-09-25" ;
     :has_date_earliest "1788-09-25"^^xsd:date ;
     :has_date_latest "1788-09-25"^^xsd:date ;
     :has_place place:L2150000 .
@@ -16475,6 +16873,7 @@ person:P1595500_citation_2
 
 person:P1595500_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1827-12-08" ;
     :has_date_earliest "1827-12-08"^^xsd:date ;
     :has_date_latest "1827-12-08"^^xsd:date ;
     :has_place place:L2150000 .
@@ -16500,11 +16899,13 @@ person:P1600000
 
 person:P1600000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1826-02-24" ;
     :has_date_earliest "1826-02-24"^^xsd:date ;
     :has_date_latest "1826-02-24"^^xsd:date .
 
 person:P1600000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1888-08-27" ;
     :has_date_earliest "1888-08-27"^^xsd:date ;
     :has_date_latest "1888-08-27"^^xsd:date .
 
@@ -16529,11 +16930,13 @@ person:P1610000
 
 person:P1610000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1729-04-18" ;
     :has_date_earliest "1729-04-18"^^xsd:date ;
     :has_date_latest "1729-04-18"^^xsd:date .
 
 person:P1610000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1796-07-09" ;
     :has_date_earliest "1796-07-09"^^xsd:date ;
     :has_date_latest "1796-07-09"^^xsd:date .
 
@@ -16557,11 +16960,13 @@ person:P1620000
 
 person:P1620000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1876-07-06" ;
     :has_date_earliest "1876-07-06"^^xsd:date ;
     :has_date_latest "1876-07-06"^^xsd:date .
 
 person:P1620000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1940-03-12" ;
     :has_date_earliest "1940-03-12"^^xsd:date ;
     :has_date_latest "1940-03-12"^^xsd:date .
 
@@ -16586,11 +16991,13 @@ person:P1630000
 
 person:P1630000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1893-02-19" ;
     :has_date_earliest "1893-02-19"^^xsd:date ;
     :has_date_latest "1893-02-19"^^xsd:date .
 
 person:P1630000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1967" ;
     :has_date_earliest "1967-01-01"^^xsd:date ;
     :has_date_latest "1967-12-31"^^xsd:date .
 
@@ -16621,6 +17028,7 @@ person:P1640000
 
 person:P1640000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1870-01-14" ;
     :has_date_earliest "1870-01-14"^^xsd:date ;
     :has_date_latest "1870-01-14"^^xsd:date .
 
@@ -16630,6 +17038,7 @@ person:P1640000_citation_1
 
 person:P1640000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1954-03-21" ;
     :has_date_earliest "1954-03-21"^^xsd:date ;
     :has_date_latest "1954-03-21"^^xsd:date .
 
@@ -16656,6 +17065,7 @@ person:P1650000
 
 person:P1650000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1810" ;
     :has_date_earliest "1810-01-01"^^xsd:date ;
     :has_date_latest "1810-12-31"^^xsd:date .
 
@@ -16698,6 +17108,7 @@ person:P1660000
 
 person:P1660000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1751-03-24" ;
     :has_date_earliest "1751-03-24"^^xsd:date ;
     :has_date_latest "1751-03-24"^^xsd:date ;
     :has_place place:L2210000 .
@@ -16708,6 +17119,7 @@ person:P1660000_citation_1
 
 person:P1660000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1831-07-03" ;
     :has_date_earliest "1831-07-03"^^xsd:date ;
     :has_date_latest "1831-07-03"^^xsd:date ;
     :has_place place:L0500000 .
@@ -16728,6 +17140,8 @@ person:P1660000_name_1
 
 person:P1660000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1753" ,
+        "1754" ;
     :has_begin_earliest "1753-01-01"^^xsd:date ;
     :has_begin_latest "1753-12-31"^^xsd:date ;
     :has_end_earliest "1754-01-01"^^xsd:date ;
@@ -16738,6 +17152,8 @@ person:P1660000_place_of_effect_1
 
 person:P1660000_place_of_effect_2
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1754" ,
+        "1763" ;
     :has_begin_earliest "1754-01-01"^^xsd:date ;
     :has_begin_latest "1754-12-31"^^xsd:date ;
     :has_end_earliest "1763-01-01"^^xsd:date ;
@@ -16748,6 +17164,8 @@ person:P1660000_place_of_effect_2
 
 person:P1660000_place_of_effect_3
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1772" ,
+        "1775" ;
     :has_begin_earliest "1772-01-01"^^xsd:date ;
     :has_begin_latest "1772-12-31"^^xsd:date ;
     :has_end_earliest "1775-01-01"^^xsd:date ;
@@ -16758,6 +17176,8 @@ person:P1660000_place_of_effect_3
 
 person:P1660000_place_of_effect_4
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1775" ,
+        "1778" ;
     :has_begin_earliest "1775-01-01"^^xsd:date ;
     :has_begin_latest "1775-12-31"^^xsd:date ;
     :has_end_earliest "1778-01-01"^^xsd:date ;
@@ -16767,6 +17187,7 @@ person:P1660000_place_of_effect_4
 
 person:P1660000_place_of_effect_5
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1778" ;
     :has_begin_earliest "1778-01-01"^^xsd:date ;
     :has_end_latest "1778-12-31"^^xsd:date ;
     :has_person_place_relation_type nfpm:place_of_effect .
@@ -16784,11 +17205,13 @@ person:P1670000
 
 person:P1670000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1782-05-30" ;
     :has_date_earliest "1782-05-30"^^xsd:date ;
     :has_date_latest "1782-05-30"^^xsd:date .
 
 person:P1670000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1853-03-22" ;
     :has_date_earliest "1853-03-22"^^xsd:date ;
     :has_date_latest "1853-03-22"^^xsd:date .
 
@@ -16822,6 +17245,7 @@ person:P1680000
 
 person:P1680000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1818-01-18" ;
     :has_date_earliest "1818-01-18"^^xsd:date ;
     :has_date_latest "1818-01-18"^^xsd:date ;
     :has_place place:L2550000 .
@@ -16836,6 +17260,7 @@ person:P1680000_citation_2
 
 person:P1680000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1898-03-20" ;
     :has_date_earliest "1898-03-20"^^xsd:date ;
     :has_date_latest "1898-03-20"^^xsd:date ;
     :has_place place:L1500000 .
@@ -16869,12 +17294,14 @@ person:P1683000
 
 person:P1683000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1832-08-14" ;
     :has_date_earliest "1832-08-14"^^xsd:date ;
     :has_date_latest "1832-08-14"^^xsd:date ;
     :has_place place:L1550000 .
 
 person:P1683000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1886-04-16" ;
     :has_date_earliest "1886-04-16"^^xsd:date ;
     :has_date_latest "1886-04-16"^^xsd:date ;
     :has_place place:L2260000 .
@@ -16895,6 +17322,8 @@ person:P1683000_name_1
 
 person:P1683000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1878" ,
+        "1886" ;
     :has_begin_earliest "1878-01-01"^^xsd:date ;
     :has_begin_latest "1878-12-31"^^xsd:date ;
     :has_end_earliest "1886-01-01"^^xsd:date ;
@@ -16911,11 +17340,13 @@ person:P1684000
 
 person:P1684000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1818" ;
     :has_date_earliest "1818-01-01"^^xsd:date ;
     :has_date_latest "1818-12-31"^^xsd:date .
 
 person:P1684000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1886" ;
     :has_date_earliest "1886-01-01"^^xsd:date ;
     :has_date_latest "1886-12-31"^^xsd:date .
 
@@ -16934,11 +17365,13 @@ person:P1685000
 
 person:P1685000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1821" ;
     :has_date_earliest "1821-01-01"^^xsd:date ;
     :has_date_latest "1821-12-31"^^xsd:date .
 
 person:P1685000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1883" ;
     :has_date_earliest "1883-01-01"^^xsd:date ;
     :has_date_latest "1883-12-31"^^xsd:date .
 
@@ -16975,6 +17408,7 @@ person:P1690000
 
 person:P1690000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1823-10-15" ;
     :has_date_earliest "1823-10-15"^^xsd:date ;
     :has_date_latest "1823-10-15"^^xsd:date .
 
@@ -17032,6 +17466,7 @@ person:P1690000_citation_9
 
 person:P1690000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1888-04-27" ;
     :has_date_earliest "1888-04-27"^^xsd:date ;
     :has_date_latest "1888-04-27"^^xsd:date .
 
@@ -17080,6 +17515,7 @@ person:P1700000
 
 person:P1700000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1811-09-01" ;
     :has_date_earliest "1811-09-01"^^xsd:date ;
     :has_date_latest "1811-09-01"^^xsd:date ;
     :has_place place:L1120000 .
@@ -17094,6 +17530,7 @@ person:P1700000_citation_2
 
 person:P1700000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1896-03-22" ;
     :has_date_earliest "1896-03-22"^^xsd:date ;
     :has_date_latest "1896-03-22"^^xsd:date ;
     :has_place place:L1120000 .
@@ -17114,6 +17551,8 @@ person:P1700000_name_1
 
 person:P1700000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1817" ,
+        "1831" ;
     :has_begin_earliest "1817-01-01"^^xsd:date ;
     :has_begin_latest "1817-12-31"^^xsd:date ;
     :has_end_earliest "1831-01-01"^^xsd:date ;
@@ -17124,6 +17563,8 @@ person:P1700000_place_of_effect_1
 
 person:P1700000_place_of_effect_2
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1831" ,
+        "1833" ;
     :has_begin_earliest "1831-01-01"^^xsd:date ;
     :has_begin_latest "1831-12-31"^^xsd:date ;
     :has_end_earliest "1833-01-01"^^xsd:date ;
@@ -17134,6 +17575,8 @@ person:P1700000_place_of_effect_2
 
 person:P1700000_place_of_effect_3
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1840" ,
+        "1841" ;
     :has_begin_earliest "1840-01-01"^^xsd:date ;
     :has_begin_latest "1840-12-31"^^xsd:date ;
     :has_end_earliest "1841-01-01"^^xsd:date ;
@@ -17144,6 +17587,8 @@ person:P1700000_place_of_effect_3
 
 person:P1700000_place_of_effect_4
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1841" ,
+        "1846" ;
     :has_begin_earliest "1841-01-01"^^xsd:date ;
     :has_begin_latest "1841-12-31"^^xsd:date ;
     :has_end_earliest "1846-01-01"^^xsd:date ;
@@ -17152,6 +17597,8 @@ person:P1700000_place_of_effect_4
 
 person:P1700000_place_of_effect_5
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1846" ,
+        "1848" ;
     :has_begin_earliest "1846-01-01"^^xsd:date ;
     :has_begin_latest "1846-12-31"^^xsd:date ;
     :has_end_earliest "1848-01-01"^^xsd:date ;
@@ -17160,6 +17607,8 @@ person:P1700000_place_of_effect_5
 
 person:P1700000_place_of_effect_6
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1848" ,
+        "1855" ;
     :has_begin_earliest "1848-01-01"^^xsd:date ;
     :has_begin_latest "1848-12-31"^^xsd:date ;
     :has_end_earliest "1855-01-01"^^xsd:date ;
@@ -17168,6 +17617,8 @@ person:P1700000_place_of_effect_6
 
 person:P1700000_place_of_effect_7
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1855" ,
+        "1869" ;
     :has_begin_earliest "1855-01-01"^^xsd:date ;
     :has_begin_latest "1855-12-31"^^xsd:date ;
     :has_end_earliest "1869-01-01"^^xsd:date ;
@@ -17176,6 +17627,8 @@ person:P1700000_place_of_effect_7
 
 person:P1700000_place_of_effect_8
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1869" ,
+        "1879" ;
     :has_begin_earliest "1869-01-01"^^xsd:date ;
     :has_begin_latest "1869-12-31"^^xsd:date ;
     :has_end_earliest "1879-01-01"^^xsd:date ;
@@ -17185,6 +17638,8 @@ person:P1700000_place_of_effect_8
 
 person:P1700000_place_of_effect_9
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1879" ,
+        "1896" ;
     :has_begin_earliest "1879-01-01"^^xsd:date ;
     :has_begin_latest "1879-12-31"^^xsd:date ;
     :has_end_earliest "1896-01-01"^^xsd:date ;
@@ -17208,11 +17663,13 @@ person:P1710000
 
 person:P1710000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1844-01-17" ;
     :has_date_earliest "1844-01-17"^^xsd:date ;
     :has_date_latest "1844-01-17"^^xsd:date .
 
 person:P1710000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1927-01-26" ;
     :has_date_earliest "1927-01-26"^^xsd:date ;
     :has_date_latest "1927-01-26"^^xsd:date .
 
@@ -17267,6 +17724,7 @@ person:P1720000
 
 person:P1720000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1885-06-15" ;
     :has_date_earliest "1885-06-15"^^xsd:date ;
     :has_date_latest "1885-06-15"^^xsd:date .
 
@@ -17309,6 +17767,7 @@ person:P1730000
 
 person:P1730000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1788" ;
     :has_date_earliest "1788-01-01"^^xsd:date ;
     :has_date_latest "1788-12-31"^^xsd:date .
 
@@ -17326,6 +17785,7 @@ person:P1730000_citation_3
 
 person:P1730000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1863" ;
     :has_date_earliest "1863-01-01"^^xsd:date ;
     :has_date_latest "1863-12-31"^^xsd:date .
 
@@ -17358,6 +17818,7 @@ person:P1740000
 
 person:P1740000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1817-12-17" ;
     :has_date_earliest "1817-12-17"^^xsd:date ;
     :has_date_latest "1817-12-17"^^xsd:date .
 
@@ -17367,6 +17828,7 @@ person:P1740000_citation_1
 
 person:P1740000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1893" ;
     :has_date_earliest "1893-01-01"^^xsd:date ;
     :has_date_latest "1893-12-31"^^xsd:date .
 
@@ -17418,6 +17880,7 @@ person:P1750000
 
 person:P1750000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1805-02-01" ;
     :has_date_earliest "1805-02-01"^^xsd:date ;
     :has_date_latest "1805-02-01"^^xsd:date ;
     :has_place place:L2280000 .
@@ -17444,6 +17907,7 @@ person:P1750000_citation_5
 
 person:P1750000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1864-03-29" ;
     :has_date_earliest "1864-03-29"^^xsd:date ;
     :has_date_latest "1864-03-29"^^xsd:date ;
     :has_place place:L0400000 .
@@ -17464,6 +17928,8 @@ person:P1750000_name_1
 
 person:P1750000_place_of_effect_1
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1805" ,
+        "1822" ;
     :has_begin_earliest "1805-01-01"^^xsd:date ;
     :has_begin_latest "1805-12-31"^^xsd:date ;
     :has_end_earliest "1822-01-01"^^xsd:date ;
@@ -17473,6 +17939,8 @@ person:P1750000_place_of_effect_1
 
 person:P1750000_place_of_effect_10
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1849" ,
+        "1855" ;
     :has_begin_earliest "1849-01-01"^^xsd:date ;
     :has_begin_latest "1849-12-31"^^xsd:date ;
     :has_end_earliest "1855-01-01"^^xsd:date ;
@@ -17481,6 +17949,8 @@ person:P1750000_place_of_effect_10
 
 person:P1750000_place_of_effect_11
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1855" ,
+        "1858" ;
     :has_begin_earliest "1855-01-01"^^xsd:date ;
     :has_begin_latest "1855-12-31"^^xsd:date ;
     :has_end_earliest "1858-01-01"^^xsd:date ;
@@ -17489,6 +17959,8 @@ person:P1750000_place_of_effect_11
 
 person:P1750000_place_of_effect_2
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1822" ,
+        "1824" ;
     :has_begin_earliest "1822-01-01"^^xsd:date ;
     :has_begin_latest "1822-12-31"^^xsd:date ;
     :has_end_earliest "1824-01-01"^^xsd:date ;
@@ -17499,6 +17971,8 @@ person:P1750000_place_of_effect_2
 
 person:P1750000_place_of_effect_3
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1824" ,
+        "1826" ;
     :has_begin_earliest "1824-01-01"^^xsd:date ;
     :has_begin_latest "1824-12-31"^^xsd:date ;
     :has_end_earliest "1826-01-01"^^xsd:date ;
@@ -17509,6 +17983,8 @@ person:P1750000_place_of_effect_3
 
 person:P1750000_place_of_effect_4
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1826" ,
+        "1829" ;
     :has_begin_earliest "1826-01-01"^^xsd:date ;
     :has_begin_latest "1826-12-31"^^xsd:date ;
     :has_end_earliest "1829-01-01"^^xsd:date ;
@@ -17519,6 +17995,8 @@ person:P1750000_place_of_effect_4
 
 person:P1750000_place_of_effect_5
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1829" ,
+        "1831" ;
     :has_begin_earliest "1829-01-01"^^xsd:date ;
     :has_begin_latest "1829-12-31"^^xsd:date ;
     :has_end_earliest "1831-01-01"^^xsd:date ;
@@ -17529,6 +18007,8 @@ person:P1750000_place_of_effect_5
 
 person:P1750000_place_of_effect_6
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1831" ,
+        "1834" ;
     :has_begin_earliest "1831-01-01"^^xsd:date ;
     :has_begin_latest "1831-12-31"^^xsd:date ;
     :has_end_earliest "1834-01-01"^^xsd:date ;
@@ -17539,6 +18019,8 @@ person:P1750000_place_of_effect_6
 
 person:P1750000_place_of_effect_7
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1834" ,
+        "1843" ;
     :has_begin_earliest "1834-01-01"^^xsd:date ;
     :has_begin_latest "1834-12-31"^^xsd:date ;
     :has_end_earliest "1843-01-01"^^xsd:date ;
@@ -17549,6 +18031,8 @@ person:P1750000_place_of_effect_7
 
 person:P1750000_place_of_effect_8
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1843" ,
+        "1844" ;
     :has_begin_earliest "1843-01-01"^^xsd:date ;
     :has_begin_latest "1843-12-31"^^xsd:date ;
     :has_end_earliest "1844-01-01"^^xsd:date ;
@@ -17557,6 +18041,8 @@ person:P1750000_place_of_effect_8
 
 person:P1750000_place_of_effect_9
     a :person_place_relation ;
+    edtfo:hasEDTFDateTimeDescription "1847" ,
+        "1849" ;
     :has_begin_earliest "1847-01-01"^^xsd:date ;
     :has_begin_latest "1847-12-31"^^xsd:date ;
     :has_end_earliest "1849-01-01"^^xsd:date ;
@@ -17582,11 +18068,13 @@ person:P1760000
 
 person:P1760000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1778-07-01" ;
     :has_date_earliest "1778-07-01"^^xsd:date ;
     :has_date_latest "1778-07-01"^^xsd:date .
 
 person:P1760000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1855-04-12" ;
     :has_date_earliest "1855-04-12"^^xsd:date ;
     :has_date_latest "1855-04-12"^^xsd:date .
 
@@ -17615,6 +18103,7 @@ person:P1770000
 
 person:P1770000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1841-01-15" ;
     :has_date_earliest "1841-01-15"^^xsd:date ;
     :has_date_latest "1841-01-15"^^xsd:date .
 
@@ -17640,11 +18129,13 @@ person:P1780000
 
 person:P1780000_birth
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1796-03-20" ;
     :has_date_earliest "1796-03-20"^^xsd:date ;
     :has_date_latest "1796-03-20"^^xsd:date .
 
 person:P1780000_death
     a :life_state_change ;
+    edtfo:hasEDTFDateTimeDescription "1855-01-31" ;
     :has_date_earliest "1855-01-31"^^xsd:date ;
     :has_date_latest "1855-01-31"^^xsd:date .
 
@@ -17677,6 +18168,7 @@ place:L0100000
 
 place:L0100000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1758-01-01" ;
     :has_begin_earliest "1758-01-01"^^xsd:date ;
     :has_end_latest "1758-01-01"^^xsd:date .
 
@@ -17686,6 +18178,7 @@ place:L0100000_coordinates
 
 place:L0100000_end_of_existence
     a :end_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1950-01-01" ;
     :has_begin_earliest "1950-01-01"^^xsd:date ;
     :has_end_latest "1950-01-01"^^xsd:date .
 
@@ -17735,6 +18228,7 @@ place:L0160000
 
 place:L0160000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1535-01-01" ;
     :has_begin_earliest "1535-01-01"^^xsd:date ;
     :has_end_latest "1535-01-01"^^xsd:date .
 
@@ -17857,6 +18351,7 @@ place:L0315000
 
 place:L0315000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1759-01-01" ;
     :has_begin_earliest "1759-01-01"^^xsd:date ;
     :has_end_latest "1759-01-01"^^xsd:date .
 
@@ -17941,6 +18436,7 @@ place:L0500000
 
 place:L0500000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1741-01-01" ;
     :has_begin_earliest "1741-01-01"^^xsd:date ;
     :has_end_latest "1741-01-01"^^xsd:date .
 
@@ -17990,6 +18486,7 @@ place:L0600000
 
 place:L0600000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1773-01-01" ;
     :has_begin_earliest "1773-01-01"^^xsd:date ;
     :has_end_latest "1773-01-01"^^xsd:date .
 
@@ -18097,6 +18594,7 @@ place:L0850000
 
 place:L0850000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1824-01-01" ;
     :has_begin_earliest "1824-01-01"^^xsd:date ;
     :has_end_latest "1824-01-01"^^xsd:date .
 
@@ -18347,6 +18845,7 @@ place:L1101500
 
 place:L1101500_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1738-01-01" ;
     :has_begin_earliest "1738-01-01"^^xsd:date ;
     :has_end_latest "1738-01-01"^^xsd:date .
 
@@ -18378,6 +18877,7 @@ place:L1101600
 
 place:L1101600_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "0953-01-01" ;
     :has_begin_earliest "0953-01-01"^^xsd:date ;
     :has_end_latest "0953-01-01"^^xsd:date .
 
@@ -18508,6 +19008,7 @@ place:L1107000
 
 place:L1107000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1185-01-01" ;
     :has_begin_earliest "1185-01-01"^^xsd:date ;
     :has_end_latest "1185-01-01"^^xsd:date .
 
@@ -18537,6 +19038,7 @@ place:L1110000
 
 place:L1110000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1837-01-01" ;
     :has_begin_earliest "1837-01-01"^^xsd:date ;
     :has_end_latest "1837-01-01"^^xsd:date .
 
@@ -18546,6 +19048,7 @@ place:L1110000_coordinates
 
 place:L1110000_end_of_existence
     a :end_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1959-01-01" ;
     :has_begin_earliest "1959-01-01"^^xsd:date ;
     :has_end_latest "1959-01-01"^^xsd:date .
 
@@ -18600,6 +19103,7 @@ place:L1120000
 
 place:L1120000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1722-01-01" ;
     :has_begin_earliest "1722-01-01"^^xsd:date ;
     :has_end_latest "1722-01-01"^^xsd:date .
 
@@ -18872,6 +19376,7 @@ place:L1710000
 
 place:L1710000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "0047-01-01" ;
     :has_begin_earliest "0047-01-01"^^xsd:date ;
     :has_end_latest "0047-01-01"^^xsd:date .
 
@@ -19032,6 +19537,7 @@ place:L2000000
 
 place:L2000000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1740-01-01" ;
     :has_begin_earliest "1740-01-01"^^xsd:date ;
     :has_end_latest "1740-01-01"^^xsd:date .
 
@@ -19061,6 +19567,7 @@ place:L2100000
 
 place:L2100000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1771-01-01" ;
     :has_begin_earliest "1771-01-01"^^xsd:date ;
     :has_end_latest "1771-01-01"^^xsd:date .
 
@@ -19193,6 +19700,7 @@ place:L2200000
 
 place:L2200000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1653-01-01" ;
     :has_begin_earliest "1653-01-01"^^xsd:date ;
     :has_end_latest "1653-01-01"^^xsd:date .
 
@@ -19323,6 +19831,7 @@ place:L2260000
 
 place:L2260000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1776-01-01" ;
     :has_begin_earliest "1776-01-01"^^xsd:date ;
     :has_end_latest "1776-01-01"^^xsd:date .
 
@@ -19332,6 +19841,7 @@ place:L2260000_coordinates
 
 place:L2260000_end_of_existence
     a :end_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1956-01-01" ;
     :has_begin_earliest "1956-01-01"^^xsd:date ;
     :has_end_latest "1956-01-01"^^xsd:date .
 
@@ -19356,6 +19866,7 @@ place:L2265000
 
 place:L2265000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1613-01-01" ;
     :has_begin_earliest "1613-01-01"^^xsd:date ;
     :has_end_latest "1613-01-01"^^xsd:date .
 
@@ -19383,6 +19894,7 @@ place:L2265100
 
 place:L2265100_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "0800-01-01" ;
     :has_begin_earliest "0800-01-01"^^xsd:date ;
     :has_end_latest "0800-01-01"^^xsd:date .
 
@@ -19542,6 +20054,7 @@ place:L2400000
 
 place:L2400000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1666-01-01" ;
     :has_begin_earliest "1666-01-01"^^xsd:date ;
     :has_end_latest "1666-01-01"^^xsd:date .
 
@@ -19574,6 +20087,7 @@ place:L2410000
 
 place:L2410000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1703-05-27" ;
     :has_begin_earliest "1703-05-27"^^xsd:date ;
     :has_end_latest "1703-05-27"^^xsd:date .
 
@@ -19626,6 +20140,7 @@ place:L2455000
 
 place:L2455000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1078-01-01" ;
     :has_begin_earliest "1078-01-01"^^xsd:date ;
     :has_end_latest "1078-01-01"^^xsd:date .
 
@@ -19672,6 +20187,7 @@ place:L2500000
 
 place:L2500000_begin_of_existence
     a :begin_of_existence ;
+    edtfo:hasEDTFDateTimeDescription "1296-01-01" ;
     :has_begin_earliest "1296-01-01"^^xsd:date ;
     :has_end_latest "1296-01-01"^^xsd:date .
 
