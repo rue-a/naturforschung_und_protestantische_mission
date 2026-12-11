@@ -84,13 +84,26 @@ body.locations-page {
 	margin-top: var(--space-sm);
 }
 
-.loc-content h4 {
+.loc-content h3 {
 	margin: 0 0 var(--space-xs);
-	font-size: var(--font-size-xs);
+	padding: var(--space-lg) 0 var(--space-sm) 0;
+	font-size: var(--font-size-lg);
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.07em;
-	color: var(--color-dim);
+	color: var(--color-accent);
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
 }
 
 .loc-content ul {

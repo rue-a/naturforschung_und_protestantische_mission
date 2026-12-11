@@ -154,7 +154,7 @@ function buildSidebarContent(props, featureId) {
 	}
 
 	if (births.length) {
-		html += `<section><h4>Geburten</h4><ul>`;
+		html += `<section><h3>Geburten</h3><ul>`;
 		for (const b of births) {
 			html += `<li><span class="loc-person-name">${_esc(b.name)}${_herrnhutPersonIconHtml(b.id)}${_wikidataIconHtml(b.wikidata)}</span>`;
 			if (b.date_formatted) html += `<span class="loc-person-meta">${_esc(b.date_formatted)}</span>`;
@@ -163,7 +163,7 @@ function buildSidebarContent(props, featureId) {
 		html += `</ul></section>`;
 	}
 	if (deaths.length) {
-		html += `<section><h4>Todesfälle</h4><ul>`;
+		html += `<section><h3>Todesfälle</h3><ul>`;
 		for (const d of deaths) {
 			html += `<li><span class="loc-person-name">${_esc(d.name)}${_herrnhutPersonIconHtml(d.id)}${_wikidataIconHtml(d.wikidata)}</span>`;
 			if (d.date_formatted) html += `<span class="loc-person-meta">${_esc(d.date_formatted)}</span>`;
@@ -183,7 +183,7 @@ function buildSidebarContent(props, featureId) {
 			const parts = [p.temporal_formatted, p.institution, p.occupation].filter(Boolean);
 			if (parts.length) byPerson[indexById[p.id]].stints.push(parts.join(" · "));
 		}
-		html += `<section><h4>Wirkende Personen</h4><ul class="loc-poe-list">`;
+		html += `<section><h3>Wirkende Personen</h3><ul class="loc-poe-list">`;
 		for (const person of byPerson) {
 			html += `<li class="loc-poe-group">`;
 			html += `<span class="loc-person-name">${_esc(person.name)}${_herrnhutPersonIconHtml(person.id)}${_wikidataIconHtml(person.wikidata)}</span>`;
