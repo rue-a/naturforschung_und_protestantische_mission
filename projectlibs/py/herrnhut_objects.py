@@ -923,6 +923,14 @@ class HerrnhutLiterature(HerrnhutObject):
 
 
 class HerrnhutLocation(HerrnhutObject):
+    def __init__(self, raw_input: dict):
+        # Set by enrich(); stay None if enrichment is skipped or fails.
+        self.coordinates: dict | None = None
+        self.start: str | None = None
+        self.end: str | None = None
+        self.founder: str | None = None
+        super().__init__(raw_input)
+
     def _parse_input(self):
         self.id = self._parse_field("ID", LocationID)
         self.name = self._parse_field("Name", String)
@@ -988,7 +996,7 @@ class HerrnhutLocation(HerrnhutObject):
             g, node, dikusa_export.CORE.wikidata, getattr(self.wikidata, "url", None)
         )
 
-        coordinates = getattr(self, "coordinates", None)
+        coordinates = self.coordinates
         if coordinates:
             point = dikusa_export.sub_node(node, "coordinates")
             g.add((node, dikusa_export.CORE.has_coordinates, point))
@@ -1001,23 +1009,22 @@ class HerrnhutLocation(HerrnhutObject):
             )
             g.add((point, dikusa_export.CORE.has_coordinates_value, Literal(geojson)))
 
-        dikusa_export.add_existence_change(g, node, True, getattr(self, "start", None))
-        dikusa_export.add_existence_change(g, node, False, getattr(self, "end", None))
-        founder = getattr(self, "founder", None)
-        if founder:
-            dikusa_export.add_comment(g, node, f"Gründer: {founder}")
+        dikusa_export.add_existence_change(g, node, True, self.start)
+        dikusa_export.add_existence_change(g, node, False, self.end)
+        if self.founder:
+            dikusa_export.add_comment(g, node, f"Gründer: {self.founder}")
         return node
 
     def serialize_json(self, registry=None):
-        coords = getattr(self, "coordinates", None)
+        coords = self.coordinates
         geometry = (
             {"type": "Point", "coordinates": [coords["lon"], coords["lat"]]}
             if coords
             else None
         )
 
-        start = getattr(self, "start", None)
-        end = getattr(self, "end", None)
+        start = self.start
+        end = self.end
         if start or end:
             # Trim Wikidata datetime strings to YYYY-MM-DD; use ".." for open bound
             def _trim(dt):
@@ -1038,7 +1045,7 @@ class HerrnhutLocation(HerrnhutObject):
                 "variants": [{"name": v.value, "lang": v.lang} for v in self.variants],
                 "wikidata": getattr(self.wikidata, "url", None),
                 "description": getattr(self.description, "value", None),
-                "founder": getattr(self, "founder", None),
+                "founder": self.founder,
             },
         }
 
