@@ -297,6 +297,8 @@ class ISO8601_2_Temporal(AttestableDatatype):
 class ISO8601_2_Date(ISO8601_2_Temporal):
     """Day- to year-level ISO8601-2 date"""
 
+    # TODO: - [ ] handle periods/decades, e.g., 18 or 18XX for 19th century. We don't use these style in our input data, tho ISO8601-2/EDTF uses it
+
     def _parse_value(self, value: str):
         pattern = r"^(\d{4})(-\d{2})?(-\d{2})?([~%?])?$"
         if not re.fullmatch(pattern, value):

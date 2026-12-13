@@ -359,19 +359,19 @@ def add_timeframe(g: Graph, node: URIRef, temporal: ISO8601_2_Temporal) -> None:
 
 
 def add_existence_change(
-    g: Graph, node: URIRef, begin: bool, wikidata_datetime: str | None
+    g: Graph, node: URIRef, begin: bool, date: ISO8601_2_Date | None
 ) -> None:
-    """Adds a begin/end of existence from a Wikidata datetime string such as '+1722-06-17T00:00:00Z'."""
-    match = re.match(r"^\+?(\d{4}-\d{2}-\d{2})", wikidata_datetime or "")
-    if not match:
+    """Adds a begin/end of existence for the given date, if any."""
+    if date is None:
         return
     kind = "begin" if begin else "end"
     change = sub_node(node, f"{kind}_of_existence")
     g.add((node, CORE[f"has_{kind}_of_existence"], change))
     g.add((change, RDF.type, CORE[f"{kind}_of_existence"]))
-    g.add((change, CORE.has_begin_earliest, _xsd_date(match.group(1))))
-    g.add((change, CORE.has_end_latest, _xsd_date(match.group(1))))
-    _add_edtf_description(g, change, match.group(1))
+    earliest, latest = date_bounds(date)
+    g.add((change, CORE.has_begin_earliest, _xsd_date(earliest)))
+    g.add((change, CORE.has_end_latest, _xsd_date(latest)))
+    _add_edtf_description(g, change, date.iso8601_2_string())
 
 
 # ----------------------------------------------------------------------

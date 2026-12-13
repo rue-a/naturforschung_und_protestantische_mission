@@ -300,6 +300,10 @@ classDiagram
         list~LanguageTaggedString~ variants
         URL wikidata
         String description
+        dict coordinates
+        ISO8601_2_Date start
+        ISO8601_2_Date end
+        str founder
     }
 
     class HerrnhutCollection {

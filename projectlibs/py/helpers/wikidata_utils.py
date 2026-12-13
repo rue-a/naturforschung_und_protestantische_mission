@@ -1,5 +1,6 @@
 # %%
 import json
+import re
 import time
 from pathlib import Path
 
@@ -34,11 +35,15 @@ SELECT ?gnd ?factgrid ?bionomia ?saebi WHERE {{
 """
 
 LOCATION_SPARQL_QUERY = """\
-SELECT ?coordinates ?start ?end ?founderLabel WHERE {{
+SELECT ?coordinates ?start ?startPrecision ?end ?endPrecision ?founderLabel WHERE {{
   BIND(wd:{qid} AS ?location)
   OPTIONAL {{ ?location wdt:P625 ?coordinates. }}
-  OPTIONAL {{ ?location wdt:P571 ?start. }}
-  OPTIONAL {{ ?location wdt:P576 ?end. }}
+  OPTIONAL {{ ?location p:P571/psv:P571 ?startNode.
+              ?startNode wikibase:timeValue ?start;
+                         wikibase:timePrecision ?startPrecision. }}
+  OPTIONAL {{ ?location p:P576/psv:P576 ?endNode.
+              ?endNode wikibase:timeValue ?end;
+                       wikibase:timePrecision ?endPrecision. }}
   OPTIONAL {{ ?location wdt:P112 ?founder.
               ?founder rdfs:label ?founderLabel.
               FILTER(LANG(?founderLabel) = "de" || LANG(?founderLabel) = "en") }}
@@ -47,6 +52,28 @@ SELECT ?coordinates ?start ?end ?founderLabel WHERE {{
 
 
 # ── helpers ───────────────────────────────────────────────────────────────────
+
+
+def _truncate_wikidata_date(value: str, precision: str | None) -> str | None:
+    """Truncate a Wikidata datetime to its stored precision.
+
+    Wikidata pads imprecise dates, e.g. a year-only date is delivered as
+    '+1722-01-01T00:00:00Z'. The precision (9 = year, 10 = month, 11+ = day)
+    says how much of the value is meaningful. Coarser precisions (decade,
+    century, ...) cannot be expressed as a date and yield ``None``.
+    """
+    match = re.match(r"^\+?(\d{4})-(\d{2})-(\d{2})", value)
+    if not match or precision is None:
+        return None
+    year, month, day = match.groups()
+    precision = int(precision)
+    if precision >= 11:
+        return f"{year}-{month}-{day}"
+    if precision == 10:
+        return f"{year}-{month}"
+    if precision == 9:
+        return year
+    return None
 
 
 def extract_qid(wikidata_url_or_qid: str) -> str:
@@ -174,9 +201,13 @@ def fetch_location_data_from_wikidata(
         if result["coordinates"] is None and "coordinates" in row:
             result["coordinates"] = _parse_wkt_point(row["coordinates"]["value"])
         if result["start"] is None and "start" in row:
-            result["start"] = row["start"]["value"]
+            result["start"] = _truncate_wikidata_date(
+                row["start"]["value"], row.get("startPrecision", {}).get("value")
+            )
         if result["end"] is None and "end" in row:
-            result["end"] = row["end"]["value"]
+            result["end"] = _truncate_wikidata_date(
+                row["end"]["value"], row.get("endPrecision", {}).get("value")
+            )
         # Prefer German founder label over English
         if "founderLabel" in row:
             lang = row["founderLabel"].get("xml:lang", "")

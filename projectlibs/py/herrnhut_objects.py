@@ -1,4 +1,5 @@
 import json
+import re
 import warnings
 from abc import ABC, abstractmethod
 from collections.abc import Callable
@@ -926,8 +927,8 @@ class HerrnhutLocation(HerrnhutObject):
     def __init__(self, raw_input: dict):
         # Set by enrich(); stay None if enrichment is skipped or fails.
         self.coordinates: dict | None = None
-        self.start: str | None = None
-        self.end: str | None = None
+        self.start: ISO8601_2_Date | None = None
+        self.end: ISO8601_2_Date | None = None
         self.founder: str | None = None
         super().__init__(raw_input)
 
@@ -942,6 +943,21 @@ class HerrnhutLocation(HerrnhutObject):
             partial(URL, pattern=WIKIDATA_URL_PATTERN),
         )
         self.description = self._parse_field("Beschreibung", String)
+
+    def _wikidata_date(self, raw: str | None, field: str) -> ISO8601_2_Date | None:
+        """Converts a date string from the Wikidata cache ('YYYY', 'YYYY-MM' or 'YYYY-MM-DD') to a date.
+
+        Cache entries written before precision handling hold full datetimes
+        such as '+1722-01-01T00:00:00Z'; these are read as day-level dates.
+        """
+        match = re.match(r"^\+?(\d{4}(?:-\d{2}){0,2})", raw or "")
+        if not match:
+            return None
+        try:
+            return ISO8601_2_Date(match.group(1))
+        except ValueError as e:
+            warnings.warn(f"Invalid Wikidata {field} date for location {self.id}: {e}")
+            return None
 
     def enrich(self, cache_path: str, rewrite_cache: bool = False):
         """Enrich location with coordinates, temporal range, and founder from Wikidata.
@@ -960,8 +976,8 @@ class HerrnhutLocation(HerrnhutObject):
             )
             return
         self.coordinates = data["coordinates"]  # {lat, lon} or None
-        self.start = data["start"]  # ISO datetime string or None
-        self.end = data["end"]  # ISO datetime string or None
+        self.start = self._wikidata_date(data["start"], "start")
+        self.end = self._wikidata_date(data["end"], "end")
         self.founder = data["founder"]  # label string or None
 
     def serialize_dikusa(self, g: Graph) -> URIRef:
@@ -1026,11 +1042,11 @@ class HerrnhutLocation(HerrnhutObject):
         start = self.start
         end = self.end
         if start or end:
-            # Trim Wikidata datetime strings to YYYY-MM-DD; use ".." for open bound
-            def _trim(dt):
-                return dt[:10] if dt else ".."
+            # Use ".." for an open bound
+            def _iso(date):
+                return date.iso8601_1_string() if date else ".."
 
-            time = {"interval": [_trim(start), _trim(end)]}
+            time = {"interval": [_iso(start), _iso(end)]}
         else:
             time = None
 
