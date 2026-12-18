@@ -24,7 +24,7 @@ ERRORS_FILE = "logs/python_parser_validation_messages.md"
 
 PERSONS_CACHE = "data/cache/cache_persons_wikidata.json"
 LOCATIONS_CACHE = "data/cache/cache_locations_wikidata.json"
-REWRITE_CACHE = True
+REWRITE_CACHE = False
 
 PERSONS_OUTPUT = "website/data/persons.json"
 LOCATIONS_OUTPUT = "website/data/locations.json"
