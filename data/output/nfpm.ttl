@@ -18622,9 +18622,9 @@ place:L0100000
 
 place:L0100000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1758-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1758" ;
     :has_begin_earliest "1758-01-01"^^xsd:date ;
-    :has_end_latest "1758-01-01"^^xsd:date .
+    :has_end_latest "1758-12-31"^^xsd:date .
 
 place:L0100000_coordinates
     a :coordinates ;
@@ -18632,9 +18632,9 @@ place:L0100000_coordinates
 
 place:L0100000_end_of_existence
     a :end_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1950-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1950" ;
     :has_begin_earliest "1950-01-01"^^xsd:date ;
-    :has_end_latest "1950-01-01"^^xsd:date .
+    :has_end_latest "1950-12-31"^^xsd:date .
 
 place:L0100000_id_wikidata
     a :id ;
@@ -18682,9 +18682,9 @@ place:L0160000
 
 place:L0160000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1535-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1535" ;
     :has_begin_earliest "1535-01-01"^^xsd:date ;
-    :has_end_latest "1535-01-01"^^xsd:date .
+    :has_end_latest "1535-12-31"^^xsd:date .
 
 place:L0160000_coordinates
     a :coordinates ;
@@ -18740,7 +18740,7 @@ place:L0300000
 
 place:L0300000_coordinates
     a :coordinates ;
-    :has_coordinates_value "{\"type\": \"Point\", \"coordinates\": [7.590555555, 47.560555555]}" .
+    :has_coordinates_value "{\"type\": \"Point\", \"coordinates\": [7.587777777, 47.558055555]}" .
 
 place:L0300000_id_wikidata
     a :id ;
@@ -18805,9 +18805,9 @@ place:L0315000
 
 place:L0315000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1759-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1759" ;
     :has_begin_earliest "1759-01-01"^^xsd:date ;
-    :has_end_latest "1759-01-01"^^xsd:date .
+    :has_end_latest "1759-12-31"^^xsd:date .
 
 place:L0315000_coordinates
     a :coordinates ;
@@ -18890,9 +18890,9 @@ place:L0500000
 
 place:L0500000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1741-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1741" ;
     :has_begin_earliest "1741-01-01"^^xsd:date ;
-    :has_end_latest "1741-01-01"^^xsd:date .
+    :has_end_latest "1741-12-31"^^xsd:date .
 
 place:L0500000_coordinates
     a :coordinates ;
@@ -18940,9 +18940,9 @@ place:L0600000
 
 place:L0600000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1773-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1773" ;
     :has_begin_earliest "1773-01-01"^^xsd:date ;
-    :has_end_latest "1773-01-01"^^xsd:date .
+    :has_end_latest "1773-12-31"^^xsd:date .
 
 place:L0600000_coordinates
     a :coordinates ;
@@ -19048,9 +19048,9 @@ place:L0850000
 
 place:L0850000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1824-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1824" ;
     :has_begin_earliest "1824-01-01"^^xsd:date ;
-    :has_end_latest "1824-01-01"^^xsd:date .
+    :has_end_latest "1824-12-31"^^xsd:date .
 
 place:L0850000_coordinates
     a :coordinates ;
@@ -19299,9 +19299,9 @@ place:L1101500
 
 place:L1101500_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1738-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1738" ;
     :has_begin_earliest "1738-01-01"^^xsd:date ;
-    :has_end_latest "1738-01-01"^^xsd:date .
+    :has_end_latest "1738-12-31"^^xsd:date .
 
 place:L1101500_coordinates
     a :coordinates ;
@@ -19331,9 +19331,9 @@ place:L1101600
 
 place:L1101600_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "0953-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "0953" ;
     :has_begin_earliest "0953-01-01"^^xsd:date ;
-    :has_end_latest "0953-01-01"^^xsd:date .
+    :has_end_latest "0953-12-31"^^xsd:date .
 
 place:L1101600_coordinates
     a :coordinates ;
@@ -19462,13 +19462,13 @@ place:L1107000
 
 place:L1107000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1185-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1185" ;
     :has_begin_earliest "1185-01-01"^^xsd:date ;
-    :has_end_latest "1185-01-01"^^xsd:date .
+    :has_end_latest "1185-12-31"^^xsd:date .
 
 place:L1107000_coordinates
     a :coordinates ;
-    :has_coordinates_value "{\"type\": \"Point\", \"coordinates\": [4.640555555, 52.380277777]}" .
+    :has_coordinates_value "{\"type\": \"Point\", \"coordinates\": [4.635555555, 52.381388888]}" .
 
 place:L1107000_id_wikidata
     a :id ;
@@ -19492,9 +19492,9 @@ place:L1110000
 
 place:L1110000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1837-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1837" ;
     :has_begin_earliest "1837-01-01"^^xsd:date ;
-    :has_end_latest "1837-01-01"^^xsd:date .
+    :has_end_latest "1837-12-31"^^xsd:date .
 
 place:L1110000_coordinates
     a :coordinates ;
@@ -19502,9 +19502,9 @@ place:L1110000_coordinates
 
 place:L1110000_end_of_existence
     a :end_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1959-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1959" ;
     :has_begin_earliest "1959-01-01"^^xsd:date ;
-    :has_end_latest "1959-01-01"^^xsd:date .
+    :has_end_latest "1959-12-31"^^xsd:date .
 
 place:L1110000_id_wikidata
     a :id ;
@@ -19557,9 +19557,9 @@ place:L1120000
 
 place:L1120000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1722-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1722" ;
     :has_begin_earliest "1722-01-01"^^xsd:date ;
-    :has_end_latest "1722-01-01"^^xsd:date .
+    :has_end_latest "1722-12-31"^^xsd:date .
 
 place:L1120000_coordinates
     a :coordinates ;
@@ -19830,9 +19830,9 @@ place:L1710000
 
 place:L1710000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "0047-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "0047" ;
     :has_begin_earliest "0047-01-01"^^xsd:date ;
-    :has_end_latest "0047-01-01"^^xsd:date .
+    :has_end_latest "0047-12-31"^^xsd:date .
 
 place:L1710000_coordinates
     a :coordinates ;
@@ -19991,9 +19991,9 @@ place:L2000000
 
 place:L2000000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1740-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1740" ;
     :has_begin_earliest "1740-01-01"^^xsd:date ;
-    :has_end_latest "1740-01-01"^^xsd:date .
+    :has_end_latest "1740-12-31"^^xsd:date .
 
 place:L2000000_coordinates
     a :coordinates ;
@@ -20021,9 +20021,9 @@ place:L2100000
 
 place:L2100000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1771-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1771" ;
     :has_begin_earliest "1771-01-01"^^xsd:date ;
-    :has_end_latest "1771-01-01"^^xsd:date .
+    :has_end_latest "1771-12-31"^^xsd:date .
 
 place:L2100000_coordinates
     a :coordinates ;
@@ -20154,9 +20154,9 @@ place:L2200000
 
 place:L2200000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1653-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1653" ;
     :has_begin_earliest "1653-01-01"^^xsd:date ;
-    :has_end_latest "1653-01-01"^^xsd:date .
+    :has_end_latest "1653-12-31"^^xsd:date .
 
 place:L2200000_coordinates
     a :coordinates ;
@@ -20288,9 +20288,9 @@ place:L2260000
 
 place:L2260000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1776-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1776" ;
     :has_begin_earliest "1776-01-01"^^xsd:date ;
-    :has_end_latest "1776-01-01"^^xsd:date .
+    :has_end_latest "1776-12-31"^^xsd:date .
 
 place:L2260000_coordinates
     a :coordinates ;
@@ -20298,9 +20298,9 @@ place:L2260000_coordinates
 
 place:L2260000_end_of_existence
     a :end_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1956-01-01" ;
-    :has_begin_earliest "1956-01-01"^^xsd:date ;
-    :has_end_latest "1956-01-01"^^xsd:date .
+    edtfo:hasEDTFDateTimeDescription "1919" ;
+    :has_begin_earliest "1919-01-01"^^xsd:date ;
+    :has_end_latest "1919-12-31"^^xsd:date .
 
 place:L2260000_id_wikidata
     a :id ;
@@ -20323,9 +20323,9 @@ place:L2265000
 
 place:L2265000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1613-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1613" ;
     :has_begin_earliest "1613-01-01"^^xsd:date ;
-    :has_end_latest "1613-01-01"^^xsd:date .
+    :has_end_latest "1613-12-31"^^xsd:date .
 
 place:L2265000_coordinates
     a :coordinates ;
@@ -20343,17 +20343,10 @@ place:L2265000_name_1
 place:L2265100
     a :place ;
     rdfs:label "Prag" ;
-    :has_begin_of_existence place:L2265100_begin_of_existence ;
     :has_coordinates place:L2265100_coordinates ;
     :has_id place:L2265100_id_wikidata ;
     :has_preferred_name place:L2265100_name_1 ;
     :is_same_as_external_reference "https://www.wikidata.org/wiki/Q1085"^^xsd:anyURI .
-
-place:L2265100_begin_of_existence
-    a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "0800-01-01" ;
-    :has_begin_earliest "0800-01-01"^^xsd:date ;
-    :has_end_latest "0800-01-01"^^xsd:date .
 
 place:L2265100_coordinates
     a :coordinates ;
@@ -20511,9 +20504,9 @@ place:L2400000
 
 place:L2400000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1666-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1666" ;
     :has_begin_earliest "1666-01-01"^^xsd:date ;
-    :has_end_latest "1666-01-01"^^xsd:date .
+    :has_end_latest "1666-12-31"^^xsd:date .
 
 place:L2400000_coordinates
     a :coordinates ;
@@ -20597,9 +20590,9 @@ place:L2455000
 
 place:L2455000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1078-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1078" ;
     :has_begin_earliest "1078-01-01"^^xsd:date ;
-    :has_end_latest "1078-01-01"^^xsd:date .
+    :has_end_latest "1078-12-31"^^xsd:date .
 
 place:L2455000_coordinates
     a :coordinates ;
@@ -20644,9 +20637,9 @@ place:L2500000
 
 place:L2500000_begin_of_existence
     a :begin_of_existence ;
-    edtfo:hasEDTFDateTimeDescription "1296-01-01" ;
+    edtfo:hasEDTFDateTimeDescription "1296" ;
     :has_begin_earliest "1296-01-01"^^xsd:date ;
-    :has_end_latest "1296-01-01"^^xsd:date .
+    :has_end_latest "1296-12-31"^^xsd:date .
 
 place:L2500000_coordinates
     a :coordinates ;

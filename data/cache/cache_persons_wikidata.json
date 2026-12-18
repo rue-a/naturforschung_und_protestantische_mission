@@ -3,19 +3,19 @@
     "gnd": "10041463X",
     "factgrid": "Q703529",
     "bionomia": "Q62241",
-    "saebi": null
+    "saebi": "108"
   },
   "Q55874791": {
     "gnd": "12842026X",
     "factgrid": null,
     "bionomia": "Q55874791",
-    "saebi": null
+    "saebi": "18317"
   },
   "Q21415674": {
     "gnd": "116493763",
     "factgrid": "Q703514",
     "bionomia": "Q21415674",
-    "saebi": "116493763"
+    "saebi": "26006"
   },
   "Q132170167": {
     "gnd": null,
@@ -24,7 +24,7 @@
     "saebi": null
   },
   "Q136230382": {
-    "gnd": null,
+    "gnd": "1081213442",
     "factgrid": null,
     "bionomia": null,
     "saebi": null
@@ -48,7 +48,7 @@
     "saebi": null
   },
   "Q106092971": {
-    "gnd": null,
+    "gnd": "1370313586",
     "factgrid": null,
     "bionomia": "Q106092971",
     "saebi": null
@@ -84,7 +84,7 @@
     "saebi": null
   },
   "Q21506687": {
-    "gnd": null,
+    "gnd": "104063130",
     "factgrid": null,
     "bionomia": "Q21506687",
     "saebi": null
@@ -92,7 +92,7 @@
   "Q3814258": {
     "gnd": "117685836",
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q3814258",
     "saebi": null
   },
   "Q89872": {
@@ -116,7 +116,7 @@
   "Q138682285": {
     "gnd": null,
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q138682285",
     "saebi": null
   },
   "Q124060542": {
@@ -128,7 +128,7 @@
   "Q138650686": {
     "gnd": null,
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q138650686",
     "saebi": null
   },
   "Q138634320": {
@@ -210,7 +210,7 @@
     "saebi": null
   },
   "Q114728512": {
-    "gnd": null,
+    "gnd": "1322593272",
     "factgrid": null,
     "bionomia": "Q114728512",
     "saebi": null
@@ -236,13 +236,13 @@
   "Q113986986": {
     "gnd": null,
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q113986986",
     "saebi": null
   },
   "Q21165260": {
     "gnd": null,
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q21165260",
     "saebi": null
   },
   "Q112117739": {
@@ -255,7 +255,7 @@
     "gnd": "117059838",
     "factgrid": null,
     "bionomia": "Q64653",
-    "saebi": null
+    "saebi": "2300"
   },
   "Q136395063": {
     "gnd": null,
@@ -282,7 +282,7 @@
     "saebi": null
   },
   "Q21517694": {
-    "gnd": "136118747",
+    "gnd": "143979922",
     "factgrid": null,
     "bionomia": "Q21517694",
     "saebi": null
@@ -296,7 +296,7 @@
   "Q137780962": {
     "gnd": null,
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q137780962",
     "saebi": null
   },
   "Q94929619": {
@@ -314,13 +314,13 @@
   "Q138855755": {
     "gnd": null,
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q138855755",
     "saebi": null
   },
   "Q1640263": {
     "gnd": "102074771",
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q1640263",
     "saebi": null
   },
   "Q136674237": {
@@ -339,13 +339,13 @@
     "gnd": "1026634881",
     "factgrid": null,
     "bionomia": "Q29073400",
-    "saebi": null
+    "saebi": "29538"
   },
   "Q3129471": {
     "gnd": "117088986",
     "factgrid": null,
     "bionomia": "Q3129471",
-    "saebi": null
+    "saebi": "2923"
   },
   "Q55845075": {
     "gnd": "138396337",
@@ -362,14 +362,14 @@
   "Q137556386": {
     "gnd": null,
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q137556386",
     "saebi": null
   },
   "Q94819125": {
     "gnd": "102689574X",
     "factgrid": null,
     "bionomia": "Q94819125",
-    "saebi": null
+    "saebi": "23122"
   },
   "Q57316349": {
     "gnd": null,
@@ -386,7 +386,7 @@
   "Q55127660": {
     "gnd": "126807337",
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q55127660",
     "saebi": null
   },
   "Q138637744": {
@@ -423,7 +423,7 @@
     "gnd": "117402915",
     "factgrid": null,
     "bionomia": "Q1822110",
-    "saebi": null
+    "saebi": "25561"
   },
   "Q28731149": {
     "gnd": "117637742",
@@ -459,10 +459,10 @@
     "gnd": "120038641",
     "factgrid": "Q890561",
     "bionomia": "Q1875093",
-    "saebi": "120038641"
+    "saebi": "3887"
   },
   "Q137537242": {
-    "gnd": null,
+    "gnd": "1386883956",
     "factgrid": null,
     "bionomia": "Q137537242",
     "saebi": null
@@ -477,7 +477,7 @@
     "gnd": "101970382",
     "factgrid": null,
     "bionomia": "Q124737",
-    "saebi": null
+    "saebi": "23180"
   },
   "Q102036028": {
     "gnd": null,
@@ -512,7 +512,7 @@
   "Q61037266": {
     "gnd": null,
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q61037266",
     "saebi": null
   },
   "Q109340552": {
@@ -548,13 +548,13 @@
   "Q139512822": {
     "gnd": null,
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q139512822",
     "saebi": null
   },
   "Q139580407": {
     "gnd": null,
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q139580407",
     "saebi": null
   },
   "Q139581040": {
@@ -576,7 +576,7 @@
     "saebi": null
   },
   "Q140042768": {
-    "gnd": null,
+    "gnd": "126461201",
     "factgrid": null,
     "bionomia": null,
     "saebi": null
@@ -648,13 +648,13 @@
     "saebi": null
   },
   "Q140010073": {
-    "gnd": null,
+    "gnd": "1151670073",
     "factgrid": null,
     "bionomia": null,
     "saebi": null
   },
   "Q140009970": {
-    "gnd": null,
+    "gnd": "120213311",
     "factgrid": null,
     "bionomia": null,
     "saebi": null
@@ -744,7 +744,7 @@
     "saebi": null
   },
   "Q141747130": {
-    "gnd": null,
+    "gnd": "1262594995",
     "factgrid": null,
     "bionomia": null,
     "saebi": null
@@ -758,7 +758,7 @@
   "Q58624420": {
     "gnd": null,
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q58624420",
     "saebi": null
   },
   "Q1448938": {
@@ -786,7 +786,7 @@
     "saebi": null
   },
   "Q141751125": {
-    "gnd": null,
+    "gnd": "118673017",
     "factgrid": null,
     "bionomia": null,
     "saebi": null
@@ -1004,7 +1004,7 @@
   "Q141749409": {
     "gnd": null,
     "factgrid": null,
-    "bionomia": null,
+    "bionomia": "Q141749409",
     "saebi": null
   },
   "Q141749411": {
@@ -1020,13 +1020,13 @@
     "saebi": null
   },
   "Q141749412": {
-    "gnd": null,
+    "gnd": "1120732255",
     "factgrid": null,
     "bionomia": null,
     "saebi": null
   },
   "Q141749413": {
-    "gnd": null,
+    "gnd": "1012394212",
     "factgrid": null,
     "bionomia": null,
     "saebi": null

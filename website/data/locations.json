@@ -10,8 +10,8 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1758-01-01",
-          "1950-01-01"
+          "1758",
+          "1950"
         ]
       },
       "geometry": {
@@ -88,7 +88,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1535-01-01",
+          "1535",
           ".."
         ]
       },
@@ -260,8 +260,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          7.590555555,
-          47.560555555
+          7.587777777,
+          47.558055555
         ]
       },
       "properties": {
@@ -374,7 +374,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1759-01-01",
+          "1759",
           ".."
         ]
       },
@@ -589,7 +589,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1741-01-01",
+          "1741",
           ".."
         ]
       },
@@ -685,7 +685,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1773-01-01",
+          "1773",
           ".."
         ]
       },
@@ -748,7 +748,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1206-01-01",
+          "1206",
           ".."
         ]
       },
@@ -873,7 +873,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1824-01-01",
+          "1824",
           ".."
         ]
       },
@@ -1297,7 +1297,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1738-01-01",
+          "1738",
           ".."
         ]
       },
@@ -1350,7 +1350,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "0953-01-01",
+          "0953",
           ".."
         ]
       },
@@ -1560,15 +1560,15 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1185-01-01",
+          "1185",
           ".."
         ]
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          4.640555555,
-          52.380277777
+          4.635555555,
+          52.381388888
         ]
       },
       "properties": {
@@ -1590,8 +1590,8 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1837-01-01",
-          "1959-01-01"
+          "1837",
+          "1959"
         ]
       },
       "geometry": {
@@ -1645,7 +1645,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1722-01-01",
+          "1722",
           ".."
         ]
       },
@@ -2383,7 +2383,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "0047-01-01",
+          "0047",
           ".."
         ]
       },
@@ -2640,7 +2640,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1740-01-01",
+          "1740",
           ".."
         ]
       },
@@ -2688,7 +2688,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1771-01-01",
+          "1771",
           ".."
         ]
       },
@@ -2885,7 +2885,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1653-01-01",
+          "1653",
           ".."
         ]
       },
@@ -3350,8 +3350,8 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1776-01-01",
-          "1956-01-01"
+          "1776",
+          "1919"
         ]
       },
       "geometry": {
@@ -3425,7 +3425,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1613-01-01",
+          "1613",
           ".."
         ]
       },
@@ -3471,12 +3471,7 @@
       "type": "Feature",
       "id": "L2265100",
       "featureType": "HerrnhutLocation",
-      "time": {
-        "interval": [
-          "0800-01-01",
-          ".."
-        ]
-      },
+      "time": null,
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -3751,7 +3746,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1666-01-01",
+          "1666",
           ".."
         ]
       },
@@ -3857,7 +3852,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1078-01-01",
+          "1078",
           ".."
         ]
       },
@@ -3976,7 +3971,7 @@
       "featureType": "HerrnhutLocation",
       "time": {
         "interval": [
-          "1296-01-01",
+          "1296",
           ".."
         ]
       },
