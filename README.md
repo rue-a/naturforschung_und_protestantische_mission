@@ -169,7 +169,7 @@ LLMs were used in this project to implement and refactor the transformation soft
 
 ## Availability and Citation
 
-This repository is regulary archived at Zenodo: [https://doi.org/10.5281/zenodo.24101052](https://doi.org/10.5281/zenodo.24101052). The archived record links to this repository.
+This repository is regulary archived at Zenodo: https://doi.org/10.5281/zenodo.24101051. The archived record links to this repository.
 Author: Arne Rümmler (ORCID [0000-0001-8637-9071](https://orcid.org/0000-0001-8637-9071)).
 
 ## License
