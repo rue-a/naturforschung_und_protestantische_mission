@@ -1,5 +1,5 @@
 # Parsing Errors
-Generated: **Dec 13, 2026, 10:02**
+Generated: **Dec 18, 2026, 08:50**
 
 ## Personen
 
@@ -181,6 +181,16 @@ Generated: **Dec 13, 2026, 10:02**
   - *Row*: P0050000
   - *Error Message*: **The following values in this list field caused errors:**
     - Invalid work id: UA. Cim.V.15-7: Anfrage an die Herrnhuter in Grönland und Labrdor um nach Säugetieren und Schädeln für Museum Niesky und Verkauf mit Angabe von Inuitnamen und Preisen und Präparerungshinweisen (should be R-ID, or M-ID)
+
+### P0055000
+
+- [ ] Error in **Geburt - Ort**:
+  - *Row*: P0055000
+  - *Error Message*: **LocationID must start with 'L': Soho**
+
+- [ ] Error in **Tod - Ort**:
+  - *Row*: P0055000
+  - *Error Message*: **LocationID must start with 'L': Isleworth**
 
 ### P0060000
 
@@ -1161,6 +1171,16 @@ Generated: **Dec 13, 2026, 10:02**
   - *Error Message*: **The following values in this list field caused errors:**
     - Invalid work id: Troyer 2009 (should be R-ID, or M-ID)
 
+### P0445000
+
+- [ ] Error in **Geburt - Ort**:
+  - *Row*: P0445000
+  - *Error Message*: **LocationID must start with 'L': Wunsiedel**
+
+- [ ] Error in **Tod - Ort**:
+  - *Row*: P0445000
+  - *Error Message*: **LocationID must start with 'L': Gefrees**
+
 ### P0450000
 
 - [ ] Error in **Links - Bionomia**:
@@ -1270,6 +1290,16 @@ Generated: **Dec 13, 2026, 10:02**
   - *Row*: P0485000
   - *Error Message*: **The following values in this list field caused errors:**
     - Invalid work id: Wilhelm Christian Genth: "Bericht des Bruders Wilhelm Christian Genth von seiner Reise von seinem zeitherigen Posten an der Neukeer nach Paramaribo, im Jahr 1819", in: Nachrichten aus der Brüdergemeine (1820), Heft 4, S. 652-663. (should be R-ID, or M-ID)
+
+### P0487500
+
+- [ ] Error in **Geburt - Ort**:
+  - *Row*: P0487500
+  - *Error Message*: **LocationID must start with 'L': Zürich**
+
+- [ ] Error in **Tod - Ort**:
+  - *Row*: P0487500
+  - *Error Message*: **LocationID must start with 'L': Zürich**
 
 ### P0490000
 
@@ -1436,6 +1466,16 @@ Generated: **Dec 13, 2026, 10:02**
   - *Error Message*: **The following values in this list field caused errors:**
     - CollectionID must start with 'C': GLM (111346?)
     - Invalid format for CollectionID: C-DR {https://dr.jacq.org/DR085524}?
+
+### P0546000
+
+- [ ] Error in **Geburt - Ort**:
+  - *Row*: P0546000
+  - *Error Message*: **LocationID must start with 'L': Meissen**
+
+- [ ] Error in **Tod - Ort**:
+  - *Row*: P0546000
+  - *Error Message*: **LocationID must start with 'L': Paris**
 
 ### P0550000
 
@@ -1953,6 +1993,45 @@ Generated: **Dec 13, 2026, 10:02**
   - *Row*: P075500
   - *Error Message*: **The following values in this list field caused errors:**
     - Invalid format for CollectionID: C-GLM (0115533)
+
+### P075550
+
+- [ ] Error in **ID**:
+  - *Row*: P075550
+  - *Error Message*: **Invalid format for PersonID: P075550**
+
+- [ ] Error in **Zugehörigkeit Herrnhuter Brüdergemeine**:
+  - *Row*: P075550
+  - *Error Message*: **The following values in this list field caused errors:**
+    - Provided string is not in codelist: ja
+
+- [ ] Error in **Geburt - Ort**:
+  - *Row*: P075550
+  - *Error Message*: **LocationID must start with 'L': Bethlehem, Pennsylvania**
+
+- [ ] Error in **Tod - Ort**:
+  - *Row*: P075550
+  - *Error Message*: **LocationID must start with 'L': Camden Town (London)**
+
+- [ ] Error in **Wirkungsorte**:
+  - *Row*: P075550
+  - *Error Message*: **The following values in this list field caused errors:**
+    - Invalid Reference Document value: https://en.wikipedia.org/wiki/Thomas_Horsfield}; 1819-1859 London {https://en.wikipedia.org/wiki/Thomas_Horsfield (should be URL, R-ID, or M-ID)
+
+- [ ] Error in **Herrnhuter Lebenslauf**:
+  - *Row*: P075550
+  - *Error Message*: **The following values in this list field caused errors:**
+    - Invalid work id: offen (should be R-ID, or M-ID)
+
+- [ ] Error in **Kontakt - Mit Nicht-Herrnhutern**:
+  - *Row*: P075550
+  - *Error Message*: **The following values in this list field caused errors:**
+    - PersonID must start with 'P': Thomas Stamford Raffles
+
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P075550
+  - *Error Message*: **The following values in this list field caused errors:**
+    - CollectionID must start with 'C': Kew; NHMUK
 
 ### P0760000
 
@@ -2832,6 +2911,13 @@ Generated: **Dec 13, 2026, 10:02**
   - *Row*: P1080000
   - *Error Message*: **The following values in this list field caused errors:**
     - Invalid work id: offen (should be R-ID, or M-ID)
+
+### P1081000
+
+- [ ] Error in **Zugehörigkeit Herrnhuter Brüdergemeine**:
+  - *Row*: P1081000
+  - *Error Message*: **The following values in this list field caused errors:**
+    - Provided string is not in codelist: 1824 aufnahme in die Brüdergemeine
 
 ### P1090000
 
@@ -4371,7 +4457,7 @@ Generated: **Dec 13, 2026, 10:02**
 - [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
   - *Row*: P1651000
   - *Error Message*: **The following values in this list field caused errors:**
-    - CollectionID must start with 'C': nur in Halle bekannt ca. 80 Belege alle von 1858/59 aus Stationrn in Labrador Grönland - unklar ob selbst Herrnhuter oder ein sammler, der diese Sachen bezogen hat
+    - CollectionID must start with 'C': https://hal.jacq.org/HAL0170248 nur in Halle bekannt ca. 80 Belege alle von 1858/59 aus Stationrn in Labrador Grönland - unklar ob selbst Herrnhuter oder ein sammler, der diese Sachen bezogen hat
 
 ### P1660000
 
@@ -4635,6 +4721,11 @@ Generated: **Dec 13, 2026, 10:02**
   - *Error Message*: **The following values in this list field caused errors:**
     - Invalid Reference Document value: Becker 2005 (should be URL, R-ID, or M-ID)
 
+- [ ] Error in **Botanik - Beitrag zu Sammlungen (Objektnachweis)**:
+  - *Row*: P1720000
+  - *Error Message*: **The following values in this list field caused errors:**
+    - Invalid format for CollectionID: C-DR {https://dr.jacq.org/DR097883}?
+
 - [ ] Error in **Botanik - Manuskripte der Person**:
   - *Row*: P1720000
   - *Error Message*: **The following values in this list field caused errors:**
@@ -4675,11 +4766,6 @@ Generated: **Dec 13, 2026, 10:02**
   - *Row*: P1730000
   - *Error Message*: **The following values in this list field caused errors:**
     - PersonID must start with 'P': Hasse, Ernst Reichel, Christian Gottfried Wetschky Eduard Wenck
-
-- [ ] Error in **Botanik - Druckwerke der Person**:
-  - *Row*: P1730000
-  - *Error Message*: **The following values in this list field caused errors:**
-    - LiteratureID must start with 'R': WOLLE, J., AND A. L. HUEBNER. 1839. Catalogue of botanicalspecimens collected by J. Wolle and A. L. Huebner during theyear 1837 in the vicinity of Bethlehem and other parts ofNorthampton County, Pennsylvania, in the order as they werefound in bloom. Am. J. Sci. 37:310–320.
 
 ### P1740000
 

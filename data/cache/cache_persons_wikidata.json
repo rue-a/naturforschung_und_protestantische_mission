@@ -1048,5 +1048,35 @@
     "factgrid": null,
     "bionomia": null,
     "saebi": null
+  },
+  "Q153408": {
+    "gnd": "118808818",
+    "factgrid": "Q751938",
+    "bionomia": "Q153408",
+    "saebi": null
+  },
+  "Q72696": {
+    "gnd": "119330555",
+    "factgrid": null,
+    "bionomia": "Q72696",
+    "saebi": null
+  },
+  "Q117494": {
+    "gnd": "119331136",
+    "factgrid": "Q887211",
+    "bionomia": "Q117494",
+    "saebi": null
+  },
+  "Q157056": {
+    "gnd": "11854490X",
+    "factgrid": "Q172825",
+    "bionomia": null,
+    "saebi": "1906"
+  },
+  "Q507763": {
+    "gnd": "11753174X",
+    "factgrid": "Q888443",
+    "bionomia": "Q507763",
+    "saebi": null
   }
 }

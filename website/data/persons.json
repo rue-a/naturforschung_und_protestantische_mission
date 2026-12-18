@@ -2597,6 +2597,110 @@
     }
   },
   {
+    "id": "P0055000",
+    "visible": false,
+    "name": {
+      "preferred": {
+        "label": "Joseph Banks",
+        "source": null
+      },
+      "surname": {
+        "label": "Banks",
+        "source": null
+      },
+      "birth_name": {
+        "label": null,
+        "source": null
+      },
+      "given_name": {
+        "label": "Joseph",
+        "source": null
+      },
+      "affixes": null,
+      "notes": null
+    },
+    "member_of_moravians": [],
+    "birth": {
+      "date": {
+        "label": "24. Februar 1743",
+        "source": null,
+        "notes": null
+      },
+      "location": null
+    },
+    "death": {
+      "date": {
+        "label": "19. Juni 1820",
+        "source": null,
+        "notes": null
+      },
+      "location": null
+    },
+    "places_of_effect": [],
+    "moravian_curriculum_vitae": [],
+    "relatives": {
+      "siblings": [],
+      "spouses": [],
+      "children": [],
+      "notes": null
+    },
+    "contact": {
+      "with_moravians": [],
+      "with_non_moravians": []
+    },
+    "botany": {
+      "focuses": [],
+      "contribution_to_collections": {
+        "object_evidence": [],
+        "database_evidence": [],
+        "literature_evidence": [],
+        "notes": null
+      },
+      "works": {
+        "manuscripts": [],
+        "printed": []
+      },
+      "citations": {
+        "in_botanical_works_by_others": []
+      }
+    },
+    "works": {
+      "without_botanical_context": []
+    },
+    "citations": {
+      "in_non_botanical_works_by_others": []
+    },
+    "links": {
+      "wikidata": {
+        "label": "https://www.wikidata.org/wiki/Q153408",
+        "source": null
+      },
+      "gnd": {
+        "label": null,
+        "source": null
+      },
+      "factgrid": {
+        "label": null,
+        "source": null
+      },
+      "bionomia": {
+        "label": null,
+        "source": null
+      },
+      "saebi": {
+        "label": null,
+        "source": null
+      }
+    },
+    "life_trajectory": {
+      "type": "FeatureCollection",
+      "conformsTo": [
+        "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
+      ],
+      "features": []
+    }
+  },
+  {
     "id": "P0060000",
     "visible": true,
     "name": {
@@ -3451,7 +3555,19 @@
     "botany": {
       "focuses": [],
       "contribution_to_collections": {
-        "object_evidence": [],
+        "object_evidence": [
+          {
+            "id": "C-K",
+            "label": "Herbarium Royal Botanic Gardens Kew, London",
+            "link": null,
+            "nybg_herbarium_code": "K",
+            "holding_institutions": [],
+            "source": {
+              "type": "Web",
+              "label": "http://specimens.kew.org/Herbarium/K004391133"
+            }
+          }
+        ],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": "1962 im National-Herbarium im Nationalmuseum von Canada Ottawa, davor wohl im Herbarium Oslo (Dathan 2012, 628)"
@@ -12881,6 +12997,110 @@
     }
   },
   {
+    "id": "P0445000",
+    "visible": false,
+    "name": {
+      "preferred": {
+        "label": "Heinrich Christian Funck",
+        "source": null
+      },
+      "surname": {
+        "label": "Funck",
+        "source": null
+      },
+      "birth_name": {
+        "label": null,
+        "source": null
+      },
+      "given_name": {
+        "label": "Heinrich Christian",
+        "source": null
+      },
+      "affixes": null,
+      "notes": null
+    },
+    "member_of_moravians": [],
+    "birth": {
+      "date": {
+        "label": "22. November 1771",
+        "source": null,
+        "notes": null
+      },
+      "location": null
+    },
+    "death": {
+      "date": {
+        "label": "14. April 1839",
+        "source": null,
+        "notes": null
+      },
+      "location": null
+    },
+    "places_of_effect": [],
+    "moravian_curriculum_vitae": [],
+    "relatives": {
+      "siblings": [],
+      "spouses": [],
+      "children": [],
+      "notes": null
+    },
+    "contact": {
+      "with_moravians": [],
+      "with_non_moravians": []
+    },
+    "botany": {
+      "focuses": [],
+      "contribution_to_collections": {
+        "object_evidence": [],
+        "database_evidence": [],
+        "literature_evidence": [],
+        "notes": null
+      },
+      "works": {
+        "manuscripts": [],
+        "printed": []
+      },
+      "citations": {
+        "in_botanical_works_by_others": []
+      }
+    },
+    "works": {
+      "without_botanical_context": []
+    },
+    "citations": {
+      "in_non_botanical_works_by_others": []
+    },
+    "links": {
+      "wikidata": {
+        "label": "https://www.wikidata.org/wiki/Q72696",
+        "source": null
+      },
+      "gnd": {
+        "label": null,
+        "source": null
+      },
+      "factgrid": {
+        "label": null,
+        "source": null
+      },
+      "bionomia": {
+        "label": null,
+        "source": null
+      },
+      "saebi": {
+        "label": null,
+        "source": null
+      }
+    },
+    "life_trajectory": {
+      "type": "FeatureCollection",
+      "conformsTo": [
+        "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
+      ],
+      "features": []
+    }
+  },
+  {
     "id": "P0450000",
     "visible": true,
     "name": {
@@ -13405,6 +13625,110 @@
     "links": {
       "wikidata": {
         "label": null,
+        "source": null
+      },
+      "gnd": {
+        "label": null,
+        "source": null
+      },
+      "factgrid": {
+        "label": null,
+        "source": null
+      },
+      "bionomia": {
+        "label": null,
+        "source": null
+      },
+      "saebi": {
+        "label": null,
+        "source": null
+      }
+    },
+    "life_trajectory": {
+      "type": "FeatureCollection",
+      "conformsTo": [
+        "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
+      ],
+      "features": []
+    }
+  },
+  {
+    "id": "P0487500",
+    "visible": false,
+    "name": {
+      "preferred": {
+        "label": "Johannes Gessner",
+        "source": null
+      },
+      "surname": {
+        "label": "Gessner",
+        "source": null
+      },
+      "birth_name": {
+        "label": null,
+        "source": null
+      },
+      "given_name": {
+        "label": "Johannes",
+        "source": null
+      },
+      "affixes": null,
+      "notes": null
+    },
+    "member_of_moravians": [],
+    "birth": {
+      "date": {
+        "label": "18. März 1709",
+        "source": null,
+        "notes": null
+      },
+      "location": null
+    },
+    "death": {
+      "date": {
+        "label": "6. Mai 1790",
+        "source": null,
+        "notes": null
+      },
+      "location": null
+    },
+    "places_of_effect": [],
+    "moravian_curriculum_vitae": [],
+    "relatives": {
+      "siblings": [],
+      "spouses": [],
+      "children": [],
+      "notes": null
+    },
+    "contact": {
+      "with_moravians": [],
+      "with_non_moravians": []
+    },
+    "botany": {
+      "focuses": [],
+      "contribution_to_collections": {
+        "object_evidence": [],
+        "database_evidence": [],
+        "literature_evidence": [],
+        "notes": null
+      },
+      "works": {
+        "manuscripts": [],
+        "printed": []
+      },
+      "citations": {
+        "in_botanical_works_by_others": []
+      }
+    },
+    "works": {
+      "without_botanical_context": []
+    },
+    "citations": {
+      "in_non_botanical_works_by_others": []
+    },
+    "links": {
+      "wikidata": {
+        "label": "https://www.wikidata.org/wiki/Q117494",
         "source": null
       },
       "gnd": {
@@ -14589,6 +14913,110 @@
           }
         }
       ]
+    }
+  },
+  {
+    "id": "P0546000",
+    "visible": false,
+    "name": {
+      "preferred": {
+        "label": "Samuel Hahnemann",
+        "source": null
+      },
+      "surname": {
+        "label": "Hahnemann",
+        "source": null
+      },
+      "birth_name": {
+        "label": null,
+        "source": null
+      },
+      "given_name": {
+        "label": "Samuel",
+        "source": null
+      },
+      "affixes": null,
+      "notes": null
+    },
+    "member_of_moravians": [],
+    "birth": {
+      "date": {
+        "label": "10. April 1755",
+        "source": null,
+        "notes": null
+      },
+      "location": null
+    },
+    "death": {
+      "date": {
+        "label": "2. Juli 1843",
+        "source": null,
+        "notes": null
+      },
+      "location": null
+    },
+    "places_of_effect": [],
+    "moravian_curriculum_vitae": [],
+    "relatives": {
+      "siblings": [],
+      "spouses": [],
+      "children": [],
+      "notes": null
+    },
+    "contact": {
+      "with_moravians": [],
+      "with_non_moravians": []
+    },
+    "botany": {
+      "focuses": [],
+      "contribution_to_collections": {
+        "object_evidence": [],
+        "database_evidence": [],
+        "literature_evidence": [],
+        "notes": null
+      },
+      "works": {
+        "manuscripts": [],
+        "printed": []
+      },
+      "citations": {
+        "in_botanical_works_by_others": []
+      }
+    },
+    "works": {
+      "without_botanical_context": []
+    },
+    "citations": {
+      "in_non_botanical_works_by_others": []
+    },
+    "links": {
+      "wikidata": {
+        "label": "https://www.wikidata.org/wiki/Q157056",
+        "source": null
+      },
+      "gnd": {
+        "label": null,
+        "source": null
+      },
+      "factgrid": {
+        "label": null,
+        "source": null
+      },
+      "bionomia": {
+        "label": null,
+        "source": null
+      },
+      "saebi": {
+        "label": null,
+        "source": null
+      }
+    },
+    "life_trajectory": {
+      "type": "FeatureCollection",
+      "conformsTo": [
+        "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
+      ],
+      "features": []
     }
   },
   {
@@ -18338,7 +18766,14 @@
         "printed": []
       },
       "citations": {
-        "in_botanical_works_by_others": []
+        "in_botanical_works_by_others": [
+          {
+            "id": "R0015900",
+            "label": "O. E. Jennings: The Jacob Wolle Herbarium, in Carnegie Magazine (1933): Vol 7 Iss 2",
+            "link": "https://archive.org/details/sim_carnegie_1933-05_7_2",
+            "source": null
+          }
+        ]
       }
     },
     "works": {
@@ -18492,11 +18927,11 @@
     "visible": true,
     "name": {
       "preferred": {
-        "label": "Wilhelm Horlacher",
+        "label": "Thomas Horsfield",
         "source": null
       },
       "surname": {
-        "label": "Horlacher",
+        "label": "Horsfield",
         "source": null
       },
       "birth_name": {
@@ -18504,7 +18939,7 @@
         "source": null
       },
       "given_name": {
-        "label": "Wilhelm",
+        "label": "Thomas",
         "source": null
       },
       "affixes": null,
@@ -18513,49 +18948,27 @@
     "member_of_moravians": [],
     "birth": {
       "date": {
-        "label": "1821",
+        "label": "12. Mai 1773",
         "source": {
-          "type": "Druck",
-          "id": "R0004100",
-          "label": "Hans J. Rollmann: Christian Gottlob Barth and the Moravian Inuktitut Book Culture of Labrador, in: Newfoundland and Labrador Studies Volume 32, numéro 2, fall 2017, p. 265-548 (2017)",
-          "link": "https://id.erudit.org/iderudit/nflds32_2art05"
+          "type": "Web",
+          "label": "https://en.wikipedia.org/wiki/Thomas_Horsfield"
         },
         "notes": null
       },
-      "location": {
-        "notes": null
-      }
+      "location": null
     },
     "death": {
       "date": {
-        "label": null,
-        "source": null,
+        "label": "24. Juli 1859",
+        "source": {
+          "type": "Web",
+          "label": "https://en.wikipedia.org/wiki/Thomas_Horsfield"
+        },
         "notes": null
       },
-      "location": {
-        "notes": null
-      }
+      "location": null
     },
-    "places_of_effect": [
-      {
-        "temporal": {
-          "label": "1851–1859"
-        },
-        "location": null,
-        "institution": {
-          "label": null
-        },
-        "occupation": {
-          "label": null
-        },
-        "source": {
-          "type": "Druck",
-          "id": "R0004100",
-          "label": "Hans J. Rollmann: Christian Gottlob Barth and the Moravian Inuktitut Book Culture of Labrador, in: Newfoundland and Labrador Studies Volume 32, numéro 2, fall 2017, p. 265-548 (2017)",
-          "link": "https://id.erudit.org/iderudit/nflds32_2art05"
-        }
-      }
-    ],
+    "places_of_effect": [],
     "moravian_curriculum_vitae": [],
     "relatives": {
       "siblings": [],
@@ -18568,12 +18981,17 @@
       "with_non_moravians": []
     },
     "botany": {
-      "focuses": [],
+      "focuses": [
+        {
+          "label": "Naturkunde Javas, aber laut Binomias auch Herbarbelege aus Grönland und Suriname - ausarbeiten",
+          "source": null
+        }
+      ],
       "contribution_to_collections": {
         "object_evidence": [],
         "database_evidence": [],
         "literature_evidence": [],
-        "notes": "einige Belege in GLM"
+        "notes": null
       },
       "works": {
         "manuscripts": [],
@@ -18587,18 +19005,11 @@
       "without_botanical_context": []
     },
     "citations": {
-      "in_non_botanical_works_by_others": [
-        {
-          "id": "R0007600",
-          "label": "Anonym: Verzeichniß der in der Mitte des Jahres 1858 auf unsern Missionsplätzen angestellten Geschwister, in NadB 1858, S. 793-799",
-          "link": null,
-          "source": null
-        }
-      ]
+      "in_non_botanical_works_by_others": []
     },
     "links": {
       "wikidata": {
-        "label": null,
+        "label": "https://www.wikidata.org/wiki/Q507763",
         "source": null
       },
       "gnd": {
@@ -18610,7 +19021,7 @@
         "source": null
       },
       "bionomia": {
-        "label": null,
+        "label": "https://bionomia.net/Q507763/deposited-at",
         "source": null
       },
       "saebi": {
@@ -24760,6 +25171,114 @@
     }
   },
   {
+    "id": "P1081000",
+    "visible": null,
+    "name": {
+      "preferred": {
+        "label": "John King Martin",
+        "source": null
+      },
+      "surname": {
+        "label": "Martin",
+        "source": null
+      },
+      "birth_name": {
+        "label": null,
+        "source": null
+      },
+      "given_name": {
+        "label": "Martyn",
+        "source": null
+      },
+      "affixes": null,
+      "notes": null
+    },
+    "member_of_moravians": [],
+    "birth": {
+      "date": {
+        "label": null,
+        "source": null,
+        "notes": null
+      },
+      "location": {
+        "notes": null
+      }
+    },
+    "death": {
+      "date": {
+        "label": null,
+        "source": null,
+        "notes": null
+      },
+      "location": {
+        "notes": null
+      }
+    },
+    "places_of_effect": [],
+    "moravian_curriculum_vitae": [],
+    "relatives": {
+      "siblings": [],
+      "spouses": [],
+      "children": [],
+      "notes": null
+    },
+    "contact": {
+      "with_moravians": [],
+      "with_non_moravians": []
+    },
+    "botany": {
+      "focuses": [],
+      "contribution_to_collections": {
+        "object_evidence": [],
+        "database_evidence": [],
+        "literature_evidence": [],
+        "notes": null
+      },
+      "works": {
+        "manuscripts": [],
+        "printed": []
+      },
+      "citations": {
+        "in_botanical_works_by_others": []
+      }
+    },
+    "works": {
+      "without_botanical_context": []
+    },
+    "citations": {
+      "in_non_botanical_works_by_others": []
+    },
+    "links": {
+      "wikidata": {
+        "label": null,
+        "source": null
+      },
+      "gnd": {
+        "label": null,
+        "source": null
+      },
+      "factgrid": {
+        "label": null,
+        "source": null
+      },
+      "bionomia": {
+        "label": null,
+        "source": null
+      },
+      "saebi": {
+        "label": null,
+        "source": null
+      }
+    },
+    "life_trajectory": {
+      "type": "FeatureCollection",
+      "conformsTo": [
+        "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
+      ],
+      "features": []
+    }
+  },
+  {
     "id": "P1090000",
     "visible": true,
     "name": {
@@ -30566,7 +31085,7 @@
     },
     "death": {
       "date": {
-        "label": "12. Dezember 1810",
+        "label": "10. Dezember 1810",
         "source": null,
         "notes": null
       },
@@ -30676,7 +31195,83 @@
       },
       "location": null
     },
-    "places_of_effect": [],
+    "places_of_effect": [
+      {
+        "temporal": {
+          "label": "1857–1862"
+        },
+        "location": {
+          "id": "L2250000",
+          "label": "Niesky",
+          "link": "https://www.wikidata.org/wiki/Q165160"
+        },
+        "institution": {
+          "label": "Pädagogium"
+        },
+        "occupation": {
+          "label": "Schüler"
+        },
+        "source": {
+          "type": "Manuskript",
+          "id": "M0059200",
+          "label": "Wilhelm Schultze, Flora von Niesky",
+          "link": null,
+          "signature": "Cim.II.30",
+          "archive": "Unitätsarchiv Herrnhut",
+          "archive_abbreviation": "UA"
+        }
+      },
+      {
+        "temporal": {
+          "label": "1865–1868"
+        },
+        "location": {
+          "id": "L2250000",
+          "label": "Niesky",
+          "link": "https://www.wikidata.org/wiki/Q165160"
+        },
+        "institution": {
+          "label": "Knabenanstalt"
+        },
+        "occupation": {
+          "label": "Lehrer"
+        },
+        "source": {
+          "type": "Manuskript",
+          "id": "M0059200",
+          "label": "Wilhelm Schultze, Flora von Niesky",
+          "link": null,
+          "signature": "Cim.II.30",
+          "archive": "Unitätsarchiv Herrnhut",
+          "archive_abbreviation": "UA"
+        }
+      },
+      {
+        "temporal": {
+          "label": "1876–1877"
+        },
+        "location": {
+          "id": "L2250000",
+          "label": "Niesky",
+          "link": "https://www.wikidata.org/wiki/Q165160"
+        },
+        "institution": {
+          "label": null
+        },
+        "occupation": {
+          "label": "Brüderpfleger"
+        },
+        "source": {
+          "type": "Manuskript",
+          "id": "M0059200",
+          "label": "Wilhelm Schultze, Flora von Niesky",
+          "link": null,
+          "signature": "Cim.II.30",
+          "archive": "Unitätsarchiv Herrnhut",
+          "archive_abbreviation": "UA"
+        }
+      }
+    ],
     "moravian_curriculum_vitae": [],
     "relatives": {
       "siblings": [],
@@ -30758,7 +31353,77 @@
       "conformsTo": [
         "http://www.opengis.net/spec/json-fg-1/0.2/conf/core"
       ],
-      "features": []
+      "features": [
+        {
+          "type": "Feature",
+          "featureType": "place_of_effect",
+          "time": {
+            "interval": [
+              "1857",
+              "1862"
+            ]
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              14.83,
+              51.289722222
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q165160",
+            "place_name": "Niesky",
+            "institution": "Pädagogium",
+            "occupation": "Schüler"
+          }
+        },
+        {
+          "type": "Feature",
+          "featureType": "place_of_effect",
+          "time": {
+            "interval": [
+              "1865",
+              "1868"
+            ]
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              14.83,
+              51.289722222
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q165160",
+            "place_name": "Niesky",
+            "institution": "Knabenanstalt",
+            "occupation": "Lehrer"
+          }
+        },
+        {
+          "type": "Feature",
+          "featureType": "place_of_effect",
+          "time": {
+            "interval": [
+              "1876",
+              "1877"
+            ]
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              14.83,
+              51.289722222
+            ]
+          },
+          "properties": {
+            "location_wikidata": "https://www.wikidata.org/wiki/Q165160",
+            "place_name": "Niesky",
+            "institution": null,
+            "occupation": "Brüderpfleger"
+          }
+        }
+      ]
     }
   },
   {
@@ -33616,7 +34281,21 @@
         }
       ],
       "contribution_to_collections": {
-        "object_evidence": [],
+        "object_evidence": [
+          {
+            "id": "C-DR",
+            "label": "Herbarium Dresdense",
+            "link": "https://tu-dresden.de/mn/biologie/botanik/herbarium",
+            "nybg_herbarium_code": "DR",
+            "holding_institutions": [
+              "Professur für Botanik, Technische Universität Dresden"
+            ],
+            "source": {
+              "type": "Web",
+              "label": "https://dr.jacq.org/DR085639"
+            }
+          }
+        ],
         "database_evidence": [],
         "literature_evidence": [],
         "notes": null
@@ -36780,7 +37459,14 @@
             "source": null
           }
         ],
-        "printed": []
+        "printed": [
+          {
+            "id": "R0014700",
+            "label": "Kummer, John G.: Catalogue of Botanical Specimens collected by J. WOLLE and A. L. HUEBENER, during the year 1837, in the vicinity of Bethlehem and other parts of Northampton County, Pennsylvania, in the order as they were found in bloom\". American Journal of Science and Arts. 37: 310–320, 1839",
+            "link": "http://www.biodiversitylibrary.org/page/30843748",
+            "source": null
+          }
+        ]
       },
       "citations": {
         "in_botanical_works_by_others": [
@@ -36802,6 +37488,12 @@
             "id": "R0014700",
             "label": "Kummer, John G.: Catalogue of Botanical Specimens collected by J. WOLLE and A. L. HUEBENER, during the year 1837, in the vicinity of Bethlehem and other parts of Northampton County, Pennsylvania, in the order as they were found in bloom\". American Journal of Science and Arts. 37: 310–320, 1839",
             "link": "http://www.biodiversitylibrary.org/page/30843748",
+            "source": null
+          },
+          {
+            "id": "R0015900",
+            "label": "O. E. Jennings: The Jacob Wolle Herbarium, in Carnegie Magazine (1933): Vol 7 Iss 2",
+            "link": "https://archive.org/details/sim_carnegie_1933-05_7_2",
             "source": null
           }
         ]

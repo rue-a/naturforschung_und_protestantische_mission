@@ -3210,6 +3210,33 @@
               "occupation": null
             },
             {
+              "id": "P1490000",
+              "name": "Wilhelm Theodor Schultze",
+              "wikidata": "https://www.wikidata.org/wiki/Q21608481",
+              "temporal": "1857/1862",
+              "temporal_formatted": "1857–1862",
+              "institution": "Pädagogium",
+              "occupation": "Schüler"
+            },
+            {
+              "id": "P1490000",
+              "name": "Wilhelm Theodor Schultze",
+              "wikidata": "https://www.wikidata.org/wiki/Q21608481",
+              "temporal": "1865/1868",
+              "temporal_formatted": "1865–1868",
+              "institution": "Knabenanstalt",
+              "occupation": "Lehrer"
+            },
+            {
+              "id": "P1490000",
+              "name": "Wilhelm Theodor Schultze",
+              "wikidata": "https://www.wikidata.org/wiki/Q21608481",
+              "temporal": "1876/1877",
+              "temporal_formatted": "1876–1877",
+              "institution": null,
+              "occupation": "Brüderpfleger"
+            },
+            {
               "id": "P1660000",
               "name": "Jacob van Vleck",
               "wikidata": "https://www.wikidata.org/wiki/Q102036028",
